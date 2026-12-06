@@ -40,6 +40,16 @@
   figure { margin:16px 0; text-align:center; }
   figure img { max-width:100%; border:1px solid var(--line); border-radius:10px; background:#fff; }
   figcaption { color:var(--mut); font-size:.83rem; margin-top:6px; }
+  .trio { display:flex; gap:12px; align-items:flex-start; }
+  .trio figure { flex:1 1 0; margin:12px 0 0; }
+  .trio figure img { width:100%; height:auto; }
+  @media (max-width:760px){ .trio { flex-direction:column; } }
+  .trio figure img { cursor:zoom-in; }
+  #lightbox { position:fixed; inset:0; background:rgba(5,8,15,.9); display:none;
+              align-items:center; justify-content:center; z-index:50; cursor:zoom-out; padding:20px; }
+  #lightbox.show { display:flex; }
+  #lightbox img { max-width:96vw; max-height:92vh; border:1px solid var(--line);
+                  border-radius:10px; background:#fff; }
   .ex { background:var(--card2); border:1px dashed var(--line); border-radius:10px;
         padding:10px 14px; margin:12px 0; font-size:.92rem; }
   .ex b { color:var(--acc2); }
@@ -132,6 +142,21 @@
       <tr><td><b>State and behavior</b></td><td>State-dependent reactions to events; life cycle of business objects</td><td>UML state machine diagram, statecharts</td></tr>
     </table>
 
+    <div class="trio">
+      <figure>
+        <img src="../assets/block3/perspective-structure-data.svg" alt="Structure and data: UML class diagram vs ER diagram for SkillMatch AI">
+        <figcaption><b>Structure &amp; data</b> — typical: class diagram, ERD (both shown).<br>Static structure: classes/entities, attributes, associations vs. relationships with cardinalities. SkillMatch AI: <code>Candidate</code>, <code>JobDescription</code>, <code>MatchResult</code> (score, rank). <i>What the system must know.</i></figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/block3/perspective-function-flow.svg" alt="Function and flow: use case diagram vs activity diagram for SkillMatch AI">
+        <figcaption><b>Function &amp; flow</b> — typical: use case diagram, activity diagram, DFD, BPMN (first two shown).<br>Who uses which function (use case) vs. the step-by-step processing with decisions. SkillMatch AI: submit CV → parse → calculate score → shortlist/reject. <i>What the system does, in which order, and who is responsible.</i></figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/block3/perspective-state-behavior.svg" alt="State and behavior: flat state machine vs hierarchical statechart for SkillMatch AI">
+        <figcaption><b>State &amp; behavior</b> — typical: state machine diagram, statecharts (both shown).<br>Flat states/transitions vs. nested superstates + parallel regions. SkillMatch AI: application <i>Submitted → Screened → Shortlisted / Rejected</i>. <i>How an object reacts to events over its life cycle.</i></figcaption>
+      </figure>
+    </div>
+
     <h3>Quality of a requirements model</h3>
     <p>A model (and each diagram in it) is assessed against three criteria:</p>
     <ul>
@@ -160,8 +185,8 @@
     </ul>
 
     <figure>
-      <img src="../assets/block3/pres-06.png" alt="Context diagram as DFD">
-      <figcaption>Context diagram drawn as a data-flow diagram: the entire system as one central process, external entities (terminators) around it, and labelled data flows crossing the boundary (book-ordering example).</figcaption>
+      <img src="../assets/block3/context-diagram-level0.svg" alt="Level-0 context diagram of SkillMatch AI as a data-flow diagram">
+      <figcaption>Level-0 context diagram of SkillMatch AI: the whole system as one process (<code>0.0 SkillMatch AI System</code>), external entities as rectangles, and every labelled data flow crossing the system boundary — CV / application data and job description in; match results / ranking, screening report, shortlist and notification out.</figcaption>
     </figure>
 
     <div class="ex"><b>SkillMatch AI — Level 0 (context diagram):</b> process <code>0.0 SkillMatch AI System</code>; external entities: <b>Candidate</b>, <b>HR Specialist</b>, <b>Applicant Tracking System (ATS)</b>, <b>E-mail Service</b>. Flows: <em>CV</em> and <em>application data</em> in from Candidate; <em>job description</em> in from ATS; <em>match results / ranking</em> and <em>screening report</em> out to HR Specialist; <em>shortlist</em> out to ATS; <em>notification</em> out via E-mail Service.</div>
@@ -318,6 +343,8 @@
   <footer>AIREQ WS2026 · Block 3 exam-prep page · self-contained, no external resources</footer>
 </main>
 
+<div id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+
 <script>
 const QUESTIONS = [
   { type:"mc", q:"Which sentence is the exact definition of a model in requirements engineering?",
@@ -443,6 +470,24 @@ const QUESTIONS = [
     exp.innerHTML = "<b>Why:</b> " + item.explain;
     box.appendChild(exp);
     quiz.appendChild(box);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.trio figure img').forEach(function(img){
+    img.addEventListener('click', function(){
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('show');
+    });
+  });
+  lb.addEventListener('click', function(){ lb.classList.remove('show'); lbImg.src = ''; });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { lb.classList.remove('show'); lbImg.src = ''; }
   });
 })();
 </script>

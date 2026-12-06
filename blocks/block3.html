@@ -45,6 +45,13 @@
   .trio figure img { width:100%; height:auto; }
   @media (max-width:760px){ .trio { flex-direction:column; } }
   .trio figure img { cursor:zoom-in; }
+  .mermaid { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px;
+             overflow-x:auto; }
+  .mermaid svg { max-width:100%; height:auto; }
+  .duo { display:flex; gap:12px; align-items:flex-start; }
+  .duo > div { flex:1 1 0; min-width:0; }
+  .diagram-label { font-weight:600; font-size:.85rem; color:var(--acc); margin:10px 0 4px; }
+  @media (max-width:900px){ .duo { flex-direction:column; } }
   #lightbox { position:fixed; inset:0; background:rgba(5,8,15,.9); display:none;
               align-items:center; justify-content:center; z-index:50; cursor:zoom-out; padding:20px; }
   #lightbox.show { display:flex; }
@@ -185,8 +192,17 @@
     </ul>
 
     <figure>
-      <img src="../assets/block3/context-diagram-level0.svg" alt="Level-0 context diagram of SkillMatch AI as a data-flow diagram">
-      <figcaption>Level-0 context diagram of SkillMatch AI: the whole system as one process (<code>0.0 SkillMatch AI System</code>), external entities as rectangles, and every labelled data flow crossing the system boundary — CV / application data and job description in; match results / ranking, screening report, shortlist and notification out.</figcaption>
+      <div class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '12px'}}}%%
+flowchart TB
+  CAND["Candidate"] -->|"CV / application data"| P0(("0.0 SkillMatch AI System"))
+  ATS["Applicant Tracking System (ATS)"] -->|"job description"| P0
+  P0 -->|"match results / ranking"| HR["HR Specialist"]
+  P0 -->|"screening report"| HR
+  P0 -->|"shortlist"| ATS
+  P0 -->|"notification"| MAIL["E-mail Service"]
+      </div>
+      <figcaption>Level-0 context diagram of SkillMatch AI as a data-flow diagram (mermaid: circle = process, rectangles = terminators): the whole system as one process <code>0.0 SkillMatch AI System</code> and every labelled data flow crossing the system boundary — CV / application data and job description in; match results / ranking, screening report, shortlist and notification out.</figcaption>
     </figure>
 
     <div class="ex"><b>SkillMatch AI — Level 0 (context diagram):</b> process <code>0.0 SkillMatch AI System</code>; external entities: <b>Candidate</b>, <b>HR Specialist</b>, <b>Applicant Tracking System (ATS)</b>, <b>E-mail Service</b>. Flows: <em>CV</em> and <em>application data</em> in from Candidate; <em>job description</em> in from ATS; <em>match results / ranking</em> and <em>screening report</em> out to HR Specialist; <em>shortlist</em> out to ATS; <em>notification</em> out via E-mail Service.</div>
@@ -206,8 +222,25 @@
     </table>
 
     <figure>
-      <img src="../assets/block3/pres-07.png" alt="Use case diagram as context view">
-      <figcaption>Context view with a use case diagram: actors outside the system boundary, use cases inside, associations connecting them (book-ordering example).</figcaption>
+      <div class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '12px'}}}%%
+useCaseDiagram
+  actor "Candidate" as CAND
+  actor "HR Specialist" as HR
+  actor "ATS" as ATS
+  rectangle "SkillMatch AI" {
+    usecase "Submit CV" as UC1
+    usecase "Screen Candidate" as UC2
+    usecase "Rank Candidates" as UC3
+    usecase "Generate Screening Report" as UC4
+  }
+  CAND --> UC1
+  HR --> UC2
+  HR --> UC3
+  HR --> UC4
+  ATS --> UC4
+      </div>
+      <figcaption>Context view with a use case diagram for SkillMatch AI: actors outside the system boundary, use cases inside, plain associations connecting them (associations show no direction and no data flow).</figcaption>
     </figure>
 
     <h3>Finding and sizing use cases</h3>
@@ -221,9 +254,9 @@
     <h3>Structuring use cases: «include», «extend», generalization</h3>
     <table>
       <tr><th>Relationship</th><th>Notation</th><th>Meaning</th></tr>
-      <tr><td>«include»</td><td>Dashed arrow from the <b>base</b> use case to the <b>included</b> sub-process</td><td>The included process is a <b>reused sub-process</b> of several use cases (e.g., every screening run «include»s “Write Audit Log”).</td></tr>
-      <tr><td>«extend»</td><td>Dashed arrow from the <b>extending</b> sub-process to the <b>base</b> use case, with extension point / condition</td><td>The sub-process runs <b>additionally, only under a condition</b> (e.g., “Send Error Report” extends “Screen Candidate” at extension point “scoring service unavailable”).</td></tr>
-      <tr><td>Generalization</td><td>Hollow triangle pointing to the general use case</td><td>Specialized use cases refine a general one. Rarely used in practice — use all three sparingly to keep diagrams legible; complex relationships are often clearer in activity diagrams.</td></tr>
+      <tr><td><svg width="150" height="40" viewBox="0 0 150 40" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><defs><marker id="mInc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs><ellipse cx="32" cy="22" rx="24" ry="12" fill="#fff" stroke="#374151" stroke-width="1.2"/><text x="32" y="26" font-size="9" text-anchor="middle" fill="#111827">base</text><ellipse cx="118" cy="22" rx="24" ry="12" fill="#fff" stroke="#374151" stroke-width="1.2"/><text x="118" y="26" font-size="9" text-anchor="middle" fill="#111827">sub</text><line x1="58" y1="22" x2="92" y2="22" stroke="#374151" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#mInc)"/><text x="75" y="13" font-size="8.5" font-style="italic" text-anchor="middle" fill="#6b7280">«include»</text></svg><br><b>«include»</b></td><td>Dashed arrow from the <b>base</b> use case to the <b>included</b> sub-process</td><td>The included process is a <b>reused sub-process</b> of several use cases (e.g., every screening run «include»s “Write Audit Log”).</td></tr>
+      <tr><td><svg width="150" height="40" viewBox="0 0 150 40" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><defs><marker id="mExt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker></defs><ellipse cx="32" cy="22" rx="24" ry="12" fill="#fff" stroke="#374151" stroke-width="1.2"/><text x="32" y="26" font-size="9" text-anchor="middle" fill="#111827">ext.</text><ellipse cx="118" cy="22" rx="24" ry="12" fill="#fff" stroke="#374151" stroke-width="1.2"/><text x="118" y="26" font-size="9" text-anchor="middle" fill="#111827">base</text><line x1="92" y1="22" x2="58" y2="22" stroke="#374151" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#mExt)"/><text x="75" y="13" font-size="8.5" font-style="italic" text-anchor="middle" fill="#6b7280">«extend»</text><circle cx="60" cy="22" r="2" fill="#b45309"/><text x="75" y="36" font-size="8" text-anchor="middle" fill="#92400e">[condition at extension point]</text></svg><br><b>«extend»</b></td><td>Dashed arrow from the <b>extending</b> sub-process to the <b>base</b> use case, with extension point / condition</td><td>The sub-process runs <b>additionally, only under a condition</b> (e.g., “Send Error Report” extends “Screen Candidate” at extension point “scoring service unavailable”).</td></tr>
+      <tr><td><svg width="150" height="40" viewBox="0 0 150 40" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle"><defs><marker id="mGen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#374151" stroke-width="1.2"/></marker></defs><ellipse cx="32" cy="22" rx="27" ry="12" fill="#fff" stroke="#374151" stroke-width="1.2"/><text x="32" y="26" font-size="9" text-anchor="middle" fill="#111827">special</text><ellipse cx="118" cy="22" rx="27" ry="12" fill="#fff" stroke="#374151" stroke-width="1.2"/><text x="118" y="26" font-size="9" text-anchor="middle" fill="#111827">general</text><line x1="61" y1="22" x2="89" y2="22" stroke="#374151" stroke-width="1.2" marker-end="url(#mGen)"/></svg><br><b>Generalization</b></td><td>Hollow triangle pointing to the general use case</td><td>Specialized use cases refine a general one. Rarely used in practice — use all three sparingly to keep diagrams legible; complex relationships are often clearer in activity diagrams.</td></tr>
     </table>
 
     <h3>The textual use case specification</h3>
@@ -245,6 +278,26 @@
     Primary actor: <b>HR Specialist</b>; further actor: E-mail Service. Precondition: CV validated and stored in <code>D1 Candidate Profiles</code>; job description available in <code>D2 Job Descriptions</code>.<br>
     Main scenario: 1. HR Specialist selects a job description. 2. System retrieves CVs for the job. 3. System strips candidate PII. 4. System calculates the match score for each CV. 5. System ranks candidates and stores results; audit entry written to <code>D3 Audit Logs</code>.<br>
     Alternative: candidate requests shortlisting by e-mail → system sends shortlist via E-mail Service. Exception: scoring service unavailable → system queues the run for retry and notifies the HR Specialist. Postcondition: match scores and ranking persisted; audit log updated.</div>
+
+    <figure>
+      <div class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '12px'}}}%%
+useCaseDiagram
+  actor "HR Specialist" as HR
+  actor "E-mail Service" as MAIL
+  rectangle "SkillMatch AI" {
+    usecase "Screen Candidate (UC-03)" as SCR
+    usecase "Write Audit Log" as AUD
+    usecase "Send Error Report" as ERR
+    usecase "Send Shortlist" as SL
+  }
+  HR --> SCR
+  MAIL --> SL
+  SCR ..> AUD : «include»
+  ERR ..> SCR : «extend» [scoring service unavailable]
+      </div>
+      <figcaption>The UC-03 specification as a use case diagram: the HR Specialist runs <i>Screen Candidate</i>, which always «include»s <i>Write Audit Log</i> (dashed arrow base → included); <i>Send Error Report</i> «extend»s it only [scoring service unavailable] (dashed arrow extension → base); the shortlist alternative goes out via the E-mail Service (<i>Send Shortlist</i>).</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -270,9 +323,9 @@
       <figcaption>Decision and merge nodes (diamonds with guarded outgoing edges) and fork/join synchronization bars for parallel flows in an activity diagram.</figcaption>
     </figure>
 
-    <figure>
-      <img src="../assets/block3/pres-12.png" alt="Example activity diagram">
-      <figcaption>Example activity diagram: start node, sequential actions, guarded decision branches (e.g. “[book out of stock]”), alternative paths, and a merge before the end node (book-ordering example).</figcaption>
+    <figure class="zoomable">
+      <img src="../assets/block3/activity-diagram-skillmatch.svg" alt="SkillMatch AI screening workflow as a UML activity diagram with swimlanes and all notation elements">
+      <figcaption>SkillMatch AI screening workflow with swimlanes (Candidate / SkillMatch AI) — contains every notation element: initial node ●, actions, control flows, decision nodes with guards <code>[…]</code>, fork/join bars for the parallel compliance/bias checks, a merge before the end, flow final ✕ (invalid CV → notify candidate) and activity final ◉. Click to enlarge.</figcaption>
     </figure>
 
     <div class="ex"><b>SkillMatch AI — screening workflow with swimlanes</b> (lanes: Candidate · SkillMatch AI · HR Specialist):<br>
@@ -291,6 +344,35 @@
     </table>
     <p><b>Limit:</b> a class diagram cannot express behavior or processing logic (e.g., “if the match score is below the threshold, send a rejection”) — such functional requirements are documented as textual requirements or modeled with an activity diagram. The class model extends the glossary with structure and coherence of the domain terms.</p>
     <div class="ex"><b>SkillMatch AI — class diagram sketch:</b> <code>Candidate</code> (candidateID, skills, yearsOfExperience) — <code>0..*</code> plays role <em>applicant</em> — <code>1</code> <code>JobDescription</code> (jobID, title, requiredSkills, threshold); <code>MatchResult</code> (score, rank, createdAt) associates <code>1</code> Candidate and <code>1</code> JobDescription: one candidate has 0..* match results per job.</div>
+
+    <figure>
+      <div class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '12px'}}}%%
+classDiagram
+  direction LR
+  class Candidate {
+    +ID candidateID
+    +String name
+    +String[] skills
+    +int yearsOfExperience
+  }
+  class JobDescription {
+    +ID jobID
+    +String title
+    +String[] requiredSkills
+    +int threshold
+  }
+  class MatchResult {
+    +float score
+    +int rank
+    +Date createdAt
+  }
+  Candidate "0..*" --> "1" JobDescription : applies
+  Candidate "1" --> "0..*" MatchResult : rated
+  JobDescription "1" --> "0..*" MatchResult : rated
+      </div>
+      <figcaption>SkillMatch AI class diagram: <code>Candidate</code> 0..* applies to 1 <code>JobDescription</code>; each candidate has 0..* <code>MatchResult</code> (score, rank) per job. Static structure only — behavior is not expressible here. Vector graphic — scales crisply on browser zoom.</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -312,6 +394,43 @@
     </ul>
 
     <div class="ex"><b>SkillMatch AI — Level 1 decomposition of 0.0:</b> <code>1.0 Receive &amp; Validate CV</code> → <code>2.0 Strip Candidate PII</code> → <code>3.0 Calculate Match Score</code> → <code>4.0 Rank Candidates</code> → <code>5.0 Generate Screening Report</code>; data stores <code>D1 Candidate Profiles</code>, <code>D2 Job Descriptions</code>, <code>D3 Audit Logs</code>. All flows crossing the boundary at Level 0 (CV, job description, match results, shortlist, notifications) must reappear at Level 1 — that is interface balancing.</div>
+
+    <figure>
+      <div class="duo">
+        <div>
+          <p class="diagram-label">Level 0 — context diagram</p>
+          <div class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '12px'}}}%%
+flowchart TB
+  C0["Candidate"] -->|"CV / application data"| P0(("0.0 SkillMatch AI"))
+  A0["ATS"] -->|"job description"| P0
+  P0 -->|"match results / report"| H0["HR Specialist"]
+  P0 -->|"shortlist"| A0
+          </div>
+        </div>
+        <div>
+          <p class="diagram-label">Level 1 — functional decomposition</p>
+          <div class="mermaid">
+%%{init: {'themeVariables': {'fontSize': '10px'}}}%%
+flowchart TB
+  C1["Candidate"] -->|"CV"| P1(("1.0 Validate CV"))
+  A1["ATS"] -->|"job description"| P2(("2.0 Strip PII"))
+  P1 --> P2
+  P1 --> D1[("D1 Profiles")]
+  D1 -->|"CV data"| P3(("3.0 Calc Match Score"))
+  P2 --> P3
+  P2 --> D2[("D2 JobDesc")]
+  D2 --> P3
+  P3 --> P4(("4.0 Rank Candidates"))
+  P3 --> D3[("D3 Audit Logs")]
+  D3 --> P4
+  P4 -->|"ranking"| H1["HR Specialist"]
+  P4 -->|"shortlist"| A1
+          </div>
+        </div>
+      </div>
+      <figcaption>SkillMatch AI as DFDs: circles = processes, rectangles = terminators, cylinders = data stores. Level 0 keeps the whole system as process 0.0 with all labelled boundary flows; Level 1 decomposes into verb+noun processes 1.0–4.0 with stores D1–D3, each store mediating two functions, and all Level-0 flows reappear (interface balancing).</figcaption>
+    </figure>
 
     <h3>DFD vs. activity diagram</h3>
     <table>
@@ -344,6 +463,9 @@
 </main>
 
 <div id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+
+<script src="../assets/vendor/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });</script>
 
 <script>
 const QUESTIONS = [
@@ -478,7 +600,7 @@ const QUESTIONS = [
 (function(){
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
-  document.querySelectorAll('.trio figure img').forEach(function(img){
+  document.querySelectorAll('.trio figure img, figure.zoomable img').forEach(function(img){
     img.addEventListener('click', function(){
       lbImg.src = img.src;
       lbImg.alt = img.alt;

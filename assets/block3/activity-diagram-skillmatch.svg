@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="600" fill="#ffffff"/>
+
+  <!-- swimlane frame: Candidate / SkillMatch AI -->
+  <rect x="0" y="30" width="1000" height="570" fill="none" stroke="#9ca3af" stroke-width="1.2"/>
+  <line x1="0" y1="170" x2="1000" y2="170" stroke="#9ca3af" stroke-width="1.2"/>
+  <line x1="110" y1="30" x2="110" y2="600" stroke="#9ca3af" stroke-width="1.2"/>
+  <text x="55" y="105" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e3a8a">Candidate</text>
+  <text x="55" y="370" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e3a8a">SkillMatch AI</text>
+  <text x="55" y="388" font-size="10" text-anchor="middle" fill="#6b7280">(system)</text>
+
+  <!-- CANDIDATE lane -->
+  <circle cx="140" cy="70" r="6" fill="#374151"/>
+  <line x1="146" y1="70" x2="176" y2="70" stroke="#374151" marker-end="url(#arrF)"/>
+  <rect x="180" y="55" width="110" height="30" rx="12" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="235" y="75" font-size="11" text-anchor="middle" fill="#111827">Submit CV</text>
+  <rect x="300" y="110" width="150" height="30" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="375" y="130" font-size="10.5" text-anchor="middle" fill="#991b1b">Notify Candidate</text>
+  <line x1="450" y1="125" x2="518" y2="125" stroke="#374151" marker-end="url(#arrF)"/>
+  <circle cx="530" cy="125" r="8" fill="none" stroke="#374151" stroke-width="1.5"/>
+  <line x1="524" y1="119" x2="536" y2="131" stroke="#374151" stroke-width="1.5"/>
+  <line x1="536" y1="119" x2="524" y2="131" stroke="#374151" stroke-width="1.5"/>
+
+  <!-- SYSTEM lane -->
+  <path d="M235,85 L235,226 L311,226" fill="none" stroke="#374151" marker-end="url(#arrF)"/>
+  <rect x="315" y="210" width="120" height="32" rx="12" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="375" y="230" font-size="11" text-anchor="middle" fill="#111827">Parse CV</text>
+  <line x1="375" y1="242" x2="375" y2="253" stroke="#374151" marker-end="url(#arrF)"/>
+  <polygon points="375,257 420,285 375,313 330,285" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="375" y="289" font-size="10" text-anchor="middle" fill="#92400e">CV valid?</text>
+  <path d="M330,285 L270,285 L270,125 L296,125" fill="none" stroke="#374151" marker-end="url(#arrF)"/>
+  <text x="262" y="272" font-size="9" text-anchor="end" fill="#6b7280" paint-order="stroke" stroke="#ffffff" stroke-width="4">[invalid CV]</text>
+  <line x1="420" y1="285" x2="468" y2="285" stroke="#374151" marker-end="url(#arrF)"/>
+  <text x="432" y="274" font-size="9" fill="#6b7280" paint-order="stroke" stroke="#ffffff" stroke-width="4">[valid CV]</text>
+  <rect x="475" y="269" width="140" height="32" rx="12" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="545" y="289" font-size="10" text-anchor="middle" fill="#111827">Validate &amp; Store CV</text>
+  <path d="M545,301 L545,400 L484,400" fill="none" stroke="#374151" marker-end="url(#arrF)"/>
+  <line x1="270" y1="400" x2="480" y2="400" stroke="#374151" stroke-width="6"/>
+  <line x1="270" y1="400" x2="270" y2="426" stroke="#374151" marker-end="url(#arrF)"/>
+  <line x1="480" y1="400" x2="480" y2="426" stroke="#374151" marker-end="url(#arrF)"/>
+  <rect x="180" y="430" width="180" height="32" rx="12" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="270" y="450" font-size="10" text-anchor="middle" fill="#111827">Check Compliance Rules</text>
+  <rect x="405" y="430" width="150" height="32" rx="12" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="480" y="450" font-size="10" text-anchor="middle" fill="#111827">Check Bias Metrics</text>
+  <line x1="270" y1="462" x2="270" y2="486" stroke="#374151" marker-end="url(#arrF)"/>
+  <line x1="480" y1="462" x2="480" y2="486" stroke="#374151" marker-end="url(#arrF)"/>
+  <line x1="270" y1="490" x2="480" y2="490" stroke="#374151" stroke-width="6"/>
+  <line x1="375" y1="490" x2="375" y2="503" stroke="#374151" marker-end="url(#arrF)"/>
+  <rect x="300" y="507" width="150" height="32" rx="12" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <text x="375" y="527" font-size="10" text-anchor="middle" fill="#111827">Calculate Match Score</text>
+  <line x1="450" y1="523" x2="571" y2="523" stroke="#374151" marker-end="url(#arrF)"/>
+  <polygon points="620,495 665,523 620,551 575,523" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="620" y="527" font-size="9" text-anchor="middle" fill="#92400e">score ≥ thr?</text>
+  <line x1="665" y1="523" x2="705" y2="523" stroke="#374151" marker-end="url(#arrF)"/>
+  <text x="672" y="514" font-size="8" fill="#6b7280" paint-order="stroke" stroke="#ffffff" stroke-width="4">[score &lt; thr]</text>
+  <rect x="710" y="507" width="200" height="32" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="810" y="527" font-size="10" text-anchor="middle" fill="#991b1b">Send Rejection Notification</text>
+  <path d="M810,539 L810,562 L480,562 L480,561" fill="none" stroke="#374151" marker-end="url(#arrF)"/>
+  <path d="M620,551 L620,545 L508,545" fill="none" stroke="#374151" marker-end="url(#arrF)"/>
+  <text x="628" y="549" font-size="8" fill="#6b7280" paint-order="stroke" stroke="#ffffff" stroke-width="4">[score ≥ thr]</text>
+  <polygon points="480,531 504,545 480,559 456,545" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <line x1="456" y1="545" x2="412" y2="545" stroke="#374151" marker-end="url(#arrF)"/>
+  <circle cx="400" cy="545" r="8" fill="none" stroke="#374151" stroke-width="1.5"/>
+  <circle cx="400" cy="545" r="3.2" fill="#374151"/>
+</svg>

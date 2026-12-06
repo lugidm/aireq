@@ -1,0 +1,447 @@
+1 AI Basics
+
+Level:     L2
+Duration:
+Goal:      0.5 hours
+
+           Candidates can differentiate among the various types of AI tools and models,
+           understand how they are developed and deployed, and are familiar with key
+           concepts such as information flow, RAG and fine-tuning.
+
+Educational objectives
+
+EO 1.1     Know the variety of AI technologies and their application areas--not every AI is a
+EO 1.2     chatbot. (L1)
+           Explain what happens behind the scenes when interacting with a chatbot, can
+           describe the concept of Retrieval-Augmented Generation (RAG) and compare
+           this with fine-tuning. (L2)
+
+1.1 AI key technologies and their application areas
+
+Artificial Intelligence covers all methods that let computers perceive, reason or act in a way
+that we label intelligent. Depending on the author, you might find different categorizations of
+AI. Five appear in almost every taxonomy (for detailed definitions see chapter 6):
+
+     Machine learning (ML) / Deep learning: Algorithms learn patterns directly from data.
+     Computer vision: Computer vision transforms raw pixels into structured facts.
+     Natural language processing (NLP): NLP includes everything that turns speech or
+
+         text into meaning and vice versa. This also includes Large Language Models (LLMs),
+         discussed further in chapter 2.
+     Robotics: Robotics combines sensor fusion (integrating data from multiple sensors),
+         mapping (building a representation of the environment), path planning (deciding how
+         to move), and feedback control (adjusting actions based on sensor input) so
+         machines can autonomousily navigate and manipulate the physical world.
+     Expert systems: Expert systems capture human expertise as explicit rules and
+         ontologies, producing auditable, deterministic answers.
+
+While AI-based chatbots are handy for Requirements Engineers to draft or re-phrase
+requirements, they represent only a part of the AI toolkit. Capabilities like meeting
+transcription (speech-to-text) and UI analysis (computer vision) are often integrated into a
+single interface. This can be achieved by combining specialized AI models or, increasingly,
+by using a single, multimodal model.
+
+1.2 Behind the scenes of chatbots: from prompt to response
+           and RAG versus fine-tuning
+
+Chatbots became the best-known representatives of modern AI applications. The objective
+of this chapter is to understand the stages between typing a prompt and seeing a reply, as
+well as to distinguish fine-tuning from RAG.
+
+           AI4RE | Syllabus and study guide | ©IREB  7 | 42
+A chatbot looks like a black box. A request passes through several processing stages, each
+contributing to the answer you finally get.
+
+Knowing this backstage flow helps you troubleshoot odd responses, craft sharper prompts
+and specify realistic system requirements.
+
+The following simplified pipeline may vary slightly between different tool providers but
+captures the most important stages.
+
+     Input: The user sends a prompt with optional context items like additional files,
+         images or documents. If used in a chat, all the previous back-and-forth is added to
+         the prompt as a pre-text. Imagine the chatbot not having a memory and having to
+         read the whole conversation with each input again.
+
+     Pre-processing: The system tokenizes [SeHB2016] text, removes unsafe content and
+         normalizes language (in the case of a non-textual input type, for example speech, the
+         system will also here first convert this input to text).
+
+     Context assembly: The system context (see 3.1) and the session (or user) context are
+         merged and form the final context applicable for the current conversation.
+
+     Inference: The trained system, such as an LLM, uses its learned knowledge to
+         generate an output or make a prediction from the new input data. It is the "run-time"
+         phase where the model applies what it has learned during training. In RE, inference
+         occurs when an LLM processes a prompt containing, for example, proposed
+         requirements and then generates a reformulated requirement or identifies potential
+         issues based on its understanding.
+
+     Post-processing: The system converts raw tokens back to text or other result types
+         (for example speech or images). Optional steps like fact-checkers, profanity filters or
+         formatting rules may also be applied and vary strongly among different LLM model
+         providers.
+
+     Output: The system shows the result to the user in the chat window.
+
+Providers may loop through context assembly and inference steps, call additional tools or
+follow up with chain-of-thought (see chapter 3.2) prompts until quality criteria are met.
+
+In the step context assembly, two means of incorporating additional knowledge are:
+
+    1. Fine-tuning incorporates the additional knowledge directly in the model, thus making
+         it available for all future interactions. A drawback of this method is that the model
+         must be re-trained every time you add new information, which can be quite resource-
+         demanding. Also, the source of the knowledge is harder to pin-point, since after fine-
+         tuning it becomes part of the model.
+
+    2. RAG utilizes a separate knowledge storage which can be accessed with a search
+         engine triggered by the model. Newly added data/information is available instantly
+         without re-training of the model and the source can be traced back to the knowledge
+         storage.
+
+Fine-tuning excels when you can afford recurring training effort and need low-latency
+answers without a separate knowledge store, but it risks becoming outdated and offers no
+built-in source citations. RAG keeps content fresh and traceable.
+
+AI4RE | Syllabus and study guide | ©IREB  8 | 42
+A drawback is that RAG introduces extra search latency and depends on the quality of your
+retrieval index, i.e. the retrieved information is only valuable if it is of good quality.
+
+1.3 Key takeaways
+
+AI has so much more to offer than chatbots. For some use cases, LLMs are not the right tool.
+Matching the task to the right AI technology is key to obtaining the best possible output;
+knowing the available possibilities is key to using the full potential of AI.
+Adding knowledge to your current chatbot can be done by either fine-tuning and
+incorporating the knowledge into the model itself or by using RAG to be more flexible, adding
+knowledge from external sources on demand.
+
+AI4RE | Syllabus and study guide | ©IREB  9 | 42
+2 Large Language Models (LLMs)
+
+Level:     L1
+Duration:
+Goal:      0.5 hours
+
+           Candidates can state that LLMs are probabilistic text prediction systems and list
+           their common capabilities and limitations. Candidates know what to look for when
+           interacting with LLMs, recall criteria for reviewing their output, and list aspects to
+           consider for their responsible integration into workflows.
+
+Educational objectives
+
+EO 2.1     Know the fundamental concept of how an LLM works at a high level. (L1)
+EO 2.2     Describe how LLMs work, based on probabilistic next-word prediction and not
+           based on reasoning or understanding. (L2)
+
+2.1 The fundamental concept of LLMs
+
+The core mechanism: prediction, not understanding
+In recent years, Large Language Models [ZhWX2023] have emerged as a class of AI systems
+capable of processing and generating human-like text. They are trained on massive
+amounts of textual data and use statistical patterns in language to perform tasks such as
+drafting documents, summarizing information, or generating test cases [VoFi2025]. For a
+Requirements Engineer, understanding the capabilities and limitations of LLMs is relevant
+because these systems can support a wide range of RE activities--from eliciting and
+documenting requirements to creating domain glossaries--while also introducing new risks
+and considerations [NoeA2024], [ZaDA2025].
+
+When people try a Large Language Model for the first time, the answers can feel human. The
+text is fluent, the tone fits the question, and the result often seems to show understanding.
+The real story is simpler: LLMs are statistical text prediction systems that generate one word
+at a time based on patterns learned from training data. They do not understand or reason--
+they match patterns and continue writing. Given some words, they pick the next small chunk
+that is most likely. One can think of it as a very powerful autocomplete. That one idea
+explains most of its behavior.
+
+Probabilistic generation and its consequences
+The model is trained on a huge amount of text. During training it sees many examples of how
+words follow each other in different situations, from casual chat to technical writing. Its goal
+never changes: for any given context, guess the next token, which is a small piece of text
+that may be a word, part of a word, or punctuation. Later, when you ask a question, the
+model uses what it learned to continue your text one token at a time, each choice based on
+everything that came before.
+
+           AI4RE | Syllabus and study guide | ©IREB  10 | 42
+This works well because language is full of patterns. Grammar creates structure, common
+phrases repeat across topics, and many documents follow a predictable structure. If a
+system is very good at continuing these patterns, the output feels coherent and relevant.
+Modern models use an architecture called a transformer [VaeA2017].
+
+A key part of it, self-attention, helps the model decide which parts of your input are most
+important for the next step. That is why the model can tie a pronoun back to the right name
+or keep track of a topic that was introduced many sentences earlier.
+
+Implications and mental models for Requirements Engineering
+The important point is what the system is not doing. It is not thinking like a person, and it does
+not have an inner picture of the world. There is no intent or understanding behind the
+sentences. The model recognizes and reproduces patterns it has seen across many texts.
+Because those patterns are rich and varied, the result can look like understanding, but the
+mechanism remains a statistical prediction.
+
+At the moment of generation, the model produces a probability for each possible next token
+given the entire context so far. It then picks one and adds it to the output. Sometimes it
+selects the top choice, which tends to produce safe, steady text. Sometimes it samples from
+the distribution to add variety. A small amount of randomness can help avoid dull or
+repetitive answers. In every case the visible text is the result of many such small decisions,
+each one a choice of next token predicated on what is already there.
+
+Since this is a probabilistic process, the model can make mistakes that still sound convincing.
+If you ask it to perform a long multiplication, for example, it may output a number that looks
+reasonable but is incorrect. It did not calculate it. It simply predicted a number that
+statistically follows the pattern of a multiplication problem, without performing the actual
+calculation. To correctly calculate deterministic tasks, i.e., tasks that follow a clear algorithm,
+certain models use a tool in the background [SceA2023], such as a calculator or a code
+runner, while the language model processes the instructions and the explanation. The model
+continues to predict the text and uses the tool for the deterministic task.
+
+People sometimes ask a model to show its steps [WeeA2022]. This can improve results on
+tasks that benefit from structure. The reason is simple: the model has seen many examples
+of step-by-step explanations in its training data (from textbooks, tutorials, Q&A data), so it
+can mimic that format. Reasoning systems even run private planning steps before giving an
+answer. They draft and revise internally, then present a result. This can raise quality, but it
+does not change the core. The system is still predicting text, just arranged into several
+rounds before you see it.
+
+It helps to separate two layers (surface and factual) when you read model output. The
+surface layer covers fluency, tone, and structure, and it is usually very strong. These features
+are common in the data and easy to reproduce. The factual layer covers dates, quantities,
+names, and edge cases. This is where pure pattern matching can fail. If the training data is
+thin or inconsistent on any point, the most likely continuation may drift away from the truth.
+Connecting the model to search engines, databases, or function calls improves this layer
+because the next token prediction is grounded on fresh or computed information
+[LeeA2020]. The model still predicts, but it predicts with better inputs.
+
+AI4RE | Syllabus and study guide | ©IREB  11 | 42
+For a Requirements Engineer, the most effective mental model for an AI is a powerful
+autocomplete. This immediately clarifies its role: it is a drafting assistant, not a domain
+expert.
+
+The model is highly sensitive to patterns, so provide a clear example of the output you want
+it to generate [BreA2020]. If you need a requirement in a specific style, include a short
+example and ask the model to match it for new content. This shifts the probabilities toward
+continuations that fit your template and your style. You may even copy several user stories
+you wrote in the past to set the tone and structure. If you care about quality criteria such as
+testability, unambiguous phrasing, or measurable criteria, state these directly. The model will
+often include those features because similar instructions co-occur in its training data.
+
+In Requirements Engineering this matters for both drafting and reviewing. A vague
+instruction such as "write a requirement from this text" invites a vague continuation. A
+precise instruction that includes a template and a clear definition of the expected level of
+detail guides the output toward your standards. You can also ask the model to flag
+ambiguous terms and propose measurable alternatives. It will usually produce a useful first
+pass, since it has seen many examples of how people discuss clarity and measurement.
+
+A glimpse into the technical foundation: embeddings and vectors
+These models are not deterministic by default. If you ask the same question twice, you might
+get different answers due to the probabilistic nature of how they generate text. Even a single
+word in your prompt can nudge the model onto a different path and produce a very different
+result. This sensitivity means the model can get sidetracked by one stray term or example
+and drift away from what you want. However, multiple different answers can all be correct
+and valid responses to your prompt.
+
+A quick word on why this happens. When the model writes, it does not always pick the single
+most likely next token. It samples from a range of likely options. The setting that controls this
+randomness is called temperature: low temperature makes the model stick to safer, more
+obvious choices, which often leads to more consistent answers; higher temperature lets it
+explore and vary more, which can be useful for brainstorming but is less stable.
+
+Regardless of this variability, you should always treat AI output as a draft that needs review.
+This review serves two important purposes: first, to identify and rule out hallucinations
+(factually incorrect information the model presents as true [YeeA2023]), and second, to
+optimize the result for your specific context and requirements. The model is not reliable in
+the way a calculator is--even when it produces consistent outputs, those outputs may still
+contain errors or may not perfectly match your needs.
+
+This perspective also clarifies risk. If the model gives an incorrect number or cites the wrong
+standard, it is not failing at logic. It is succeeding at prediction in the wrong place. The
+remedy is verification and grounding. Provide the right context in your prompt, connect the
+model to retrieval or calculation tools when precision matters, and treat the output as a draft
+that needs review. None of this requires the model to understand. It only requires that you
+guide it toward the right pattern, and that you rely on tools and sources where patterns alone
+are not enough.
+
+AI4RE | Syllabus and study guide | ©IREB  12 | 42
+    If you are interested in why this may work:
+    The model also represents tokens as vectors, which are long lists of numbers. Tokens that
+    appear in similar contexts get similar vectors. This creates a kind of geometry that lines up with
+    meaning in practice. A simple example from earlier methods makes the idea concrete. The
+    difference between the vectors for king and queen tends to resemble the difference between
+    man and woman [MiSC2013]. The system is not storing dictionary entries; it is learning numerical
+    patterns that reflect how people use words.
+    This is why the model can grasp semantic meaning. Tokens that appear in similar contexts are
+    given similar numerical representations, called embeddings. In practice, this means the vector
+    for 'user requirement' is closer to 'stakeholder need' than it is to 'database schema'. This allows
+    the LLM to identify similar requirements or find dependencies, even when different terminology
+    is used.
+
+2.2 Key takeaways
+
+In summary, this chapter describes fundamental behaviors and terminology of LLMs that
+influence their application in RE. A Requirements Engineer who understands prompts,
+tokens, hallucinations, fine-tuning, and related concepts such as embeddings and RAG can
+better assess when and how to employ LLMs effectively, ensuring that generated outputs
+add value and do not compromise the quality of the requirements.
+
+AI4RE | Syllabus and study guide | ©IREB  13 | 42
+3 Prompt Engineering
+
+Level:     L2
+Duration:
+Goal:      0.5 hours
+
+           Candidates understand prompting fundamentals including quality criteria,
+           techniques and patterns, and can explain how these elements influence the
+           quality of AI-generated outputs in RE.
+
+Educational objectives
+
+EO 3.1     Explain the importance of context for producing accurate results when using AI-
+EO 3.2     based tools. (L2)
+           Name the general purpose of prompting patterns in RE and recognize how they
+           differ from prompting techniques. (L1)
+
+3.1 The importance of context
+
+Large language models like GPT, Claude, Gemini or similar generate text by predicting the
+most probable next output token. This does not indicate an "understanding" of the input and
+the current situation in a conversation. A clearly defined context narrows the solution space
+and guides the model towards domain expertise, resulting in more precise and actionable
+output.
+
+There are two layers of context that shape the quality of results:
+
+     System context: The system context is fixed for every session. It originates from the
+         system or initial prompt provided by the model's creator, the model's training data,
+         and its built-in settings like temperature, which controls the randomness of the
+         output. These factors determine aspects such as the default language, the tone of
+         responses, and the knowledge cut-off date. For example, a model may always
+         answer in English, use a neutral style, and only include knowledge up to a certain date.
+         The system context is usually not changeable but can be complemented by user
+         input. The ability to add context is limited by the context window size, which defines
+         the maximum number of tokens - input and output combined - that a model can
+         process in a single interaction.
+
+     User context: The user context is dynamic and changes with each conversation or
+         even with each message you exchange with an LLM. This may include details about
+         the project or product, such as a medical device compliant with ISO 13485, a PSD2-
+         compliant banking system, or an e-learning platform. It also covers the perspective
+         of stakeholders like nursing staff, financial analysts, or students, as well as applicable
+         standards and regulations such as IEC 62304 [IEC62304], GDPR [GDPR2016], or FDA
+         21 CFR Part 11 [FDA1997]. In addition, the user context can define the role the AI
+         should take (for example, "You are an expert Requirements Engineer"), specify the
+         purpose of the query (such as generating test cases or validating requirements), and
+         provide supporting material like templates or examples.
+
+           AI4RE | Syllabus and study guide | ©IREB  14 | 42
+When context is missing, the model relies solely on its training data and produces answers
+based on statistical probability. Such output may sound plausible but often lacks domain
+relevance and practical value. In RE, this usually means the result is neither actionable nor of
+sufficient quality.
+
+3.2 Prompting patterns and prompting techniques
+
+When interacting with large language models, output quality depends not only on context
+(what the model should know) but also on how instructions are phrased.
+
+Prompting patterns
+Prompting patterns are reusable structures that help formulate prompts consistently and
+effectively.
+One common pattern is Role-Task-Format (RTF):
+
+     Role: A description of the role the AI should assume.
+     Task: The specific job to perform.
+     Format: The expected structure of the output.
+
+    Example:
+    You are a professional business analyst who creates clear summaries of workshop results.
+    Read the following workshop notes and create a structured summary that highlights goals,
+    insights, decisions, and next steps.
+    Provide the output as short bullet points under clear section headings.
+
+By combining these three elements, users can guide the model away from generic answers
+and towards more precise and actionable results.
+Many such patterns exist (see [WheA2023]). Some important examples are:
+
+     Chain-of-Thought: Ask the AI to explain its reasoning step by step before giving the
+         final result.
+
+     CRISPE: Detailed pattern with Context, Role, Instructions, Steps, Parameters,
+         Examples.
+
+Benefits of prompting patterns
+Prompting patterns offer several advantages that improve both the quality of AI outputs
+and the efficiency of the RE process.
+
+     Practical benefits: Prompting patterns increase the usability of answers by providing
+         clear instructions upfront. Defining the desired format reduces the need for post-
+         processing and saves time. Well-structured prompts also shorten the number of
+         iterations required to reach useful results.
+
+AI4RE | Syllabus and study guide | ©IREB  15 | 42
+     Cognitive benefits: Using prompting patterns forces users to think carefully about
+         their needs before asking the AI. By making role, task, and format explicit, ambiguity
+         is minimized and the reasoning behind a prompt becomes transparent and
+         reproducible.
+
+     Methodological benefits: Prompting patterns can be reused across different tasks,
+         ensuring consistency and lowering the learning curve for new users. Within a team,
+         they create a shared standard for working with AI. When combined with prompting
+         techniques (see below), they provide both a stable structure and situational flexibility,
+         leading to more reliable and adaptable results.
+
+Prompting techniques
+Prompting techniques are situational ways of phrasing prompts. Unlike patterns, they don't
+prescribe structure but influence how the model interprets requests:
+
+     Zero-Shot: a request without providing examples
+
+    Example:
+    Please read the following interview transcript and generate a concise summary that highlights
+    the main topics, key arguments, and important statements. Avoid personal interpretations.
+    Transcript: [add interview transcript here]*
+
+     * Text in brackets [] is a placeholder for input provided by the user
+
+     Few-Shot: provide a few examples, then make your request
+
+    Example:
+    Here are two examples of how to convert requirements into user stories
+    Requirement: "Search tasks"  User Story: As a user, I want to search tasks so that I can find
+    items quickly.
+    Requirement: "Reset password"  User Story: As a user, I want to reset my password so that I
+    can regain access.
+    Now your task:
+    Convert the following requirements into User Stories:
+    - Assign priorities to task
+    - Add comments to a task
+    - Filter tasks by status
+
+AI4RE | Syllabus and study guide | ©IREB  16 | 42
+     Template-Based: provide a structure the AI shall use for its results
+
+    Example:
+    Read the following workshop notes and summarize the results. Use exactly this structure:
+    1. Workshop Title:
+    2. Date & Participants:
+    3. Main Goals: 3-5 bullet points
+    4. Key Insights: bullet list
+    5. Decisions Taken: bullet list
+    6. Open Questions / Next Steps: bullet list
+    Workshop Notes: [add workshop notes here]*
+
+     * Text in brackets [] is a placeholder for input provided by the user
+
+3.3 Key takeaways
+
+Large language models predict, they do not understand. In RE, reliable AI results depend on
+precise and complete context. Without context, outputs fall back on clichés and
+assumptions; with rich context, they reflect domain expertise. Yet good context alone is not
+sufficient: the way prompts are designed determines how effectively AI can use that
+context. Prompting patterns provide reusable structures, while prompting techniques refine
+interpretation and style. Together, they support consistent, context-aware results tailored to
+stakeholder needs.
+
+AI4RE | Syllabus and study guide | ©IREB  17 | 42
+

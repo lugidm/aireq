@@ -1,0 +1,31 @@
+Figure 3.17 shows a model of the scenario in which a customer orders a book and that
+specific book is out of stock. The Customer asks to place an Order. If the Order is invalid, a
+notification that the Order is canceled is returned. If the Order is valid, the stock is checked
+and if a book is out of stock, a print job is sent to the Printer.
+
+This is a synchronous message because we are awaiting to receive the book - even it might
+take some time to print the book. A notification is sent to the Customer that the book is out
+of stock and will be redelivered. The Order is deactivated until the book is delivered by the
+Printer.
+
+When the book is received from the Printer, the Ordering system is activated again. The
+order is picked and sent to the Customer. This completes the Order and a last notification of
+the status is sent to the Customer.
+
+                                          Figure 3.17 Example of a UML sequence diagram
+
+3.5 Glossaries
+
+Glossaries are a core means of establishing shared understanding of the terminology used
+when developing a system: they help avoid people involved as stakeholders or developers
+using and interpreting the same terms in different ways.
+
+A good glossary contains definitions for all terms that are relevant for the system, be they
+context-specific terms or everyday terms that are used with a special meaning in the
+context of the system to be developed. A glossary should also define all abbreviations and
+acronyms used. If there are synonyms (that is, different terms denoting the same thing), they
+should be marked as such. Homonyms (that is, identical terms that denote different things)
+should be avoided or at least marked as such in the glossary.
+
+Foundation Level | Handbook | © IREB  70 | 160
+

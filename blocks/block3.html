@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block 3 — Model-Based Documentation of Requirements</title>
+<style>
+  :root { --bg:#0f1420; --card:#182136; --card2:#1f2b47; --ink:#e8edf7; --mut:#9aa7c4;
+          --acc:#5b8cff; --acc2:#38c98e; --warn:#e8b23c; --bad:#e86a6a; --line:#2c3a5c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         background:var(--bg); color:var(--ink); }
+  main { max-width:980px; margin:0 auto; padding:32px 20px 64px; }
+  header.hero { background:linear-gradient(135deg,#1c2a4d,#142036); border:1px solid var(--line);
+                border-radius:14px; padding:28px 28px 22px; margin-bottom:26px; }
+  h1 { margin:0 0 6px; font-size:1.6rem; }
+  h2 { margin:34px 0 12px; font-size:1.25rem; border-bottom:2px solid var(--line); padding-bottom:6px; }
+  h3 { margin:20px 0 8px; font-size:1.02rem; color:var(--acc); }
+  .sub { color:var(--mut); margin:0; }
+  .pills { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .pill { font-size:.8rem; padding:4px 12px; border-radius:999px; border:1px solid var(--line);
+          background:var(--card); color:var(--mut); }
+  .pill.hot { border-color:var(--warn); color:var(--warn); font-weight:600; }
+  .pill.ok  { border-color:var(--acc2); color:var(--acc2); }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px;
+            padding:18px 22px; margin-bottom:18px; }
+  ul, ol { margin:8px 0; padding-left:22px; }
+  li { margin:4px 0; }
+  table { border-collapse:collapse; width:100%; font-size:.9rem; margin:10px 0; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; }
+  code { background:#0b1120; padding:1px 6px; border-radius:6px; font-size:.85em; }
+  .callout { border-left:4px solid var(--warn); background:var(--card2); border-radius:0 10px 10px 0;
+             padding:12px 16px; margin:14px 0; }
+  .callout .tagv { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--warn);
+                   font-weight:700; }
+  .callout p { margin:6px 0 0; font-size:.95rem; }
+  .tip { border-left:4px solid var(--acc2); background:var(--card2); border-radius:0 10px 10px 0;
+         padding:10px 16px; margin:14px 0; font-size:.92rem; }
+  figure { margin:16px 0; text-align:center; }
+  figure img { max-width:100%; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  figcaption { color:var(--mut); font-size:.83rem; margin-top:6px; }
+  .ex { background:var(--card2); border:1px dashed var(--line); border-radius:10px;
+        padding:10px 14px; margin:12px 0; font-size:.92rem; }
+  .ex b { color:var(--acc2); }
+  /* quiz */
+  #scorebar { position:sticky; top:0; z-index:5; background:var(--card2); border:1px solid var(--line);
+              border-radius:10px; padding:10px 16px; margin-bottom:14px; font-weight:600; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:12px;
+       padding:16px 18px; margin-bottom:14px; }
+  .q h4 { margin:0 0 10px; font-size:.98rem; }
+  .q .kind { font-size:.7rem; color:var(--mut); text-transform:uppercase; letter-spacing:.08em;
+             border:1px solid var(--line); border-radius:999px; padding:1px 8px; margin-right:8px; }
+  .opt { display:block; width:100%; text-align:left; margin:6px 0; padding:9px 12px;
+         background:var(--card2); color:var(--ink); border:1px solid var(--line); border-radius:8px;
+         cursor:pointer; font-size:.92rem; }
+  .opt:hover:not(:disabled) { border-color:var(--acc); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { border-color:var(--acc2); background:rgba(56,201,142,.14); }
+  .opt.wrong   { border-color:var(--bad);  background:rgba(232,106,106,.14); }
+  .explain { display:none; margin-top:10px; background:#0b1120; border-radius:8px;
+             padding:10px 12px; font-size:.88rem; color:var(--mut); }
+  .explain.show { display:block; }
+  .explain b { color:var(--ink); }
+  footer { margin-top:40px; color:var(--mut); font-size:.82rem; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Block 3 — Model-Based Documentation of Requirements</h1>
+    <p class="sub">UML use case diagrams &amp; use case specifications · UML activity diagrams (swimlanes, decisions, fork/join) · UML class diagrams · data-flow diagrams (Level&nbsp;0/1, interface balancing) — illustrated with the SkillMatch AI candidate-screening platform.</p>
+    <div class="pills">
+      <span class="pill">Block 3 of 5</span>
+      <span class="pill hot">Interim exam: blocks 2, 3, 4 — Block 3 is included</span>
+      <span class="pill ok">Format: knowledge sections → quiz last</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>Overview</h2>
+    <p>Requirements can be written in natural language or captured in <b>models</b>. A model is a visual, abstract picture of the system to be built: it reduces reality to what is relevant for a specific purpose, and its restricted notation makes omissions and ambiguities less likely than in free text. This block covers the model types most often used in requirements engineering: the <b>context diagram</b> (system vs. environment), the <b>UML use case diagram</b> plus its textual <b>use case specification</b>, the <b>UML activity diagram</b> for control flow and responsibilities, the <b>UML class diagram</b> for structure and data, and multi-level <b>data-flow diagrams (DFDs)</b> with their balancing rules. Throughout, <b>SkillMatch AI</b> — an automated candidate screening and ranking platform used by HR departments to evaluate incoming CVs and recommend candidates for interviews — serves as the running example.</p>
+  </section>
+
+  <section>
+    <h2>1 · Why model requirements at all?</h2>
+    <p>Natural language is imprecise: the semantics of words, phrases and sentences are ambiguous, so every reader interprets a textual requirement in their own way. Once the number or complexity of textual requirements grows, we lose the overview. A <b>diagram</b> — the diagrammatic representation of a model — shows at a glance what the system must provide, <em>provided the reader has mastered the modeling language</em>.</p>
+
+    <div class="callout">
+      <span class="tagv">Verbatim definition — exam-critical</span>
+      <p>“A model is an abstract representation of an existing part of reality or a part of reality to be created.”</p>
+    </div>
+
+    <h3>Syntax vs. semantics of a modeling language</h3>
+    <ul>
+      <li><b>Syntax</b> describes <em>which notation elements (symbols) are used</em> and <em>how they may be combined</em> (the “grammar” of the language).</li>
+      <li><b>Semantics</b> defines the <em>meaning</em> of the notation elements and of their combinations. Understanding the meaning is fundamental to prevent misinterpretation of the model.</li>
+    </ul>
+
+    <h3>Properties of a model</h3>
+    <ul>
+      <li>A model is made for a <b>specific purpose</b> and in a specific context — a model can only be used if it fits that purpose.</li>
+      <li>A model is a <b>representation of reality</b> (the “original”), reduced to its essence: information is reduced by <em>compression/aggregation</em> (condensing) and/or <em>selection</em> (showing only the relevant part). Reduce too much and the picture of reality becomes distorted.</li>
+      <li><b>Descriptive modeling</b> shows the current reality; <b>prescriptive modeling</b> indicates the future reality that is expected or required.</li>
+    </ul>
+
+    <h3>Advantages and limitations of models</h3>
+    <table>
+      <tr><th>Advantages over natural language</th><th>Limitations</th></tr>
+      <tr>
+        <td>
+          • Elements and connections are easier to understand and remember (“a picture tells more than a thousand words”).<br>
+          • Focus on a single aspect reduces the cognitive load.<br>
+          • Restricted syntax reduces possible ambiguities and omissions.<br>
+          • Higher potential for automated analysis and processing of requirements.
+        </td>
+        <td>
+          • Keeping several models that focus on different aspects consistent with each other is challenging.<br>
+          • Information from different models must be integrated for causal understanding.<br>
+          • Models focus primarily on <b>functional</b> requirements; quality requirements and constraints are usually documented in natural language alongside the model.<br>
+          • The restricted syntax cannot express every relevant item — such requirements are added as natural-language statements or a separate work product.
+        </td>
+      </tr>
+    </table>
+    <div class="tip"><b>Best of both worlds:</b> requirements models should always be accompanied by natural language; textual statements can also be linked to specific model elements (e.g., a quality requirement attached to one use case).</div>
+
+    <h3>The three perspectives on functional requirements</h3>
+    <table>
+      <tr><th>Perspective</th><th>Focus</th><th>Typical diagram types</th></tr>
+      <tr><td><b>Structure and data</b></td><td>Static structural properties of the system/domain (business objects, attributes, relationships)</td><td>UML class diagram, entity-relationship diagram</td></tr>
+      <tr><td><b>Function and flow</b></td><td>Sequence of actions transforming input into output; who is responsible for which action</td><td>UML use case diagram, UML activity diagram, data-flow diagram, BPMN</td></tr>
+      <tr><td><b>State and behavior</b></td><td>State-dependent reactions to events; life cycle of business objects</td><td>UML state machine diagram, statecharts</td></tr>
+    </table>
+
+    <h3>Quality of a requirements model</h3>
+    <p>A model (and each diagram in it) is assessed against three criteria:</p>
+    <ul>
+      <li><b>Syntactic quality</b> — does the model comply with the syntactic rules (only valid elements, correctly used)?</li>
+      <li><b>Semantic quality</b> — does it correctly and completely represent the facts?</li>
+      <li><b>Pragmatic quality</b> — is it suitable for the intended use (right degree of detail, right abstraction level, right model for the domain)?</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2 · The system in its context</h2>
+    <p>Requirements never come in isolation. The <b>system boundary</b> separates the system under consideration from its <b>context</b> — the users, existing processes and other systems that interact with it and are sources of requirements. Everything outside the relevant context (the “irrelevant environment”) is deliberately ignored. Context models specify this structural embedding and the interactions across the boundary; they are not a graphical description of the requirements themselves, but they reveal <em>sources of requirements</em> and help identify user interfaces and system interfaces that must be specified later.</p>
+
+    <figure>
+      <img src="../assets/block3/pres-05.png" alt="System in its context">
+      <figcaption>A system inside its context: users and neighboring systems interact with the system across the system boundary; everything outside the relevant context is irrelevant and left out.</figcaption>
+    </figure>
+
+    <p>There is no single standardized context notation; in practice, context models are frequently represented by <b>data-flow diagrams</b> (structured analysis) or <b>UML use case diagrams</b>, sometimes by tailored box-and-line diagrams or SysML block definition diagrams.</p>
+
+    <h3>The context diagram (Level-0 DFD)</h3>
+    <ul>
+      <li>The <b>whole system is one single process</b> (e.g., “0.0 SkillMatch AI System”), placed centrally with a clear name.</li>
+      <li>Surrounding rectangles are <b>terminators</b> (external entities: people, organizations, other systems). A terminator that provides information to the system is a <b>source</b>; one that receives information is a <b>sink</b>; a terminator can be both.</li>
+      <li><b>Labelled arrows</b> are the data flows crossing the system boundary; irrelevant details (e.g., which fields make up “CV”) are omitted at this level, and the channel (e-mail, website, form) is not yet specified.</li>
+    </ul>
+
+    <figure>
+      <img src="../assets/block3/pres-06.png" alt="Context diagram as DFD">
+      <figcaption>Context diagram drawn as a data-flow diagram: the entire system as one central process, external entities (terminators) around it, and labelled data flows crossing the boundary (book-ordering example).</figcaption>
+    </figure>
+
+    <div class="ex"><b>SkillMatch AI — Level 0 (context diagram):</b> process <code>0.0 SkillMatch AI System</code>; external entities: <b>Candidate</b>, <b>HR Specialist</b>, <b>Applicant Tracking System (ATS)</b>, <b>E-mail Service</b>. Flows: <em>CV</em> and <em>application data</em> in from Candidate; <em>job description</em> in from ATS; <em>match results / ranking</em> and <em>screening report</em> out to HR Specialist; <em>shortlist</em> out to ATS; <em>notification</em> out via E-mail Service.</div>
+  </section>
+
+  <section>
+    <h2>3 · UML use case diagrams and use case specifications</h2>
+    <p>A <b>use case diagram</b> shows the functionality the system offers to its environment, from the point of view of its direct users and other systems. Together with the textual <b>use case specifications</b>, it forms the UML use case model. Use cases systematically describe the functions within the defined scope from a user perspective — unlike a context DFD, where the system is a black box.</p>
+
+    <h3>Model elements</h3>
+    <table>
+      <tr><th>Element</th><th>Notation</th><th>Meaning</th></tr>
+      <tr><td>System boundary</td><td>Rectangle with system name</td><td>Depicts the scope of the system: use cases are <b>inside</b>, actors are always <b>outside</b>. Makes “inside vs. outside” unambiguous and supports sharpening the system boundary.</td></tr>
+      <tr><td>Actor</td><td>Stick figure (or «actor», or e.g. a clock for time-triggered processes)</td><td>A person, organization, or software/hardware system that interacts with the system. Actors are always stakeholders — but not every stakeholder is an actor (some never operate the system). The actor that starts a use case receives its benefit.</td></tr>
+      <tr><td>Use case</td><td>Ellipse with name</td><td>A functionality of the system that delivers value to an actor. The name should contain a <b>verb and a noun</b>, e.g. “Calculate Match Score”.</td></tr>
+      <tr><td>Association</td><td>Plain line actor–use case</td><td>States only that the actor interacts with / receives benefit from the use case — it documents <b>no direction and no data flow</b> (unlike DFD arrows).</td></tr>
+    </table>
+
+    <figure>
+      <img src="../assets/block3/pres-07.png" alt="Use case diagram as context view">
+      <figcaption>Context view with a use case diagram: actors outside the system boundary, use cases inside, associations connecting them (book-ordering example).</figcaption>
+    </figure>
+
+    <h3>Finding and sizing use cases</h3>
+    <ul>
+      <li>Start from <b>triggers</b>: <em>external triggers</em> (data from a neighboring system crosses the boundary, e.g. “Candidate submits CV”) and <em>time triggers</em> (a point in time is reached, e.g. nightly batch ranking — model with a clock actor).</li>
+      <li>Only <b>process-triggering actors</b> justify a use case — without them there would be no demand for it.</li>
+      <li><b>Continuity:</b> a use case runs from trigger to completion — the system’s complete reaction delivers the added value to the primary actor; do not cut the process at internal component boundaries.</li>
+      <li><b>80–20 rule:</b> if two use cases share ~80% of their process and provide similar value, model them as one use case and document the differences in the specification; if they share only ~20%, model them separately.</li>
+    </ul>
+
+    <h3>Structuring use cases: «include», «extend», generalization</h3>
+    <table>
+      <tr><th>Relationship</th><th>Notation</th><th>Meaning</th></tr>
+      <tr><td>«include»</td><td>Dashed arrow from the <b>base</b> use case to the <b>included</b> sub-process</td><td>The included process is a <b>reused sub-process</b> of several use cases (e.g., every screening run «include»s “Write Audit Log”).</td></tr>
+      <tr><td>«extend»</td><td>Dashed arrow from the <b>extending</b> sub-process to the <b>base</b> use case, with extension point / condition</td><td>The sub-process runs <b>additionally, only under a condition</b> (e.g., “Send Error Report” extends “Screen Candidate” at extension point “scoring service unavailable”).</td></tr>
+      <tr><td>Generalization</td><td>Hollow triangle pointing to the general use case</td><td>Specialized use cases refine a general one. Rarely used in practice — use all three sparingly to keep diagrams legible; complex relationships are often clearer in activity diagrams.</td></tr>
+    </table>
+
+    <h3>The textual use case specification</h3>
+    <p>Every use case is detailed in a textual specification (template-based). A complete specification contains at least:</p>
+    <table>
+      <tr><th>Field</th><th>Content</th></tr>
+      <tr><td>ID / Name</td><td>Unique identifier; the name shown in the diagram</td></tr>
+      <tr><td>Trigger</td><td>Event that starts the use case</td></tr>
+      <tr><td>Preconditions / Postconditions</td><td>States that must hold before execution / that hold after successful execution</td></tr>
+      <tr><td>Input data / Output data</td><td>Essential inputs and outputs (deliberately not shown in the diagram)</td></tr>
+      <tr><td>Result</td><td>The added business value delivered to the actor</td></tr>
+      <tr><td>Primary actor / further actors</td><td>Who receives the significant part of the value / who else participates</td></tr>
+      <tr><td>Main scenario (basic flow)</td><td>Numbered, step-by-step actor–system interaction of the normal case</td></tr>
+      <tr><td>Alternative scenarios</td><td>Optional paths that still end successfully (e.g., report export)</td></tr>
+      <tr><td>Exception scenarios</td><td>Controlled error handling when an exceptional situation occurs (e.g., system error)</td></tr>
+    </table>
+
+    <div class="ex"><b>SkillMatch AI — specification sketch for “Screen Candidate” (UC-03):</b><br>
+    Primary actor: <b>HR Specialist</b>; further actor: E-mail Service. Precondition: CV validated and stored in <code>D1 Candidate Profiles</code>; job description available in <code>D2 Job Descriptions</code>.<br>
+    Main scenario: 1. HR Specialist selects a job description. 2. System retrieves CVs for the job. 3. System strips candidate PII. 4. System calculates the match score for each CV. 5. System ranks candidates and stores results; audit entry written to <code>D3 Audit Logs</code>.<br>
+    Alternative: candidate requests shortlisting by e-mail → system sends shortlist via E-mail Service. Exception: scoring service unavailable → system queues the run for retry and notifies the HR Specialist. Postcondition: match scores and ranking persisted; audit log updated.</div>
+  </section>
+
+  <section>
+    <h2>4 · UML activity diagrams</h2>
+    <p>An <b>activity diagram</b> expresses the <b>control flow</b> between the actions/activities of a (sub)system — the processing logic of a use case scenario, a business process, or an end-to-end workflow. If the diagram stays understandable, main, alternative and exception scenarios can be modeled in one diagram via decision points. <b>Swimlanes (partitions)</b> additionally show <b>who is responsible for which action</b> (which actor or system executes it).</p>
+
+    <h3>Notation elements</h3>
+    <table>
+      <tr><th>Element</th><th>Notation</th><th>Meaning</th></tr>
+      <tr><td>Initial (start) node</td><td>Filled circle ●</td><td>Starting point of the flow</td></tr>
+      <tr><td>Activity final (end) node</td><td>Bullseye ◉</td><td>End of the activity flow (there can be several)</td></tr>
+      <tr><td>Flow final</td><td>Circle with ✕</td><td>Ends only one flow, not the whole activity</td></tr>
+      <tr><td>Action / activity</td><td>Rounded rectangle</td><td>A non-interruptible unit of work</td></tr>
+      <tr><td>Control flow</td><td>Arrow</td><td>Transition from one action to the next (edge/path); in sequential flows the next action starts only when the previous one completes</td></tr>
+      <tr><td>Decision node</td><td>Diamond</td><td>Branches the flow based on <b>guards</b> — outgoing edges labelled <code>[condition]</code>; the guard must be true for that edge to be taken</td></tr>
+      <tr><td>Merge node</td><td>Diamond</td><td>Brings together multiple <b>alternative</b> (non-concurrent) flows</td></tr>
+      <tr><td>Fork / join (synchronization bar)</td><td>Thick bar</td><td>Fork splits one flow into <b>concurrent</b> flows; join waits until <b>all</b> parallel flows have finished before continuing</td></tr>
+      <tr><td>Swimlane</td><td>Lane with header</td><td>Partition that assigns actions to a responsible actor/system</td></tr>
+    </table>
+
+    <figure>
+      <img src="../assets/block3/pres-11.png" alt="Decision, merge, fork and join notation">
+      <figcaption>Decision and merge nodes (diamonds with guarded outgoing edges) and fork/join synchronization bars for parallel flows in an activity diagram.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="../assets/block3/pres-12.png" alt="Example activity diagram">
+      <figcaption>Example activity diagram: start node, sequential actions, guarded decision branches (e.g. “[book out of stock]”), alternative paths, and a merge before the end node (book-ordering example).</figcaption>
+    </figure>
+
+    <div class="ex"><b>SkillMatch AI — screening workflow with swimlanes</b> (lanes: Candidate · SkillMatch AI · HR Specialist):<br>
+    ● → <em>Submit CV</em> (Candidate) → <em>Parse CV</em> (System) → decision <code>[CV valid?]</code>: no → <em>Notify candidate to re-upload</em> → ◉; yes → <b>fork</b> → <em>Strip Candidate PII</em> ∥ <em>Check Compliance Rules</em> → <b>join</b> → <em>Calculate Match Score</em> → decision <code>[score ≥ threshold?]</code>: yes → <em>Add to Shortlist</em> + <em>Generate Screening Report</em> (HR Specialist); no → <em>Send Rejection Notification</em> → merge → ◉.</div>
+  </section>
+
+  <section>
+    <h2>5 · UML class diagrams (structure and data)</h2>
+    <p>A <b>class diagram</b> depicts the concepts of the domain and their static structure: classes, attributes, associations, multiplicities and roles. It models what the system must <em>know</em> — not what it must <em>do</em>.</p>
+    <table>
+      <tr><th>Element</th><th>Notation</th><th>Meaning</th></tr>
+      <tr><td>Class</td><td>Rectangle, name on top, attributes below: <code>name : type</code></td><td>A set of (material or immaterial) objects with similar structure, behavior and relationships; an attribute is a typed property</td></tr>
+      <tr><td>Association</td><td>Line between classes, optional name</td><td>Relates two classes to each other</td></tr>
+      <tr><td>Multiplicity</td><td><code>n..m</code> at the association end</td><td>How many instances may participate: <code>0..1</code> (zero or one), <code>0..*</code> (zero or more), <code>1..*</code> (one or more), <code>1</code> (exactly one)</td></tr>
+      <tr><td>Role name</td><td>Label at the association end</td><td>Which role an object plays in the association</td></tr>
+    </table>
+    <p><b>Limit:</b> a class diagram cannot express behavior or processing logic (e.g., “if the match score is below the threshold, send a rejection”) — such functional requirements are documented as textual requirements or modeled with an activity diagram. The class model extends the glossary with structure and coherence of the domain terms.</p>
+    <div class="ex"><b>SkillMatch AI — class diagram sketch:</b> <code>Candidate</code> (candidateID, skills, yearsOfExperience) — <code>0..*</code> plays role <em>applicant</em> — <code>1</code> <code>JobDescription</code> (jobID, title, requiredSkills, threshold); <code>MatchResult</code> (score, rank, createdAt) associates <code>1</code> Candidate and <code>1</code> JobDescription: one candidate has 0..* match results per job.</div>
+  </section>
+
+  <section>
+    <h2>6 · Data-flow diagrams (DFDs)</h2>
+    <p>A <b>data-flow diagram</b> models requirements from the data-flow perspective: functions of the system (<b>processes</b>, drawn as circles/bubbles), <b>data flows</b> (data in motion, labelled arrows), <b>data stores</b> (data at rest, e.g. labelled “D1”), and <b>terminators</b> (external entities). Fundamental rule: <b>all input and all output data must be shown</b> in the diagram. In a DFD the arrows are <em>data</em> flows, not control flow: they express only causal dependency — a process can work only when its inputs are available; <b>no explicit sequence</b> is modeled.</p>
+
+    <h3>Levels of decomposition</h3>
+    <ul>
+      <li><b>Level 0 — context diagram:</b> the entire system as one process <code>0.0</code>, all external entities and all labelled flows crossing the boundary.</li>
+      <li><b>Level 1 — functional decomposition:</b> process 0.0 is decomposed into numbered processes <code>1.0, 2.0, 3.0, …</code>, each named with the mandatory <b>verb + noun</b> convention (e.g., “Strip Candidate PII”, “Calculate Match Score”), plus data stores <code>D1</code>, <code>D2</code>, <code>D3</code>.</li>
+    </ul>
+
+    <div class="callout">
+      <span class="tagv">Verbatim rule — exam-critical (interface balancing)</span>
+      <p>“Inputs and outputs of a function at one level must be consistently present as inputs and outputs at the next lower level.” — beginning with the context diagram: every decomposition must include all interfaces already shown at the higher level. Names may be refined (e.g., “statistics” becomes “product / regional / sales statistics”), and data can be decomposed as functions are.</p>
+    </div>
+    <ul>
+      <li><b>Data-store rule:</b> a data store is shown only at the level where it is the interface between <b>at least two functions</b>; a store written and read by the same function stays hidden inside it. From the level where a store first appears, every read/write access to it must be repeated at each lower level.</li>
+    </ul>
+
+    <div class="ex"><b>SkillMatch AI — Level 1 decomposition of 0.0:</b> <code>1.0 Receive &amp; Validate CV</code> → <code>2.0 Strip Candidate PII</code> → <code>3.0 Calculate Match Score</code> → <code>4.0 Rank Candidates</code> → <code>5.0 Generate Screening Report</code>; data stores <code>D1 Candidate Profiles</code>, <code>D2 Job Descriptions</code>, <code>D3 Audit Logs</code>. All flows crossing the boundary at Level 0 (CV, job description, match results, shortlist, notifications) must reappear at Level 1 — that is interface balancing.</div>
+
+    <h3>DFD vs. activity diagram</h3>
+    <table>
+      <tr><th>Activity diagram (control-flow view)</th><th>Data-flow diagram (data-flow view)</th></tr>
+      <tr>
+        <td>Emphasis on processing logic: sequences, branches after decisions, concurrency (fork/join). Completion of one action triggers the next; strict time flow except in parallel branches. Inputs/outputs have less importance.</td>
+        <td>Emphasis on input/output dependencies: “who produces what, who needs what?” Availability of inputs enables a process; <b>no implied sequence</b> beyond causal data dependencies. Control flow has less importance (sequence, if needed, via state diagrams).</td>
+      </tr>
+    </table>
+    <p>Both are decomposable hierarchies of functions — a powerful abstraction mechanism. Pragmatic rules: no more than <b>7 ± 2 functions per diagram</b>; if a function needs more than about half a page of textual specification, refine it further instead of writing a huge text block.</p>
+  </section>
+
+  <section>
+    <h2>7 · Choosing and combining models</h2>
+    <ul>
+      <li>Choose the model that fits the <b>purpose and perspective</b>: class diagram for structure/data, use case diagram + specification for the functional overview from the user perspective, activity diagram for process logic and responsibilities, DFD for data dependencies and interface precision, state diagram for state-dependent behavior.</li>
+      <li>Use a <b>context diagram</b> (DFD Level 0 or use case view) to fix the system boundary and all interfaces first; then refine inside the boundary.</li>
+      <li>Keep all models <b>consistent</b> with each other and with the textual requirements (balancing rules across levels; same terms in glossary and class model).</li>
+      <li>Combine models with natural language: models for overview, structure and flow; text for quality requirements, constraints, and details that a diagram cannot express.</li>
+    </ul>
+  </section>
+
+  <section id="quiz-section">
+    <h2>Quiz — check yourself (16 questions)</h2>
+    <div id="scorebar">Score: 0 / 16 · answered 0 / 16</div>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>AIREQ WS2026 · Block 3 exam-prep page · self-contained, no external resources</footer>
+</main>
+
+<script>
+const QUESTIONS = [
+  { type:"mc", q:"Which sentence is the exact definition of a model in requirements engineering?",
+    options:["A model is an abstract representation of an existing part of reality or a part of reality to be created.",
+             "A model is a diagram that replaces all textual requirements.",
+             "A model is a formal proof that the system behaves correctly.",
+             "A model is an executable prototype of the user interface."],
+    answer:0,
+    explain:"Verbatim definition (see “Why model requirements at all?”). A diagram is only the diagrammatic representation of a model; models reduce reality to its essence for a specific purpose — they do not replace text or prove correctness." },
+  { type:"tf", q:"A well-made diagram is always self-explanatory and never needs a legend, examples, or accompanying natural language.",
+    answer:false,
+    explain:"False. A model is not self-explanatory — it needs extra information (legend, examples, scenarios), and requirements models should always be accompanied by natural language, especially for quality requirements and constraints, which models can barely express (see “Advantages and limitations”)." },
+  { type:"mc", q:"In a modeling language, what is the difference between syntax and semantics?",
+    options:["Syntax defines the meaning of the symbols; semantics defines how they may be combined.",
+             "Syntax describes which notation elements (symbols) are used and how they can be combined; semantics defines the meaning of the elements and of their combinations.",
+             "Syntax and semantics are two words for the same thing.",
+             "Syntax exists only in UML; other modeling languages have only semantics."],
+    answer:1,
+    explain:"See “Syntax vs. semantics”. Syntax = the grammar of notation elements; semantics = their meaning. Misunderstood semantics is the main risk of model misinterpretation." },
+  { type:"tf", q:"Models focus primarily on functional requirements; quality requirements and constraints are usually documented in natural language alongside the model.",
+    answer:true,
+    explain:"True. That is one of the known limitations of models (see the limitations column in “Advantages and limitations”). Quality requirements (performance, security, …) and constraints are typically attached as text to the model or kept in a separate work product." },
+  { type:"mc", q:"Which diagram type belongs to the structure-and-data perspective of functional requirements?",
+    options:["UML activity diagram", "Data-flow diagram", "UML class diagram", "UML state machine diagram"],
+    answer:2,
+    explain:"See “The three perspectives”. Class diagrams (and ERDs) model structure and data; activity/DFD/use case diagrams model function and flow; state diagrams model state and behavior." },
+  { type:"tf", q:"In a UML use case diagram, the association line between an actor and a use case shows the direction of the data flow between them.",
+    answer:false,
+    explain:"False. The association only expresses that the actor interacts with the use case and receives its benefit — it documents no direction and no data flow. Labelled, directed data flows are the job of DFDs (see “Model elements” in the use case section)." },
+  { type:"mc", q:"Which statement about use case diagrams is correct?",
+    options:["Actors are drawn inside the system boundary so they are part of the system.",
+             "A use case name should be built from a verb and a noun (e.g., “Calculate Match Score”), and actors always stay outside the system boundary.",
+             "The system boundary rectangle contains the actors but not the use cases.",
+             "Use cases are named after the classes of the class diagram."],
+    answer:1,
+    explain:"See “Model elements”: the boundary rectangle holds the use cases; actors are always outside. Use case names follow verb + noun so the ellipse briefly describes the offered function (e.g., in SkillMatch AI: “Screen Candidate”, “Generate Screening Report”)." },
+  { type:"mc", q:"In SkillMatch AI every screening run must write an audit log, and only if the scoring service fails an additional error report is sent. How should this be modeled in the use case diagram?",
+    options:["Both as «include» arrows from the main use case.",
+             "Audit logging as «include» (dashed arrow from the base use case to the included sub-process); the error report as «extend» (dashed arrow from the extension to the base use case, with the condition as extension point).",
+             "Both as «extend» arrows, because both are optional.",
+             "With generalization arrows from both sub-processes to the main use case."],
+    answer:1,
+    explain:"See “Structuring use cases”. «include» = mandatory reused sub-process, arrow base → included. «extend» = conditional additional behavior, arrow extension → base, condition noted at the extension point. Note the arrow directions — they are opposite." },
+  { type:"mc", q:"Which set of fields must a detailed textual use case specification contain at least?",
+    options:["Only the numbered main scenario.",
+             "ID, name, trigger, preconditions and postconditions, input/output data, result, primary actor, main scenario, alternative scenarios, and exception scenarios.",
+             "Only the UML class attributes of the involved objects.",
+             "Only preconditions; everything else belongs into the diagram."],
+    answer:1,
+    explain:"See the specification table in the use case section. The diagram shows structure; the specification carries the detail — pre/postconditions, the step-by-step main flow, alternative flows (still successful) and exception flows (controlled error handling)." },
+  { type:"tf", q:"A Level-0 context diagram models the entire system as a single process (e.g., “0.0 SkillMatch AI System”), shows all external entities (terminators), and labels every data flow crossing the system boundary.",
+    answer:true,
+    explain:"True — see “The context diagram”. The terminators are the sources/sinks (an entity can be both); arrows are labelled with the information transferred, and irrelevant detail is omitted at this level." },
+  { type:"mc", q:"Level 0 shows the flow “CV” from the Candidate into process 0.0. What does interface balancing require at Level 1?",
+    options:["Nothing — lower levels may drop boundary flows.",
+             "Every external flow that crosses the boundary at Level 0 must also appear at Level 1 (names may be refined, data may be decomposed).",
+             "Only outgoing flows must be balanced; incoming flows may disappear.",
+             "Flows may be replaced by data stores at the lower level."],
+    answer:1,
+    explain:"Verbatim balancing rule (see the callout in the DFD section): inputs and outputs of a function at one level must be consistently present at the next lower level, starting with the context diagram. This is what keeps levels consistent — e.g., “CV” at Level 0 may become “parsed CV fields” at Level 1." },
+  { type:"mc", q:"Which Level-1 decomposition of the SkillMatch AI context diagram follows the DFD conventions?",
+    options:["Processes named with nouns only (e.g., “Profiles”, “Scores”), numbered 1, 2, 3.",
+             "Processes numbered 1.0, 2.0, 3.0, … and named verb + noun (e.g., “1.0 Receive & Validate CV”, “3.0 Calculate Match Score”), data stores D1 Candidate Profiles, D2 Job Descriptions, D3 Audit Logs, and all Level-0 boundary flows preserved.",
+             "Data stores may only appear at Level 0, never at Level 1.",
+             "Processes are numbered 0.1, 0.2, 0.3 inside the context process."],
+    answer:1,
+    explain:"See “Levels of decomposition”. Level-1 processes get decimal numbers under their parent (1.0, 2.0, …) and verb + noun names; data stores are labelled D1, D2, …; and the balancing rule from the previous question applies." },
+  { type:"mc", q:"In an activity diagram, after “Calculate Match Score” a fork splits the flow into “Check Compliance Rules” and “Check Bias Metrics”, which later meet at a join. What does the join mean?",
+    options:["The action after the join starts as soon as the first of the two parallel actions finishes.",
+             "The two branches are mutually exclusive alternatives.",
+             "The action after the join executes only after all parallel branches have finished.",
+             "The join restarts the fork if one branch fails."],
+    answer:2,
+    explain:"See “Notation elements” in the activity diagram section: a fork splits one flow into concurrent flows; a join synchronizes them — the outgoing action waits for ALL incoming parallel flows. Alternatives are handled by decision/merge diamonds, not by fork/join." },
+  { type:"tf", q:"In a data-flow diagram, the arrows between processes represent the sequence in which the processes are executed (control flow).",
+    answer:false,
+    explain:"False. DFD arrows are data flows: they express only causal dependency — a process can run when its inputs are available. No explicit sequence is modeled; if a sequence must be expressed, state transition diagrams supplement the DFD (see “DFD vs. activity diagram”)." },
+  { type:"mc", q:"When may a data store (e.g., D3 Audit Logs) be shown in a DFD?",
+    options:["Only in the Level-0 context diagram.",
+             "Never — data stores exist only in class diagrams.",
+             "At the level where it is the interface between at least two functions; a store written and read by the same function stays hidden inside it, and from the level where it first appears every access must be repeated at all lower levels.",
+             "Whenever a function needs to remember something, even if only that one function uses it."],
+    answer:2,
+    explain:"This is the data-store balancing rule (see the DFD section). It keeps diagrams clean: stores appear exactly where they mediate between functions, and their accesses are balanced across levels just like data flows." },
+  { type:"tf", q:"Swimlanes (partitions) in a UML activity diagram show which actor or system is responsible for each action.",
+    answer:true,
+    explain:"True. Swimlanes partition the diagram into lanes per responsible party — e.g., in the SkillMatch AI workflow the lanes Candidate / SkillMatch AI / HR Specialist assign “Submit CV” to the candidate and “Calculate Match Score” to the system (see the activity diagram section)." }
+];
+
+(function renderQuiz(){
+  const quiz = document.getElementById("quiz");
+  const scorebar = document.getElementById("scorebar");
+  let answered = 0, score = 0;
+  QUESTIONS.forEach(function(item, qi){
+    const box = document.createElement("div");
+    box.className = "q";
+    const h = document.createElement("h4");
+    const kind = document.createElement("span");
+    kind.className = "kind";
+    kind.textContent = (item.type === "mc" ? "MC" : "True/False") + " · Q" + (qi+1);
+    h.appendChild(kind);
+    h.appendChild(document.createTextNode(item.q));
+    box.appendChild(h);
+    const opts = (item.type === "mc") ? item.options : ["True", "False"];
+    const correctIdx = (item.type === "mc") ? item.answer : (item.answer ? 0 : 1);
+    const btns = opts.map(function(text, oi){
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.textContent = (item.type === "mc" ? String.fromCharCode(97+oi) + ") " : "") + text;
+      b.addEventListener("click", function(){
+        btns.forEach(function(x){ x.disabled = true; });
+        if (oi === correctIdx) { b.classList.add("correct"); score++; }
+        else { b.classList.add("wrong"); btns[correctIdx].classList.add("correct"); }
+        answered++;
+        scorebar.textContent = "Score: " + score + " / " + QUESTIONS.length + " · answered " + answered + " / " + QUESTIONS.length;
+        exp.classList.add("show");
+      });
+      box.appendChild(b);
+      return b;
+    });
+    const exp = document.createElement("div");
+    exp.className = "explain";
+    exp.innerHTML = "<b>Why:</b> " + item.explain;
+    box.appendChild(exp);
+    quiz.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>

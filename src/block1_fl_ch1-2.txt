@@ -1,0 +1,858 @@
+1 Introduction and Overview
+
+In this chapter, you will learn what Requirements Engineering (RE) is all about and the value
+that RE brings.
+
+1.1 Requirements Engineering: What
+
+Since the beginning of human evolution, humans have been building technical and
+organizational systems to support them in completing tasks or achieving objectives. With the
+rise of engineering, humans have also started to build systems that automate human tasks.
+Whenever humans decide to build a system to support or automate human tasks, they have
+to figure out what to build. This means that they have to learn about the desires and needs of
+the persons or organizations who will use the system, benefit from it, or be impacted by it. In
+other words, they need to know about the requirements for that system. Requirements form
+the basis for any development or evolution of systems or parts thereof. Requirements
+always exist, even when they are not explicitly captured and documented.
+The term requirement denotes three concepts [Glin2025]:
+
+   Definition 1.1. Requirement:
+   1. A need perceived by a stakeholder.
+   2. A capability or property that a system shall have.
+   3. A documented representation of a need, capability, or property.
+
+A systematically represented collection of requirements--typically for a system--that
+satisfies given criteria is called a requirements specification.
+We distinguish between three kinds of requirements:
+
+     Functional requirements concern a result or behavior that shall be provided by a
+         function of a system. This includes requirements for data or the interaction of a
+         system with its environment.
+
+     Quality requirements pertain to quality concerns that are not covered by functional
+         requirements -- for example, performance, availability, security, or reliability.
+
+     Constraints are requirements that limit the solution space beyond what is necessary
+         to meet the given functional requirements and quality requirements.
+
+Note that dealing with requirements for projects or development processes is outside the
+scope of this handbook.
+Distinguishing between functional requirements, quality requirements, and constraints is not
+always straightforward. One proven way to differentiate between them is to ask for the
+concern that a requirement addresses: if the concern is about required results, behavior, or
+
+Foundation Level | Handbook | © IREB  10 | 160
+interactions, we have a functional requirement. If it is a quality concern that is not covered by
+the functional requirements, we have a quality requirement. If the concern is about
+restricting the solution space but is neither a functional nor a quality requirement, we have a
+constraint. The popular rule "What the system shall do  functional requirement vs. how the
+system shall do it  quality requirement" frequently leads to misclassifications, particularly
+when requirements are specified in great detail or when quality requirements are very
+important.
+For example, the requirement "The customer entry form shall contain fields for the
+customer's name and first name, taking up to 32 characters per field, displaying at least 24
+characters, left-bound, with a 12 pt. sanserif font" is a functional requirement even though it
+contains a lot of information about how. As another example, consider a system that
+processes the measurement data produced by the detector of a high-energy particle
+accelerator. Such detectors produce enormous quantities of data in real time. If you ask a
+physicist "What shall the system do?", one of the first answers would probably be that the
+system must be able to cope with the volume of data produced. However, requirements
+concerning data volume or processing speed are quality requirements [Glin2007] and not
+functional requirements.
+When people take a systematic and disciplined approach to the specification and
+management of requirements, we call this Requirements Engineering (RE). The following
+definition of Requirements Engineering also reflects why we perform RE.
+
+   Definition 1.2. Requirements Engineering (RE):
+   The systematic and disciplined approach to the specification and
+   management of requirements with the goal of understanding the
+   stakeholders' desires and needs and minimizing the risk of
+   delivering a system that does not meet these desires and needs.
+
+The concept of stakeholders [GlWi2007] is a fundamental principle of Requirements
+Engineering (see Chapter 2).
+
+   Definition 1.3. Stakeholder:
+   A person or organization who influences a system's requirements or
+   who is impacted by that system.
+
+Note that influence can also be indirect. For example, some stakeholders may have to follow
+instructions issued by their managers or organizations.
+
+Foundation Level | Handbook | © IREB  11 | 160
+Following the definition in the CPRE RE glossary [Glin2025], we use the term system in a
+broad sense in this handbook:
+
+   Definition 1.4. System:
+   1. In general: a principle for ordering and structuring.
+   2. In engineering: a coherent, delimitable set of elements that--by
+   coordinated action--achieve some purpose.
+
+Note that a system may comprise other systems or components as subsystems. The
+purposes achieved by a system may be delivered by:
+
+     Deploying the system at the place(s) where it is used
+     Selling/providing the system to its users as a product
+     Having providers who offer the system's capabilities to users as services
+We therefore use the term system as an umbrella term which includes products, services,
+apps, or devices.
+
+1.2 Requirements Engineering: Why
+
+Developing systems (building new ones as well as evolving existing ones) is an expensive
+endeavor and constitutes a high risk for all participants. At the same time, systems that have
+practical relevance are too large for a single person to grasp intellectually. Therefore,
+engineers have developed various principles and practices for handling the risk when
+developing a system and for mastering the intellectual complexity. Requirements
+Engineering provides the principles and practices for the requirements perspective.
+Adequate Requirements Engineering (RE) adds value [Glin2016], [Glin2008] to the process of
+developing a system:
+
+     RE minimizes the risk of failure or costly modifications in later development stages.
+         The early detection and correction of wrong or missing requirements is much cheaper
+         than the correction of errors and rework caused by missing or wrong requirements in
+         later development stages or even after deployment of a system.
+
+     RE eases the intellectual complexity involved in understanding the problem that a
+         system is supposed to solve and reflecting on potential solutions.
+
+     RE provides a proper basis for estimating development effort and cost.
+     RE is a prerequisite for testing the system properly.
+Typical symptoms of inadequate RE are missing, unclear, or wrong requirements due to:
+     Development teams rushing right into implementing a system due to schedule
+
+         pressure
+     Communication problems between parties involved--in particular, between
+
+         stakeholders and system developers and among the stakeholders themselves
+
+Foundation Level | Handbook | © IREB  12 | 160
+     The assumption that the requirements are self-evident, which is wrong in most cases
+     People conducting RE activities without having adequate education and skills
+
+1.3 Requirements Engineering: Where
+
+Requirements Engineering can be applied to requirements for any kind of system. However,
+the dominant application case for RE today involves systems in which software plays a major
+role. Such systems consist of software components, physical elements (technical products,
+computing hardware, devices, sensors, etc.), and organizational elements (persons,
+positions, business processes, legal and compliance issues, etc.).
+
+Systems that contain both software and physical components are called cyber-physical
+systems.
+
+Systems that span software, hardware, people, and organizational aspects are called socio-
+technical systems.
+
+Depending on the perspective taken, requirements occur in various forms:
+
+System requirements describe how a system shall work and behave--as observed at the
+interface between the system and its environment--so that the system satisfies its
+stakeholders' desires and needs. In the case of pure software systems, we speak of software
+requirements.
+
+Stakeholder requirements express stakeholders' desires and needs that shall be satisfied by
+building a system, seen from the stakeholders' perspective.
+
+User requirements are a subset of the stakeholder requirements. They cover the desires and
+needs of the users of a system.
+
+Domain requirements specify required domain properties of a socio-technical or cyber-
+physical system.
+
+Business requirements focus on the business goals, objectives, and needs of an organization
+that shall be achieved by employing a system (or a collection of systems).
+
+The forms of occurrence as presented above match those defined in the standard
+[ISO29148], with the exception of domain requirements. Due to their importance, we treat
+domain requirements as a form of their own. The role and importance of domain
+requirements are discussed in Section 2.2, Principle 4.
+
+1.4 Requirements Engineering: How
+
+The major tasks in RE are the elicitation (Chapter 4), documentation (Chapter 3), validation
+(Section 4.4), and management (Chapter 6) of requirements. Tool support (Chapter 7) can
+help perform these tasks. Requirements analysis and requirements conflict resolution are
+considered to be part of elicitation.
+
+However, there is no universal process that describes when and how RE should be
+performed when developing a system. For every system development that needs RE
+
+Foundation Level | Handbook | © IREB  13 | 160
+activities, a suitable RE process must be tailored from a broad range of possibilities. Factors
+that influence this tailoring include, for example:
+
+     The overall system development process--in particular, linear and plan-driven vs.
+         iterative and agile
+
+     The development context--in particular, the relationship between the supplier, the
+         customer(s), and the users of a system
+
+     The availability and capability of the stakeholders
+
+There is also a mutual dependency between the requirements work products to be produced
+(see Section 3.1) and the RE process to be chosen. More details are given in Chapter 5.
+
+1.5 The Role and Tasks of a Requirements Engineer
+
+In practice, very few people have the job title Requirements Engineer. We consider people to
+act in the role of a Requirements Engineer when they:
+
+     Elicit, document, validate, and/or manage requirements as part of their duties
+     Have in-depth knowledge of RE, which enables them to define RE processes, select
+
+         appropriate RE practices, and apply these practices properly
+     Are able to bridge the gap between the problem and potential solutions
+
+The role of Requirements Engineer is part of several job functions defined by organizations.
+For example, business analysts, application specialists, product owners, systems engineers,
+and even developers may act in the role of a Requirements Engineer. Having RE knowledge
+and skills is also useful for many other professionals--for example, designers, testers, system
+architects, or CTOs.
+
+1.6 What to Learn about Requirements Engineering
+
+The set of skills that a Requirements Engineer must learn consists of various elements. The
+foundational elements are covered in the subsequent chapters of this handbook.
+
+Beyond technical and analytical skills, a Requirements Engineer also needs what are referred
+to as soft skills: the ability to listen, moderate, negotiate, and mediate, as well as empathy for
+stakeholders and openness to the needs and ideas of others.
+
+RE is governed by a set of fundamental principles that apply to all tasks, activities, and
+practices of RE. These principles are presented in Chapter 2.
+
+Requirements can be documented in various forms. Various work products can be created
+at different levels of maturity and detail, from rather informal and temporary ones to very
+detailed and structured work products that adhere to strict representation rules. It is
+important to select work products and forms of documentation that are adequate for the
+situation at hand and to create the chosen work products properly. Work products and
+documentation practices are presented in Chapter 3.
+
+Foundation Level | Handbook | © IREB  14 | 160
+Requirements can be elaborated (i.e., elicited and validated) with various practices. A
+Requirements Engineer must be able to select the practices that are best suited in a given
+situation and apply these practices properly. Elaboration practices are presented in
+Chapter 4.
+
+Understanding possible processes and working structures enables Requirements Engineers
+to define a way of working that fits with the specific needs of the system development
+situation at hand. Processes and working structures are presented in Chapter 5.
+
+Existing requirements can be managed with various practices. Requirements Engineers
+should be able to understand which requirements management practices support them for
+which tasks. Management practices are presented in Chapter 6.
+
+Tools make RE more efficient. Requirements Engineers need to know how RE tools can
+support them and how to select a suitable tool for their situation. Tool support is discussed
+briefly in Chapter 7.
+
+1.7 Further Reading
+
+The RE terminology used in this handbook is defined in the CPRE Glossary of Requirements
+Engineering Terminology [Glin2025]. Glinz and Wieringa [GlWi2007] explain the notion of
+stakeholders. Lawrence, Wiegers, and Ebert [LaWE2001] briefly discuss the risks and pitfalls
+of RE.
+
+Gause and Weinberg [GaWe1989] wrote one of the first textbooks on RE, which is still worth
+looking at. Pohl [Pohl2010], Robertson and Robertson [RoRo2012] and Wiegers and Beatty
+[WiBe2013] are popular textbooks on RE. The course notes of Glinz [Glin2019] provide a
+slide-based introduction to RE. The textbook by van Lamsweerde [vLam2009] presents a
+goal-oriented approach to RE. Jackson [Jack1995] contributes an insightful collection of
+essays about software requirements.
+
+There are also textbooks in languages other than English. For example, Badreau and
+Boulanger [BaBo2014] have written an RE textbook in French. The books by Ebert
+[Eber2022], Pohl and Rupp [PoRu2021], and Rupp [Rupp2020] are popular RE textbooks
+written in German. [CLSZ2021] is a textbook in Dutch.
+
+[PoRu2021] and [CLSZ2021] are aligned with version 3.2 of the CPRE Foundation Level
+Syllabus. Note that [PoRu2015], which was the official textbook for the IREB CPRE
+Foundation Level version 2.2, is no longer aligned with the current version of the CPRE
+Foundation Level Syllabus.
+
+Foundation Level | Handbook | © IREB  15 | 160
+2 Fundamental Principles of Requirements
+   Engineering
+
+In this chapter, you will learn about nine basic principles of Requirements Engineering (RE).
+
+2.1 Overview of Principles
+
+RE is governed by a set of fundamental principles that apply to all tasks, activities, and
+practices in RE. A task is a coherent chunk of work to be done (for example, eliciting
+requirements). An activity is an action or a set of actions that a person or group performs to
+accomplish a task (for example, identifying stakeholders when eliciting requirements). A
+practice is a proven way of how to carry out certain types of tasks or activities (for example,
+using interviews to elicit requirements from stakeholders).
+The principles listed in Table 2.1 form the basis for the practices presented in the subsequent
+chapters of this handbook.
+
+Table 2.1 Nine fundamental principles of Requirements Engineering
+
+ 1. Value orientation: Requirements are a means to an end, not an end in itself
+
+ 2. Stakeholders: RE is about satisfying the stakeholders' desires and needs
+
+ 3. Shared understanding: Successful systems development is impossible without a common basis
+
+ 4. Context: Systems cannot be understood in isolation
+
+ 5. Problem, requirement, solution: An inevitably intertwined triple
+
+ 6. Validation: Non-validated requirements are useless
+
+ 7. Evolution: Changing requirements are no accident, but the normal case
+
+ 8. Innovation: More of the same is not enough
+
+ 9. Systematic and disciplined work: We can't do without in RE
+
+2.2 The Principles Explained
+
+2.2.1 Principle 1 - Value orientation: Requirements are a
+       means to an end, not an end in itself
+
+The act of writing requirements is not a goal by itself. Requirements are useful--and the
+effort invested in Requirements Engineering is justified--only if they add value
+[Glin2016], [Glin2008], cf. Section 1.2. We define the value of a requirement as being its
+benefit minus its cost. The benefit of a requirement is the degree to which it contributes to
+
+Foundation Level | Handbook | © IREB  16 | 160
+building successful systems (that is, systems that satisfy the desires and needs of their
+stakeholders) and to reducing the risk of failure and costly rework in system development.
+The cost of a requirement amounts to the cost for eliciting, validating, documenting, and
+managing it.
+
+Reducing the risk of rework during development is a constituent part of the benefit of a well-
+crafted requirement. Detecting and fixing a missed or wrong requirement during
+implementation or when the system is already in operation can easily cost one or two orders
+of magnitude more than specifying that requirement properly right from the beginning.
+Consequently, a significant amount of the benefit of requirements comes from costs saved
+during the implementation and operation of a system.
+
+In other words, the benefits of RE are often long-term benefits, whereas the costs are
+immediate. This must be kept in mind when setting up a new project. Reducing costs in the
+short term by spending less for RE has a price: it considerably increases the risk of expensive
+rework in later stages of the project.
+
+The value of Requirements Engineering can be considered to be the cumulative value of the
+requirements specified. As customers typically pay for systems to be implemented, but not
+for the requirements needed to do that, the economic value of RE is mostly an indirect one.
+This effect is reinforced by the fact that the benefit of requirements that stem from reduced
+rework costs is an indirect one: it saves costs during implementation and operation.
+
+    The economic effects of Requirements Engineering are mostly indirect ones; RE as such just
+    costs.
+
+To optimize the value of a requirement, Requirements Engineers have to strike a proper
+balance between the benefit and the cost of a requirement. For example, eliciting and
+documenting a stakeholder's need as a requirement eases the communication of this need
+among all parties involved. This increases the probability that the system to be built will
+eventually satisfy this need, which constitutes a benefit. The less ambiguously and the more
+precisely the requirement is stated, the higher its benefit, because this reduces the risk of
+costly rework due to misinterpretation of the requirements by the system architects and
+development teams. On the other hand, increasing the degree of unambiguity and precision
+of a requirement also increases the cost involved in eliciting and documenting the
+requirement.
+
+Actually, the amount of RE required to achieve requirements with optimal value depends on
+numerous factors given by the specific situation in which requirements are being created
+and used. Obviously, the risk of building a system that eventually does not satisfy the desires
+and needs of its stakeholders, which may result in failure or costly rework, is the driving force
+that determines the amount of RE required. First and foremost, the criticality of every
+requirement should be assessed in terms of the importance of the stakeholder(s) who state
+the requirement (see Principle 2) and the impact of missing the requirement (Figure 2.1).
+
+Foundation Level | Handbook | © IREB  17 | 160
+                          Figure 2.1 Assessing the criticality of a requirement [Glin2008]
+
+In addition, the following influencing factors should be considered:
+
+     Effort needed to specify the requirement
+     Distinctiveness of the requirement (how much it contributes to the success of the
+
+         overall system)
+     Degree of shared understanding between stakeholders and developers and among
+
+         stakeholders
+     Existence of reference systems (that can serve as a specification by example)
+     Length of feedback cycle (the time between getting a requirement wrong and
+
+         detecting the error)
+     Kind of customer-supplier relationship
+     Regulatory compliance required
+
+We summarize this issue in two rules of thumb:
+
+     The optimal amount of RE to be invested depends on the specific situation and is
+         determined by many influencing factors.
+
+     The effort invested into RE should be inversely proportional to the risk you are willing
+         to take.
+
+2.2.2 Principle 2 - Stakeholders: RE is about satisfying
+       the stakeholders' desires and needs
+
+The eventual goal of building a system is that the system, when it is used, solves problems
+that its users need to solve and satisfies the expectations of further people--for example,
+those who have ordered and paid for the system, or those who are responsible for security in
+the organization that uses the system. Therefore, we have to figure out the needs and
+expectations of the people who have a stake in the system, the system's stakeholders
+[GlWi2007]. The core goals of RE are understanding the stakeholders' desires and needs and
+minimizing the risk of delivering a system that does not meet these desires and needs; see
+Definition 1.2 in Section 1.2.
+
+Foundation Level | Handbook | © IREB  18 | 160
+Every stakeholder has a role in the context of the system to be built--for example, user,
+client, customer, operator, or regulator. Depending on the RE process used, the developers
+of a system can also be stakeholders. This is frequently the case in agile and in market-
+oriented development. A stakeholder may also have more than one role at the same time.
+For every relevant stakeholder role, suitable people acting in this role must be selected as
+representatives.
+
+For stakeholder roles with too many individuals or when individuals are unknown, personas
+(fictitious characters that represent a group of users with similar characteristics) can be
+defined as a substitute. For systems that are already in use, users who provide feedback
+about the system or ask for new features should also be considered as stakeholders.
+
+It makes sense to classify the stakeholders into three categories with respect to the degree
+of influence that a stakeholder has on the success of the system:
+
+     Critical: not considering these stakeholders will result in severe problems and
+         probably make the system fail or render it useless.
+
+     Major: not considering these stakeholders will have an adverse impact on the success
+         of the system but not make it fail.
+
+     Minor: not considering these stakeholders will have no or minor influence on the
+         success of the system.
+
+This classification is helpful when assessing the criticality of a requirement (see Figure 2.1)
+and when negotiating conflicts between stakeholders (see below).
+
+It is not sufficient to consider only the requirements of end users and customers. Doing this
+would mean that we might miss critical requirements from other stakeholders, which can
+easily lead to development projects that fail or overrun their budgets and deadlines.
+
+    Involving the right people in the relevant stakeholder roles is crucial for successful RE.
+
+Practices for identifying, prioritizing, and working with stakeholders are discussed in
+Chapter 4.
+
+Stakeholders in different roles naturally have different viewpoints [NuKF2003] of a system
+to be developed. For example, users typically want a system to support their tasks in an
+optimal way, the managers who order the system want to get it at a reasonable cost, and the
+organization's chief security officer cares primarily about the security of the system. Even
+stakeholders in the same role may have different needs. For example, in the group of end
+users, casual users have user interface requirements that may differ strongly from those of
+professional users.
+
+As a consequence, it is not sufficient to just collect requirements from stakeholders. It is vital
+to identify inconsistencies and conflicts between the requirements of different stakeholders
+and to resolve these, be it by finding a consensus, by overruling, or by specifying system
+variants for stakeholders who factually have different needs; see Section 4.3.
+
+Foundation Level | Handbook | © IREB  19 | 160
+2.2.3 Principle 3 - Shared understanding: Successful
+       systems development is impossible without a common basis
+
+System development, including RE, is a multi-person endeavor. To make such an endeavor a
+success, the people involved need a shared understanding of the problem and the
+requirements that stem from it [GlFr2015].
+
+RE creates, fosters, and secures shared understanding between and among the parties
+involved: stakeholders, Requirements Engineers, and developers. We distinguish between
+two forms of shared understanding:
+
+     Explicit shared understanding is achieved through carefully elicited, documented, and
+         agreed requirements. This is the primary goal of RE in plan-driven processes.
+
+     Implicit shared understanding is based on shared knowledge about needs, visions,
+         context, etc. When requirements are not fully specified in writing, reliance on implicit
+         shared understanding is key. This is particularly the case in any form of agile RE.
+
+Both implicit and explicit shared understanding may be false, meaning that people believe
+that they have a shared understanding of an issue but in fact interpret this issue in different
+ways. Therefore, we can never rely blindly on shared understanding. Instead, the task of RE is
+to create and foster shared understanding and also secure it--that is, assess whether there is
+a true shared understanding. To limit the effort for archeving this, it is vital to concentrate on
+shared understanding about relevant things--that is, those aspects that lie within the context
+boundary of a system (cf. Principle 4).
+
+Figure 2.2 Different situations of shared understanding--illustrated with an example of a couple
+                                       that wants to install a swing for their children
+
+Foundation Level | Handbook | © IREB  20 | 160
+Even with a perfect shared understanding, important requirements may still be missed
+because nobody considered them. Figure 2.2 illustrates different situations of shared
+understanding with a simple example of a couple that wants to install a swing in their garden
+for their children [Glin2019]. The sticky note in the middle symbolizes a written specification.
+
+Proven practices for achieving shared understanding include working with glossaries
+(Section 3.5), creating prototypes (Section 3.7), or using an existing system as a reference
+point.
+
+The main means for assessing true explicit shared understanding in RE is thoroughly
+validating all specified requirements (cf. Principle 6 and Section 4.4). Practices for assessing
+implicit shared understanding include providing examples of expected outcomes, building
+prototypes, or estimating the cost of implementing a requirement. The most important
+practice for reducing the impact of false shared understanding is using a process with short
+feedback loops (Chapter 5).
+
+There are factors that constitute enablers or obstacles of shared understanding. For
+example, enablers are:
+
+     Domain knowledge
+     Domain-specific standards
+     Previous successful collaboration
+     Existence of reference systems known by all people involved
+     Shared culture and values
+     Informed (not blind!) mutual trust
+
+Obstacles are:
+
+     Geographic distance
+     Supplier-customer relationship guided by mutual distrust
+     Outsourcing
+     Regulatory constraints
+     Large and diverse teams
+     High turnover among the people involved
+
+    The lower the probability and impact of false shared understanding and the better the ratio
+    between enablers and obstacles, the more RE can rely on implicit shared understanding.
+    Conversely, the fewer enablers and the more obstacles to shared understanding we have and
+    the higher the risk and impact of false shared understanding for a requirement, the more such
+    requirements have to be specified and validated explicitly.
+
+Foundation Level | Handbook | © IREB  21 | 160
+2.2.4 Principle 4 - Context: Systems cannot be understood
+       in isolation
+
+Requirements never come in isolation. They refer to systems that are embedded in a
+context. While the term context in general denotes the network of thoughts and meanings
+needed for understanding phenomena or utterances, it has a special meaning in RE.
+
+   Definition 2.1. Context (in RE):
+   The part of a system's environment being relevant for understanding
+   the system and its requirements.
+
+When determining the context of a system, we restrict our considerations to the application
+domain that the system is embedded in. There are two boundaries that delimit a system's
+context: the system boundary and the context boundary [Pohl2010] (see Figure 2.3).
+
+   Definition 2.2. Context boundary:
+   The boundary between the context of a system and those parts of the
+   application domain that are irrelevant for the system and its
+   requirements.
+
+The context boundary separates the relevant part of the environment of a system to be
+developed from the irrelevant part--that is, the part that does not influence the system to be
+developed and, thus, does not have to be considered during Requirements Engineering.
+
+   Definition 2.3. System boundary:
+   The boundary between a system and its surrounding context.
+
+The system boundary delimits the system as it shall be after its implementation and
+deployment. The system boundary is often not clear initially and it may change over time.
+Clarifying the system boundary and defining the external interfaces between a system and
+the elements in its context are genuine RE tasks.
+The system boundary frequently coincides with the scope of a system development.
+
+Foundation Level | Handbook | © IREB  22 | 160
+   Definition 2.4. Scope:
+   The range of things that can be shaped and designed when developing
+   a system.
+
+Sometimes, however, the system boundary and its scope do not match (see Figure 2.3).
+There may be components within the system boundary that have to be reused as they are
+(i.e., they cannot be shaped or designed), which means that they are out of scope. On the
+other hand, there may be things in the system context that can be re-designed when the
+system is developed, which means that they are in scope.
+
+As the external interfaces reside at the system boundary, RE must determine which of these
+interfaces are in scope (that means, they can be shaped and designed in the development
+process) and which ones are given and out of scope.
+
+It is not sufficient to consider just the requirements within the system boundary.
+
+First, when the scope includes parts of the system context, as shown in Figure 2.3, context
+changes within the scope may impact the system's requirements. For example, when a
+business process shall be partially automated by a system, it may be useful to adapt the
+process in order to simplify its automation. Obviously, such adaptation impacts the
+requirements of the system.
+
+                                                 Figure 2.3 System, context, and scope
+
+Second, there may be real-world phenomena in the system context that a system shall
+monitor or control. Requirements for such phenomena must be stated as domain
+requirements and must be adequately mapped to system requirements. For example,
+consider the software system that controls the automatic gearbox of a car. Obviously, the
+context of this system includes the car that is controlled by the system. In any car equipped
+with an automatic gearbox, there is a requirement that the parking position can be engaged
+only when the car is not moving. When considering the control system of the gearbox, this
+requirement resides in the system context, that means, it is a domain requirement. In order to
+
+Foundation Level | Handbook | © IREB  23 | 160
+satisfy this requirement, the control system needs to know whether or not the car is moving.
+However, the control system cannot sense this phenomenon directly. Hence, the real-world
+phenomenon "car is not moving" must be mapped to a phenomenon that the control system
+can sense--for example, input from a sensor that creates pulses when a wheel of the car is
+spinning. The domain requirement concerning engaging the parking position is then mapped
+to a system requirement such as "The gearbox control system shall enable the engagement
+of the parking position only if no pulses are received from the wheel spinning sensors."
+
+Third, there may be requirements that cannot be satisfied by any system implementation
+unless certain domain requirements and domain assumptions in the context of the system
+hold. Domain assumptions are assumptions about real-world phenomena in the context of a
+system. For example, consider an air traffic control system (ATS). The requirement "R1: The
+ATS shall maintain accurate positions for all aircraft controlled by the system" is an
+important system requirement. However, this requirement can be met only if the radar in the
+context of the ATS satisfies the requirements of correctly identifying all aircraft in the
+airspace controlled by the radar and correctly determining their position. In turn, these
+requirements can be satisfied only if all aircraft spotted by the radar respond properly to the
+interrogation signals sent by the radar.
+
+Furthermore, requirement R1 can be met only if certain domain assumptions in the context
+of the ATS hold--for example, that the radar is not jammed by a malicious attacker and that
+no aircraft are flying at an altitude that is lower than the radar can detect.
+
+    RE goes beyond considering the requirements within the system boundary and defining the
+    external interfaces at the system boundary. RE must also deal with phenomena in the system
+    context.
+
+Consequently, RE must also consider issues in the system context:
+
+     If changes in the context may occur, how do they impact the requirements for the
+         system?
+
+     Which requirements in the real-world context are relevant for the system to be
+         developed?
+
+     How can such real-world requirements be mapped adequately to requirements for
+         the system?
+
+     Which assumptions about the context must hold such that the system will work
+         properly and the requirements in the real world will be met?
+
+2.2.5 Principle 5 - Problem, requirement, solution: An
+       inevitably intertwined triple
+
+Problems, their solutions, and requirements are closely and inevitably intertwined
+[SwBa1982]. Every situation in which people are not satisfied with the way they are doing
+things can be considered as the occurrence of a problem. In order to eliminate that problem,
+
+Foundation Level | Handbook | © IREB  24 | 160
+a socio-technical system may be developed and deployed. Requirements for that system
+must be captured in order to make the system an effective solution to the problem.
+Specifying requirements does not make sense if there is no problem to solve or if no solution
+will be developed. Neither does it make sense to develop a solution that is searching for a
+problem to solve or for requirements to satisfy.
+
+It is important to note that problems, requirements, and solutions do not necessarily occur in
+this order. For example, when designing an innovative system, solution ideas create user
+needs that have to be worked out as requirements and implemented in an actual solution.
+
+Problems, requirements, and solutions can be intertwined in many ways:
+
+     Hierarchical intertwinement: when developing large systems with a multi-level
+         hierarchy of subsystems and components, high-level requirements lead to high-level
+         design decisions, which in turn inform lower-level requirements that lead to lower-
+         level design decisions, etc.
+
+     Technical feasibility: specifying non-feasible requirements is a waste of effort;
+         however, it may only be possible to assess the feasibility of a requirement when
+         exploring technical solutions.
+
+     Validation: prototypes, which are a powerful means for validating requirements,
+         constitute partial solutions of the problem.
+
+     Solution bias: different stakeholders may envisage different solutions for a given
+         problem, with the consequence that they specify different, conflicting requirements
+         for that problem.
+
+The intertwinement of problems, requirements, and solutions also has consequences for the
+development process for a system:
+
+     Strictly separating RE from system design and implementation activities is rarely
+         possible. Therefore, strict waterfall development processes do not work well.
+
+     Nevertheless, Requirements Engineers aim to separate problems, requirements, and
+         solutions from each other as far as possible when thinking, communicating, and
+         documenting. This separation of concerns makes RE tasks easier to handle.
+
+    Despite the inevitable intertwinement of problems, requirements, and solutions, Requirements
+    Engineers strive to separate requirements concerns from solution concerns when thinking,
+    communicating, and documenting.
+
+2.2.6 Principle 6 - Validation: Non-validated requirements
+       are useless
+
+When a system is developed, the final system deployed shall satisfy the stakeholders'
+desires and needs. However, performing this check at the very end of development is very
+risky. In order to control the risk of unsatisfied stakeholders from the beginning, validation of
+requirements must start during RE (see Figure 2.4).
+
+Foundation Level | Handbook | © IREB  25 | 160
+                                                     Figure 2.4 Validation [Glin2019]
+
+   Definition 2.5. Validation:
+   The process of confirming that an item (a system, a work product,
+   or a part thereof) matches its stakeholders' needs.
+
+In RE, validation is the process of confirming that the documented requirements match the
+stakeholders' needs; in other words, confirming whether the right requirements have been
+specified.
+
+    Validation is a core activity in RE: there is no specification without validation.
+
+When validating requirements, we have to check whether:
+     Agreement about the requirements has been achieved among the stakeholders
+         (conflicts resolved, priorities set)
+     The stakeholders' desires and needs are adequately covered by the requirements
+     The domain assumptions (see Principle 4 above) are reasonable--that is, we can
+         expect that these assumptions can be met when the system is deployed and
+         operated
+
+Practices for validating requirements are discussed in Section 4.4.
+
+Foundation Level | Handbook | © IREB  26 | 160
+2.2.7 Principle 7 - Evolution: Changing requirements are no
+       accident, but the normal case
+
+Every technical system is subject to evolution. Needs, businesses, and capabilities change
+continuously. As a natural consequence, the requirements for systems that are expected to
+satisfy needs, support businesses, and use technical capabilities will also change. Otherwise,
+such systems and their requirements progressively lose their value and eventually become
+useless.
+
+A requirement may change while Requirements Engineers are still eliciting other
+requirements, when the system is under implementation, or when it is deployed and being
+used.
+
+There are many reasons that lead to requests to change a requirement or a set of
+requirements for a system, for example:
+
+     Changed business processes
+     Competitors launching new products or services
+     Clients changing their priorities or opinions
+     Changes in technology
+     Feedback from system users asking for new or changed features
+     Detection of errors in requirements or detection of faulty domain assumptions
+
+Requirements may also change due to feedback from stakeholders when validating
+requirements, due to the detection of faults in previously elicited requirements, or due to
+changed needs.
+
+As a consequence, Requirements Engineers must pursue two seemingly contradictory goals:
+
+     Permit requirements to change, because trying to ignore the evolution of
+         requirements would be futile.
+
+     Keep requirements stable, because without some stability in the requirements, the
+         cost for change can become prohibitively high. Also, development teams cannot
+         develop systematically if requirements change on a daily basis.
+
+    Requirements Engineers need to manage the evolution of requirements. Otherwise, the
+    evolution will manage them.
+
+Change processes for requirements that address both goals are discussed in Section 6.7.
+
+Foundation Level | Handbook | © IREB  27 | 160
+2.2.8 Principle 8 - Innovation: More of the same is not
+       enough
+
+While RE is concerned with satisfying the stakeholders' desires and needs, Requirements
+Engineers who just play the role of the stakeholders' voice recorder, specifying exactly what
+the stakeholders tell them, are doing the wrong job. Giving stakeholders exactly what they
+want means missing out on the opportunity of doing things better than before.
+
+    For example, imagine the following scenario. An insurance company wants to renew the
+    reporting system for its agents. The most frequently used report is a table with 18 columns,
+    which is about twice as wide as the screen when displayed on the agents' laptop computers.
+    Viewing this report thus requires a lot of scrolling. The stakeholders therefore want to be able to
+    zoom in the report, using plus and minus buttons on the screen. In this situation, good
+    Requirements Engineers will not just record this as a requirement. Instead, they will start to ask
+    questions. It turns out that the company is going to replace the agents' laptops with tablets.
+    Hence, implementing two-finger gestures instead of the required buttons will make zooming
+    much easier. Furthermore, it turns out that three columns in the report can be eliminated with a
+    slight change to the reporting rules, which the company agrees to make. Also, only six columns
+    of the report are always needed; the remaining columns are used only in special cases.
+
+Taking this into account, the Requirements Engineers would suggest that the stakeholders
+require that (1) the report shall show the same information as in the current system, minus
+the content of the three eliminated columns; (2) when the report is opened, only the six
+important columns are displayed in full width, while the other columns are collapsed to
+minimal width; and (3) that agents can expand a collapsed column by tapping its header (and
+collapse it again with another tap).
+
+This way, the agents will get a system that does not simply add a workaround for viewing an
+oversized report. Instead, the system will solve the agents' problem with an innovative
+feature for filtering information and will also feature an intuitive means of zooming.
+
+This is how innovation emerges. Good Requirements Engineers are innovation-aware: they
+strive not just to satisfy stakeholders but to make them happy, excited, or feel safe
+[KSTT1984]. At the same time, they avoid the trap of believing that they know everything
+better than the stakeholders do.
+
+    Good Requirements Engineers go beyond what their stakeholders tell them.
+
+On a small scale, RE shapes innovative systems by striving for exciting new features and
+ease of use. Beyond that, Requirements Engineers also need to look for the big picture,
+exploring with the stakeholders whether there are any disruptive ways of doing things,
+leading to large-scale innovation [MaGR2004].
+
+Section 4.2 discusses several techniques for fostering innovation in RE.
+
+Foundation Level | Handbook | © IREB  28 | 160
+2.2.9 Principle 9 - Systematic and disciplined work: We
+       can't do without in RE
+
+RE is not an art but a discipline, which calls for RE to be performed in a systematic and
+disciplined way. Regardless of the process(es) used to develop a system, we need to employ
+suitable RE processes and practices for systematically eliciting, documenting, validating,
+and managing requirements. Even when a system is developed in an ad hoc fashion, a
+systematic and disciplined approach to RE (for example, by systematically fostering shared
+understanding, see Principle 3) will improve the quality of the resulting system.
+
+    Agility and flexibility are not valid excuses for an unsystematic, ad hoc style of work in RE.
+
+However, there is neither a universal RE process nor a universal set of RE practices that work
+well in every given situation or at least in most situations: there is no "one size fits all" in RE.
+Systematic and disciplined work means that Requirements Engineers:
+
+     Configure an RE process that is well suited for the problem at hand and fits well with
+         the process used for developing the system (see Chapter 5).
+
+     From the set of RE practices and work products available, select those that are best
+         suited for the given problem, context, and working environment (see Chapters 3, 4
+         and 6).
+
+     Do not always use the same process, practices, and work products.
+     Do not reuse processes and practices from past successful RE work without
+
+         reflection.
+
+2.3 Further Reading
+
+Glinz [Glin2008] discusses the value of quality requirements and of requirements in general
+[Glin2016].
+Glinz and Wieringa [GlWi2007] explain the notion and importance of stakeholders.
+Glinz and Fricker [GlFr2015] discuss the role and importance of shared understanding.
+The papers by Jackson [Jack1995b] and Gunter et al. [GGJZ2000] are fundamental for the
+problem of requirements in context. The role of context in RE is also discussed by Pohl
+[Pohl2010].
+Gause and Weinberg [GaWe1989] discuss the interdependence of problems and solutions.
+Swartout and Balzer [SwBa1982] were the first to point out that creating a complete
+specification before starting implementation is rarely possible.
+Validation is covered in any RE textbook. Grünbacher and Seyff [GrSe2005] discuss how to
+achieve agreement by negotiating about requirements.
+
+Foundation Level | Handbook | © IREB  29 | 160
+Kano et al. [KSTT1984] were among the first to stress the role of innovation. Maalej, Nayebi,
+Johann, and Ruhe [MNJR2016] discuss the use of explicit and implicit user feedback for RE.
+Maiden, Gitzikis, and Robertson [MaGR2004] discuss how creativity can foster innovation in
+RE. Gorschek et al. [GFPK2010] outline a systematic innovation process.
+
+Foundation Level | Handbook | © IREB  30 | 160
+

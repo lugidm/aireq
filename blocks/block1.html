@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIREQ WS2026 — Block 1: RE Fundamentals + AI Basics</title>
+<style>
+  :root { --bg:#0f1420; --card:#182136; --card2:#1f2b47; --ink:#e8edf7; --mut:#9aa7c4;
+          --acc:#5b8cff; --acc2:#38c98e; --warn:#e8b23c; --bad:#e86a6a; --line:#2c3a5c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         background:var(--bg); color:var(--ink); }
+  main { max-width:980px; margin:0 auto; padding:32px 20px 64px; }
+  header.hero { background:linear-gradient(135deg,#1c2a4d,#142036); border:1px solid var(--line);
+                border-radius:14px; padding:28px 28px 22px; margin-bottom:26px; }
+  h1 { margin:0 0 6px; font-size:1.55rem; }
+  h2 { margin:36px 0 12px; font-size:1.22rem; border-bottom:2px solid var(--line); padding-bottom:6px; }
+  h3 { margin:20px 0 8px; font-size:1.02rem; color:var(--acc); }
+  .sub { color:var(--mut); margin:0; }
+  .pills { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .pill { font-size:.8rem; padding:4px 12px; border-radius:999px; border:1px solid var(--line);
+          background:var(--card); color:var(--mut); }
+  .pill.hot { border-color:var(--warn); color:var(--warn); }
+  .pill.ok  { border-color:var(--acc2); color:var(--acc2); }
+  .callout { background:var(--card); border-left:4px solid var(--acc); border-radius:10px;
+             padding:14px 18px; margin:14px 0; }
+  .callout.verbatim { border-left-color:var(--warn); }
+  .callout.verbatim .tag { color:var(--warn); font-size:.75rem; font-weight:700;
+             letter-spacing:.06em; text-transform:uppercase; display:block; margin-bottom:6px; }
+  .callout p { margin:.4em 0; }
+  .note { background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding:14px 18px; color:var(--mut); font-size:.92rem; margin:14px 0; }
+  .note b, .note strong { color:var(--ink); }
+  table { border-collapse:collapse; width:100%; font-size:.9rem; margin:12px 0; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; }
+  ul, ol { margin:.4em 0 .8em; padding-left:1.4em; }
+  li { margin:.25em 0; }
+  code { background:#0b1120; padding:1px 6px; border-radius:6px; font-size:.85em; }
+  figure { margin:18px 0; background:var(--card); border:1px solid var(--line); border-radius:12px;
+           padding:14px; }
+  figure img { max-width:100%; height:auto; border-radius:8px; display:block; margin:0 auto; }
+  figcaption { color:var(--mut); font-size:.85rem; margin-top:10px; text-align:center; }
+  .ex { color:var(--mut); font-size:.9rem; }
+  .ex b { color:var(--ink); }
+  /* quiz */
+  #quiz { margin-top:10px; }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--card2); border:1px solid var(--line);
+              border-radius:10px; padding:10px 16px; margin:14px 0; font-weight:600; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:12px;
+       padding:16px 18px; margin:14px 0; }
+  .q h4 { margin:0 0 10px; font-size:1rem; line-height:1.45; }
+  .q .kind { font-size:.72rem; color:var(--acc2); font-weight:700; letter-spacing:.05em;
+             text-transform:uppercase; margin-right:8px; }
+  .opts { display:flex; flex-direction:column; gap:8px; }
+  .opts button { text-align:left; background:var(--card2); color:var(--ink); border:1px solid var(--line);
+                 border-radius:8px; padding:9px 12px; font-size:.93rem; cursor:pointer; transition:.12s; }
+  .opts button:hover:not(:disabled) { border-color:var(--acc); }
+  .opts button:disabled { cursor:default; opacity:.85; }
+  .opts button.correct { border-color:var(--acc2); background:rgba(56,201,142,.14); opacity:1; }
+  .opts button.wrong   { border-color:var(--bad);  background:rgba(232,106,106,.14); opacity:1; }
+  .fb { display:none; margin-top:10px; border-radius:8px; padding:10px 12px; font-size:.9rem;
+        background:#0b1120; border:1px solid var(--line); }
+  .fb.show { display:block; }
+  .fb.ok { border-left:4px solid var(--acc2); }
+  .fb.no { border-left:4px solid var(--bad); }
+  .fb .why { color:var(--mut); margin-top:6px; display:block; }
+  footer { margin-top:40px; color:var(--mut); font-size:.82rem; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <h1>Block 1 — Fundamentals of Requirements Engineering + AI Basics</h1>
+    <p class="sub">Why RE exists and what it is · requirement types · the nine principles · glossaries · AI key technologies · how an LLM produces an answer · prompt engineering. Running example: <b>SkillMatch AI</b>, an automated candidate-screening and ranking platform used by HR departments to evaluate incoming CVs and recommend candidates for job interviews.</p>
+    <div class="pills">
+      <span class="pill hot">FINAL EXAM ONLY — Block 1 is not part of the interim exam</span>
+      <span class="pill">Interim exam covers blocks 2, 3, 4</span>
+      <span class="pill ok">~10–15 min read + quiz</span>
+    </div>
+  </header>
+
+  <p>Requirements Engineering (RE) is what stands between "we built something" and "we built the right thing". This page condenses the foundations: what requirements and RE are, how they are classified, the principles that govern all RE work, how a project glossary creates shared understanding, and the AI basics every Requirements Engineer needs — from the main AI technologies, through how a large language model (LLM) actually generates an answer, to the prompt structures that make AI output usable in RE work.</p>
+
+  <h2>1 · Why Requirements Engineering — core concepts</h2>
+
+  <p>Whenever humans build a system to support or automate tasks, they must figure out <b>what to build</b>: the desires and needs of the persons or organizations who use, benefit from, or are impacted by the system. Requirements form the basis for any development or evolution of systems — <b>requirements always exist, even when they are not explicitly captured and documented</b>.</p>
+
+  <div class="callout verbatim">
+    <span class="tag">Verbatim definition — exam-critical</span>
+    <p><b>Requirement</b> denotes three concepts:</p>
+    <ol>
+      <li>A need perceived by a stakeholder.</li>
+      <li>A capability or property that a system shall have.</li>
+      <li>A documented representation of a need, capability, or property.</li>
+    </ol>
+  </div>
+
+  <div class="callout verbatim">
+    <span class="tag">Verbatim definition — exam-critical</span>
+    <p><b>Requirements Engineering (RE):</b> "The systematic and disciplined approach to the specification and management of requirements with the goal of understanding the stakeholders' desires and needs and minimizing the risk of delivering a system that does not meet these desires and needs."</p>
+  </div>
+
+  <div class="callout verbatim">
+    <span class="tag">Verbatim definition — exam-critical</span>
+    <p><b>Stakeholder:</b> "A person or organization who influences a system's requirements or who is impacted by that system." (Influence can be indirect.)</p>
+  </div>
+
+  <h3>What RE adds value to</h3>
+  <ul>
+    <li><b>Risk reduction:</b> early detection and correction of wrong or missing requirements is much cheaper than fixing errors in later development stages or after deployment.</li>
+    <li><b>Mastering complexity:</b> RE eases the intellectual complexity of understanding the problem and reflecting on solutions.</li>
+    <li><b>Estimation basis:</b> RE provides a proper basis for estimating development effort and cost.</li>
+    <li><b>Testability:</b> RE is a prerequisite for testing the system properly.</li>
+  </ul>
+  <p class="ex"><b>Typical symptoms of inadequate RE:</b> teams rush into implementation under schedule pressure; communication problems between stakeholders and developers; the wrong assumption that requirements are self-evident; RE activities performed without adequate education and skills. For SkillMatch AI, imagine the HR department assuming "everyone knows what a fair ranking is" — without documented requirements, the developers would implement their own interpretation of "fair".</p>
+
+  <h3>The four main tasks of RE</h3>
+  <p>RE has four main tasks — <b>elicitation, documentation, validation, and management</b> of requirements. Requirements analysis and conflict resolution are part of elicitation. This is <b>not a linear process</b>: validation and management feed back into elicitation and documentation continuously.</p>
+  <ul>
+    <li><b>Elicitation</b> — sources analysis (determining the system and system context; identifying stakeholders, documents, existing systems as sources) and requirements determination (applying investigative techniques to obtain, analyze, and refine requirements; resolving conflicts).</li>
+    <li><b>Documentation</b> — adequately describing requirements using natural language, templates, or models.</li>
+    <li><b>Validation</b> — checking and coordinating documented requirements early, identifying and resolving conflicts, to meet all quality criteria.</li>
+    <li><b>Management</b> — structuring requirements for different roles and changing and implementing them consistently.</li>
+  </ul>
+
+  <figure>
+    <img src="../assets/block1/pres-13.png" alt="Table of the four main RE activities and their descriptions">
+    <figcaption>The four main RE activities — elicitation, documentation, validation, management — form an iterative cycle (requirements development), not a linear process.</figcaption>
+  </figure>
+
+  <h3>The Requirements Engineer role and skills</h3>
+  <p>In practice, business analysts, application specialists, product owners, system engineers, and even developers act in the role of a Requirements Engineer: they elicit, document, validate, and manage requirements, define suitable RE processes, and <b>bridge the gap between the problem and possible solutions</b>. The role needs professional skills (developing and documenting requirements with different practices, defining RE processes, managing requirements, tool support) and soft skills (analytical thinking, empathy, communication, conflict resolution, moderation, persuasion, self-confidence).</p>
+
+  <h2>2 · Types of requirements</h2>
+
+  <p>RE distinguishes three kinds of requirements. The popular rule of thumb "<i>what</i> the system shall do = functional, <i>how</i> it shall do it = quality" <b>frequently leads to misclassifications</b>. The reliable test is to ask <b>which concern the requirement addresses</b>: required results/behavior/interactions → functional; a quality concern not covered by functional requirements → quality; a restriction of the solution space that is neither → constraint.</p>
+
+  <figure>
+    <img src="../assets/block1/pres-07.png" alt="Diagram mapping common-parlance requirement terms to RE terms">
+    <figcaption>Terminology mapping: in common parlance people say "functional" vs. "non-functional"; in RE, "non-functional" splits into <b>quality requirements</b> and <b>constraints</b>.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Type</th><th>Concern</th><th>Examples for SkillMatch AI</th></tr>
+    <tr><td><b>Functional requirement</b></td><td>A result or behavior the system shall provide — including data and interaction with the environment. Aspects: structure/data (static), function/process, state/behavior (reactions to events).</td><td>"The system shall screen incoming CVs against a job profile." · "The system shall rank candidates by match score." · "The system shall store each CV as PDF."</td></tr>
+    <tr><td><b>Quality requirement</b> (non-functional)</td><td>A quality aspect not covered by functional requirements — e.g. performance, availability, security, reliability. Performance factors: time, volume, frequency, throughput, resource consumption. Often influences the architecture more than functional requirements.</td><td>"A ranking result shall be delivered within 2 s of the CV upload." · "Match scores shall be reproducible for audit." · "Personal data shall be encrypted at rest (GDPR)."</td></tr>
+    <tr><td><b>Constraint</b></td><td>Limits the solution space beyond functional + quality needs. Constraints <b>cannot be influenced</b> by project participants and are not implemented — they limit implementation possibilities. Categories: technical, legal, organizational, cultural, environmental, physical.</td><td>"SkillMatch AI must run on the company's existing cloud platform." · "The platform must comply with the EU AI Act for high-risk systems." · "Only EU data centers may be used."</td></tr>
+  </table>
+
+  <div class="note"><b>Classification traps:</b> a detailed UI specification such as "the customer form shall have name fields of up to 32 characters, 12 pt sans-serif font" is still <b>functional</b> even though it describes <i>how</i> — the concern is a required result/interaction. Conversely, "the system must cope with the data volume of a detector" is a <b>quality</b> requirement (performance/volume), not functional.</div>
+
+  <h2>3 · The nine fundamental principles of RE</h2>
+
+  <p>RE is governed by nine principles that apply to all tasks, activities, and practices (a <b>task</b> is a coherent chunk of work; an <b>activity</b> is the action(s) performed to accomplish a task; a <b>practice</b> is a proven way of carrying out tasks/activities):</p>
+
+  <figure>
+    <img src="../assets/block1/pres-15.png" alt="Table listing the nine fundamental principles of requirements engineering">
+    <figcaption>The nine fundamental principles of RE at a glance.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>#</th><th>Principle</th><th>Meaning</th></tr>
+    <tr><td>1</td><td><b>Value orientation</b></td><td>Requirements are a means to an end, not an end in itself. Value of a requirement = benefit − cost (benefit: contribution to a successful system and risk reduction; cost: eliciting, validating, documenting, managing it).</td></tr>
+    <tr><td>2</td><td><b>Stakeholders</b></td><td>RE is about satisfying the stakeholders' desires and needs — including those who merely use, benefit from, or are affected by the system.</td></tr>
+    <tr><td>3</td><td><b>Shared understanding</b></td><td>Successful system development is impossible without a common basis. Foster it with glossaries, prototypes, reference systems; assess it by validation. Enablers: domain knowledge, standards, shared culture, trust. Obstacles: distance, distrust, large diverse teams, high turnover.</td></tr>
+    <tr><td>4</td><td><b>Context</b></td><td>Systems cannot be understood in isolation — see the boundary definitions below.</td></tr>
+    <tr><td>5</td><td><b>Problem, requirement, solution</b></td><td>An inevitably intertwined triple. They need not occur in that order; specifying requirements without a problem, or a solution searching for a problem, makes no sense. Beware solution bias (stakeholders' preconceived solutions cause conflicting requirements).</td></tr>
+    <tr><td>6</td><td><b>Validation</b></td><td>Non-validated requirements are useless — there is no specification without validation (see verbatim definition below).</td></tr>
+    <tr><td>7</td><td><b>Evolution</b></td><td>Changing requirements are no accident but the normal case — needs, businesses, and technologies change continuously (new competitors, changed priorities, feedback, detected errors).</td></tr>
+    <tr><td>8</td><td><b>Innovation</b></td><td>More of the same is not enough. Good Requirements Engineers go beyond what stakeholders tell them — striving to make stakeholders happy, excited, or feel safe.</td></tr>
+    <tr><td>9</td><td><b>Systematic and disciplined work</b></td><td>RE is a discipline, not an art. Agility is no excuse for ad hoc work — but there is no "one size fits all": configure the RE process and select practices suited to the problem at hand.</td></tr>
+  </table>
+
+  <h3>Context, boundaries, scope — verbatim definitions</h3>
+  <div class="callout verbatim">
+    <span class="tag">Verbatim definitions — exam-critical</span>
+    <p><b>Context (in RE):</b> "The part of a system's environment being relevant for understanding the system and its requirements."</p>
+    <p><b>Context boundary:</b> "The boundary between the context of a system and those parts of the application domain that are irrelevant for the system and its requirements."</p>
+    <p><b>System boundary:</b> "The boundary between a system and its surrounding context." It delimits the system as it shall be after implementation and deployment; it is often unclear initially, may change over time, and frequently coincides with the scope.</p>
+    <p><b>Scope:</b> "The range of things that can be shaped and designed when developing a system." System boundary and scope can differ: some parts inside the system boundary must be reused as-is (out of scope), and some parts of the context can be redesigned (in scope). External interfaces reside at the system boundary.</p>
+    <p><b>Validation:</b> "The process of confirming that an item (a system, a work product, or a part thereof) matches its stakeholders' needs." In RE: confirming that the documented requirements match the stakeholders' needs — i.e., that the <i>right</i> requirements have been specified.</p>
+  </div>
+  <p class="ex">For SkillMatch AI the <b>context</b> includes HR recruiters, applicants, the GDPR/EU AI Act regulations, and the company's existing identity provider; the <b>system boundary</b> encloses the screening and ranking platform itself; the <b>scope</b> covers what the project may design (e.g., the ranking UI) versus what is fixed (e.g., the existing SSO interface).</p>
+
+  <h2>4 · Glossaries — shared terminology for a project</h2>
+
+  <div class="callout verbatim">
+    <span class="tag">Verbatim definition — exam-critical</span>
+    <p><b>Glossaries</b> "are a core means of establishing shared understanding of the terminology used when developing a system: they help avoid people involved as stakeholders or developers using and interpreting the same terms in different ways."</p>
+  </div>
+
+  <p>Ambiguous terminology, technical jargon, and differing interpretations frequently lead to <b>misunderstandings and flawed decisions</b> during requirements analysis. For an AI system like SkillMatch AI this is amplified: "match", "score", "bias", and "screening" are everyday words that each stakeholder may mean differently (a recruiter thinks of fairness, a developer of a sorting function, a lawyer of GDPR).</p>
+
+  <h3>What a good glossary contains</h3>
+  <ul>
+    <li>Definitions for <b>all terms relevant for the system</b> — context-specific terms <i>and</i> everyday terms used with a special meaning in the project.</li>
+    <li><b>All abbreviations and acronyms</b> used.</li>
+    <li><b>Synonyms</b> (different terms denoting the same thing) — marked as such.</li>
+    <li><b>Homonyms</b> (identical terms denoting different things) — avoided, or at least marked as such.</li>
+  </ul>
+
+  <h3>Structured term entries</h3>
+  <p>Organize terms in a structured table with the columns <b>Term · Definition · Synonyms/Homonyms · Context/Example</b>:</p>
+  <table>
+    <tr><th>Term</th><th>Definition</th><th>Synonyms / Homonyms</th><th>Context / Example</th></tr>
+    <tr><td>Match score</td><td>Numerical value in [0,1] expressing how well a candidate's CV fits a job profile, computed by the ranking model.</td><td>—</td><td>"Junior Data Scientist" profile → score 0.87 for CV #4711.</td></tr>
+    <tr><td>CV</td><td>Candidate's curriculum vitae, uploaded as PDF.</td><td>Synonym: résumé</td><td>HR uploads up to 500 CVs per job posting.</td></tr>
+    <tr><td>Screening</td><td>Automated pre-filtering of CVs against mandatory criteria.</td><td><b>Homonym</b>: medical screening — marked, not used in this project</td><td>"Screening" always means candidate screening here.</td></tr>
+    <tr><td>GDPR</td><td>EU General Data Protection Regulation (Regulation (EU) 2016/679) — governs processing of applicants' personal data.</td><td>Abbreviation</td><td>Applicant data must be deletable on request (Art. 17).</td></tr>
+  </table>
+
+  <h3>Sources of glossary terms</h3>
+  <ul>
+    <li>Stakeholder interviews, workshops, and written feedback (recruiters, applicants' representatives, legal).</li>
+    <li>Domain documents: job profiles, HR policies, company terminology lists.</li>
+    <li>Existing/legacy systems and their documentation (what does the current tool call a "match"?).</li>
+    <li>Legal, regulatory, and standards documents (GDPR, EU AI Act, ISO/IEC/IEEE 29148).</li>
+    <li>Technical documentation of integrated systems (identity provider, cloud platform).</li>
+    <li>Expert knowledge of domain specialists.</li>
+  </ul>
+
+  <h2>5 · AI key technologies and what happens behind a chatbot</h2>
+
+  <p>Artificial Intelligence covers all methods that let computers perceive, reason, or act in a way we label intelligent. Five technologies appear in almost every classification — <b>not every AI is a chatbot</b>:</p>
+  <ol>
+    <li><b>Machine learning (ML) / Deep learning:</b> algorithms learn patterns directly from data.</li>
+    <li><b>Computer vision:</b> transforms raw pixels into structured facts.</li>
+    <li><b>Natural language processing (NLP):</b> everything that turns speech or text into meaning and vice versa — <b>this includes LLMs</b>.</li>
+    <li><b>Robotics:</b> combines sensor fusion, mapping, path planning, and feedback control so machines navigate and manipulate the physical world autonomously.</li>
+    <li><b>Expert systems:</b> capture human expertise as explicit rules and ontologies, producing auditable, deterministic answers.</li>
+  </ol>
+  <p class="ex">Matching the task to the right AI technology is key: for SkillMatch AI, <b>NLP/ML</b> reads and compares CVs, <b>expert systems</b> can encode hard legal rules (e.g., "no automated rejection of applicants under 18"), and a <b>chatbot</b> is only the interface for HR staff to query results.</p>
+
+  <h3>The prompt-processing pipeline</h3>
+  <p>A chatbot looks like a black box; a request passes through several stages. Knowing this flow helps troubleshoot odd responses, craft sharper prompts, and specify realistic requirements for AI components:</p>
+  <figure>
+    <img src="../assets/block1/pres-18.png" alt="Flow diagram of the simplified AI prompt processing pipeline">
+    <figcaption>Simplified AI prompt-processing pipeline: input → pre-processing → context assembly → inference → post-processing → output, with fine-tuning vs. RAG as options at context assembly and an optional loop back for tool use or step-by-step refinement.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Input:</b> the user prompt plus optional context items (files, images, documents). In a chat, the whole previous back-and-forth is prepended as pre-text — the chatbot has no memory and "re-reads" the conversation with each input.</li>
+    <li><b>Pre-processing:</b> tokenization (text split into tokens), safety checks, normalization; non-text input (e.g., speech) is first converted to text.</li>
+    <li><b>Context assembly:</b> system context + session (user) context are merged into the final context (see Section 7). This is also where RAG or fine-tuning plug in.</li>
+    <li><b>Inference:</b> the run-time phase — the trained model applies what it learned during training to generate an output or prediction from the input.</li>
+    <li><b>Post-processing:</b> raw tokens converted back to text/speech/images; optional fact-checkers, filters, formatting rules (provider-dependent).</li>
+    <li><b>Output:</b> the result shown to the user. Providers may loop back through context assembly and inference, call tools, or use step-by-step prompting until quality criteria are met.</li>
+  </ul>
+
+  <h3>RAG vs. fine-tuning — two ways to add knowledge</h3>
+  <table>
+    <tr><th></th><th>Fine-tuning</th><th>RAG (Retrieval-Augmented Generation)</th></tr>
+    <tr><td><b>Where knowledge lives</b></td><td>Directly inside the model (weights)</td><td>In a separate external knowledge store</td></tr>
+    <tr><td><b>Adding new information</b></td><td>Requires re-training the model — resource-demanding</td><td>Instantly available via search, no re-training</td></tr>
+    <tr><td><b>Source traceability</b></td><td>Harder to pin-point — knowledge becomes part of the model</td><td>Source can be traced back to the knowledge storage</td></tr>
+    <tr><td><b>Strengths</b></td><td>Low latency, no separate store, good when recurring training effort is affordable</td><td>Content stays fresh and traceable; good when citations matter</td></tr>
+    <tr><td><b>Drawbacks</b></td><td>Can become outdated; no built-in citations</td><td>Extra search latency; quality depends on the retrieval index</td></tr>
+  </table>
+  <p class="ex">For SkillMatch AI: product FAQs and the glossary can go into a <b>RAG</b> store (always current, citable — important for audits), while a stable, domain-specific <b>fine-tuned</b> model could learn the company's writing style for HR feedback letters.</p>
+
+  <h2>6 · How an LLM produces an answer</h2>
+
+  <div class="callout">
+    <p><b>Core mechanism: prediction, not understanding.</b> An LLM is a statistical text-prediction system: for any given context, it guesses the <b>next token</b> (a small piece of text — a word, part of a word, or punctuation), one token at a time, each choice based on everything that came before. Generation is <b>probabilistic</b>: the model computes a probability for each possible next token, then picks one (top choice = safe/steady; sampling = more variety).</p>
+  </div>
+
+  <ul>
+    <li>Modern models use the <b>transformer</b> architecture; its <b>self-attention</b> lets the model decide which input parts matter most for the next token (e.g., tying a pronoun back to the right name).</li>
+    <li>Tokens are represented as <b>vectors (embeddings)</b> — long number lists where tokens used in similar contexts get similar vectors. This "geometry" is why the model can detect that "user requirement" is closer to "stakeholder need" than to "database schema".</li>
+    <li>The setting <b>temperature</b> controls randomness: low → safer, more consistent answers; high → more variety (useful for brainstorming, less stable).</li>
+    <li>Because generation is probabilistic, the model is <b>not deterministic</b>: the same question twice can yield different answers, and even one stray word in the prompt can nudge it onto a different path.</li>
+  </ul>
+
+  <h3>Implications for RE work</h3>
+  <ul>
+    <li><b>Surface vs. factual layer:</b> the surface layer (fluency, tone, structure) is usually very strong; the factual layer (dates, quantities, names, edge cases) is where pure pattern matching can fail.</li>
+    <li><b>Hallucinations:</b> factually incorrect information the model presents as true — fluent but wrong. Always verify facts, numbers, and edge cases.</li>
+    <li><b>Deterministic tasks need tools:</b> an LLM does not calculate 87 × 93 — it predicts a plausible number. For algorithmic tasks, models call a tool in the background (calculator, code runner) while the LLM handles instructions and explanation.</li>
+    <li><b>Grounding:</b> connecting the model to search engines, databases, or function calls (e.g., RAG) grounds the next-token prediction on fresh or computed information.</li>
+    <li><b>Mental model:</b> the most effective model for an AI is a <b>powerful autocomplete</b> — a drafting assistant, not a domain expert. <b>Treat LLM output as a plausible prediction and a draft that needs review — never as evidence of understanding or correctness.</b></li>
+  </ul>
+
+  <h2>7 · Prompt engineering</h2>
+
+  <h3>Two layers of context</h3>
+  <p>A clearly defined context narrows the solution space and guides the model toward domain expertise. Without context, output falls back on statistical probability: plausible, but often not domain-relevant or actionable.</p>
+  <table>
+    <tr><th>System context</th><th>User context</th></tr>
+    <tr><td>Fixed for every session. Originates from the system/initial prompt of the model's creator, the training data, and built-in settings such as temperature. Determines default language, tone, knowledge cut-off date. Usually not changeable, but can be complemented by user input.</td><td>Dynamic — changes with each conversation or even each message. Covers project/product details, stakeholder perspectives, applicable standards and regulations (e.g., GDPR, ISO 13485, IEC 62304), the role the AI should take ("You are an expert Requirements Engineer"), the purpose of the query, and supporting material like templates or examples.</td></tr>
+  </table>
+  <p class="ex">Both layers are bounded by the <b>context window</b>: the maximum number of tokens — input and output combined — the model can process in a single interaction.</p>
+
+  <h3>Prompting patterns vs. prompting techniques</h3>
+  <ul>
+    <li><b>Prompting patterns</b> are <b>reusable structures</b> that help formulate prompts consistently and effectively:
+      <ul>
+        <li><b>Role–Task–Format (RTF):</b> Role = the role the AI should assume; Task = the specific job; Format = the expected output structure. Example: <i>"You are a professional business analyst who creates clear summaries of workshop results. Read the following workshop notes and create a structured summary that highlights goals, insights, decisions, and next steps. Provide the output as short bullet points under clear section headings."</i></li>
+        <li><b>Chain-of-Thought:</b> ask the AI to explain its reasoning step by step before giving the final result.</li>
+        <li><b>CRISPE:</b> Context, Role, Instructions, Steps, Parameters, Examples.</li>
+      </ul>
+      Benefits: clearer instructions upfront (less post-processing), fewer iterations, minimized ambiguity, reproducible prompts, and a shared team standard for working with AI.
+    </li>
+    <li><b>Prompting techniques</b> are <b>situational ways of phrasing</b> — they don't prescribe a structure but influence how the model interprets the request:
+      <ul>
+        <li><b>Zero-shot:</b> a request without providing examples.</li>
+        <li><b>Few-shot:</b> provide a few examples first, then make the request (e.g., two requirement→user-story conversions, then "convert these three").</li>
+        <li><b>Template-based:</b> provide an exact structure the AI shall use for its results (e.g., "1. Workshop Title: … 2. Date &amp; Participants: …").</li>
+      </ul>
+    </li>
+  </ul>
+  <p class="ex">For SkillMatch AI, a few-shot prompt could convert raw stakeholder wishes into requirements: <i>"Wish: candidates should get feedback. Requirement: The system shall provide every screened candidate with an automated, explainable feedback summary."</i> — then ask for the next conversions in the same style. The model shifts its probabilities toward continuations that match your examples and templates, so always state quality criteria (testability, unambiguous phrasing, measurable criteria) explicitly.</p>
+
+  <h2>Quiz</h2>
+  <div class="scorebar" id="scorebar">Score: 0 / 0 answered — pick an answer in each question for instant feedback.</div>
+  <div id="quiz"></div>
+
+  <footer>AIREQ WS2026 · Block 1 exam-prep page · knowledge first, quiz last</footer>
+
+<script>
+const QUESTIONS = [
+  {
+    type: "MC",
+    q: "Which of the following is NOT one of the three meanings of the term \u201crequirement\u201d?",
+    options: [
+      "A need perceived by a stakeholder",
+      "A capability or property that a system shall have",
+      "A documented representation of a need, capability, or property",
+      "A project plan with milestones agreed between customer and supplier"
+    ],
+    answer: 3,
+    why: "A requirement is (1) a stakeholder need, (2) a capability/property the system shall have, or (3) a documented representation of either — see Section 1. A project plan is a different work product, not a meaning of \u201crequirement\u201d."
+  },
+  {
+    type: "TF",
+    q: "Requirements only exist if they are explicitly written down in a specification.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "False. Requirements form the basis for any development and always exist — even when they are not explicitly captured and documented (Section 1). Documenting them is exactly what RE adds on top."
+  },
+  {
+    type: "MC",
+    q: "According to the RE definition, the goal of Requirements Engineering is to:",
+    options: [
+      "Write as many requirements as possible in the shortest time",
+      "Understand stakeholders' desires and needs and minimize the risk of delivering a system that does not meet them",
+      "Replace stakeholders with a complete up-front specification",
+      "Guarantee that no requirement will ever change after the first release"
+    ],
+    answer: 1,
+    why: "RE is the systematic and disciplined approach to specifying and managing requirements with exactly that goal (verbatim definition in Section 1). Principle 7 reminds us that changing requirements are the normal case, so \u201cnever change\u201d is wrong."
+  },
+  {
+    type: "MC",
+    q: "SkillMatch AI requirement: \u201cThe system shall deliver a candidate ranking within 2 seconds of the CV upload.\u201d This is a:",
+    options: ["Functional requirement", "Quality requirement", "Constraint", "Stakeholder requirement in documented form only"],
+    answer: 1,
+    why: "The concern is a quality aspect (response time) not covered by any functional requirement — so it is a quality requirement (Section 2). \u201cShall rank candidates\u201d would be functional; the 2-second limit is performance."
+  },
+  {
+    type: "MC",
+    q: "SkillMatch AI must use the company's existing cloud identity provider for login (SSO). This is best classified as a:",
+    options: ["Functional requirement", "Quality requirement", "Constraint", "Domain assumption"],
+    answer: 2,
+    why: "It restricts the solution space (no choice of login technology) and cannot be influenced by the project — a technical/organizational constraint (Section 2). It is not implemented; it limits implementation possibilities."
+  },
+  {
+    type: "TF",
+    q: "The rule \u201cwhat the system shall do = functional requirement, how it shall do it = quality requirement\u201d always classifies requirements correctly.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "False — that rule frequently misclassifies (Section 2). Ask the concern instead: a detailed form-field specification is still functional; data volume or processing speed is a quality requirement."
+  },
+  {
+    type: "MC",
+    q: "Which of the following is NOT one of the nine fundamental principles of RE?",
+    options: [
+      "Value orientation",
+      "Shared understanding",
+      "Validation",
+      "Permanent cost minimization"
+    ],
+    answer: 3,
+    why: "The nine principles are: value orientation, stakeholders, shared understanding, context, problem–requirement–solution, validation, evolution, innovation, systematic and disciplined work (Section 3). Cost minimization is not among them."
+  },
+  {
+    type: "MC",
+    q: "The system boundary is:",
+    options: [
+      "The boundary between the relevant and irrelevant parts of the application domain",
+      "The boundary between a system and its surrounding context — delimiting the system as it shall be after implementation and deployment",
+      "The range of things that can be shaped and designed during development",
+      "The interface between two subsystems inside the system"
+    ],
+    answer: 1,
+    why: "System boundary = system vs. context (Section 3, verbatim definitions). The relevant/irrelevant split is the context boundary; the shapable range is the scope."
+  },
+  {
+    type: "MC",
+    q: "In RE, validation means:",
+    options: [
+      "Checking that the code implements the specification correctly",
+      "Confirming that the documented requirements match the stakeholders' needs — i.e., that the right requirements were specified",
+      "Estimating the cost of each requirement",
+      "Removing all constraints from the solution space"
+    ],
+    answer: 1,
+    why: "Validation confirms that an item matches its stakeholders' needs (verbatim, Section 3). Checking code against the spec is verification — a different activity. Principle 6: non-validated requirements are useless."
+  },
+  {
+    type: "MC",
+    q: "In a project glossary, \u201cCV\u201d and \u201crésumé\u201d are recorded as:",
+    options: [
+      "Homonyms — they must be avoided",
+      "Synonyms — different terms denoting the same thing, marked as such",
+      "Abbreviations that need no entry",
+      "Domain assumptions about the context"
+    ],
+    answer: 1,
+    why: "Synonyms = different terms for the same concept → mark them in the glossary. Homonyms = the identical term with different meanings → avoid or mark (Section 4). \u201cCV\u201d/résumé is the classic synonym pair; \u201cscreening\u201d (medical vs. candidate) is the homonym trap."
+  },
+  {
+    type: "MC",
+    q: "A good glossary should also define:",
+    options: [
+      "Only terms that appear in the final user manual",
+      "All abbreviations and acronyms used, plus all terms relevant to the system — including everyday words used with a special project meaning",
+      "Only technical terms invented by the development team",
+      "Nothing — glossaries only list synonyms"
+    ],
+    answer: 1,
+    why: "A good glossary covers all relevant terms (context-specific and everyday-with-special-meaning) and all abbreviations/acronyms, marks synonyms, and avoids or marks homonyms (Section 4). Glossaries are a core means of establishing shared understanding — Principle 3."
+  },
+  {
+    type: "MC",
+    q: "Which of the five typical AI key technologies includes LLMs?",
+    options: [
+      "Computer vision",
+      "Robotics",
+      "Natural language processing (NLP)",
+      "Expert systems"
+    ],
+    answer: 2,
+    why: "NLP covers everything that turns speech or text into meaning and vice versa — including LLMs (Section 5). The five technologies are ML/deep learning, computer vision, NLP, robotics, expert systems."
+  },
+  {
+    type: "MC",
+    q: "In the chatbot pipeline, the stage where the LLM applies its learned knowledge to generate the answer is called:",
+    options: ["Pre-processing", "Context assembly", "Inference (the run-time phase)", "Post-processing"],
+    answer: 2,
+    why: "Inference is the run-time phase where the model generates a prediction from the input (Section 5, pipeline figure). Context assembly only merges system + session context; pre-/post-processing handle tokens and formatting."
+  },
+  {
+    type: "MC",
+    q: "You add a new FAQ document to SkillMatch AI's chatbot and want it effective immediately, with the source traceable and no model re-training. You choose:",
+    options: ["Fine-tuning", "RAG (Retrieval-Augmented Generation)", "Raising the temperature", "Zero-shot prompting"],
+    answer: 1,
+    why: "RAG uses a separate, searchable knowledge store: new data is instantly available without re-training and the source stays traceable. Fine-tuning bakes knowledge into the model and requires re-training for updates (Section 5 comparison table)."
+  },
+  {
+    type: "TF",
+    q: "An LLM computes 87 × 93 correctly because it has seen many multiplication examples during training.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "False. The LLM predicts a plausible-looking number by pattern matching — it does not calculate (Section 6). For deterministic tasks the model must call a tool (calculator, code runner); always verify numbers and edge cases."
+  },
+  {
+    type: "MC",
+    q: "The core mechanism of an LLM is:",
+    options: [
+      "Logical reasoning over an explicit knowledge base",
+      "Probabilistic prediction of the next token from context — not understanding or intent",
+      "Deterministic lookup of stored answers",
+      "Retrieval of a single correct document from the internet"
+    ],
+    answer: 1,
+    why: "The goal never changes: given the context, guess the next token, one at a time, with probabilities. Mental model: a powerful autocomplete — a drafting assistant, not a domain expert (Section 6)."
+  },
+  {
+    type: "TF",
+    q: "A hallucination is factually incorrect information that the model presents as true.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "True — that is the definition (Section 6). It happens because the model succeeds at prediction in the wrong place; the remedy is verification and grounding (search, databases, tools, RAG), not trust."
+  },
+  {
+    type: "MC",
+    q: "In prompt engineering, the system context is:",
+    options: [
+      "Dynamic and changed with every message the user sends",
+      "Fixed for every session — originating from the system/initial prompt, training data, and settings like temperature; it can be complemented by user input",
+      "The glossary of the project",
+      "The few examples given in a few-shot prompt"
+    ],
+    answer: 1,
+    why: "System context is fixed per session (default language, tone, knowledge cut-off); the user context is the dynamic layer that changes per message and can assign the AI a role (Section 7). Both are limited by the context window (max input+output tokens per interaction)."
+  },
+  {
+    type: "MC",
+    q: "The Role–Task–Format (RTF) prompting pattern consists of:",
+    options: [
+      "Role, Temperature, Frequency",
+      "Role (the AI's assumed role), Task (the job to perform), Format (the expected output structure)",
+      "Retrieval, Answer, Glossary",
+      "Context, RAG, Inference"
+    ],
+    answer: 1,
+    why: "RTF = Role + Task + Format — a reusable structure that steers the model away from generic answers (Section 7). Chain-of-Thought and CRISPE are other patterns; zero-shot/few-shot/template-based are techniques, not patterns."
+  },
+  {
+    type: "MC",
+    q: "Few-shot prompting means:",
+    options: [
+      "Making a request without any examples",
+      "Providing a few examples first, then making the request, so the model matches their style and structure",
+      "Limiting the answer to a few tokens",
+      "Asking the model to reason step by step"
+    ],
+    answer: 1,
+    why: "Few-shot = examples + request (Section 7). Zero-shot is the no-example request; step-by-step reasoning is Chain-of-Thought; both are prompting techniques, while patterns like RTF prescribe a reusable structure."
+  }
+];
+
+const quizEl = document.getElementById("quiz");
+const scorebar = document.getElementById("scorebar");
+let answered = 0, correct = 0;
+
+QUESTIONS.forEach((q, qi) => {
+  const box = document.createElement("div");
+  box.className = "q";
+  const h = document.createElement("h4");
+  const kind = document.createElement("span");
+  kind.className = "kind";
+  kind.textContent = q.type === "TF" ? "True / False" : "Multiple choice";
+  h.appendChild(kind);
+  h.appendChild(document.createTextNode((qi + 1) + ". " + q.q));
+  box.appendChild(h);
+
+  const opts = document.createElement("div");
+  opts.className = "opts";
+  q.options.forEach((opt, oi) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = (q.type === "TF" ? (oi === 0 ? "True — " : "False — ") : String.fromCharCode(65 + oi) + ") ") + opt;
+    b.addEventListener("click", () => {
+      if (box.dataset.done) return;
+      box.dataset.done = "1";
+      answered++;
+      const ok = oi === q.answer;
+      if (ok) correct++;
+      opts.querySelectorAll("button").forEach((btn, bi) => {
+        btn.disabled = true;
+        if (bi === q.answer) btn.classList.add("correct");
+        else if (bi === oi) btn.classList.add("wrong");
+      });
+      const fb = document.createElement("div");
+      fb.className = "fb show " + (ok ? "ok" : "no");
+      fb.innerHTML = (ok ? "✔ Correct. " : "✘ Not quite. The correct answer is highlighted. ") +
+        '<span class="why"><b>Why:</b> ' + q.why + "</span>";
+      box.appendChild(fb);
+      scorebar.textContent = "Score: " + correct + " / " + answered + " answered" +
+        (answered === QUESTIONS.length
+          ? " — done! " + (correct === QUESTIONS.length ? "Perfect score, exam-ready." :
+            correct >= QUESTIONS.length * 0.7 ? "Solid — review the red explanations above." :
+            "Re-read the sections referenced in the explanations and try again.")
+          : " of " + QUESTIONS.length + " questions.");
+    });
+    opts.appendChild(b);
+  });
+  box.appendChild(opts);
+  quizEl.appendChild(box);
+});
+</script>
+</main>
+</body>
+</html>

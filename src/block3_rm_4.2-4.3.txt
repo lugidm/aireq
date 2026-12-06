@@ -1,0 +1,983 @@
+4.2.2 Model elements for use case diagrams
+
+Figure 31 shows the main model elements of use case diagrams, as used in UML. They are
+used to express the system boundary, actors, use cases, and the relationships between
+actors and use cases. With regard to the concept of actors, note that actors are always
+stakeholders in terms of requirements engineering but many stakeholders are not actors
+because they will never work with the system in operation, even if they want to have a say
+about the behavior of the system (see [Cock2000]).
+
+Besides the stick figures, various graphical stereotype symbols can be used to express
+actors. Among others, the use of a clock symbol for time-triggered processes has proven of
+value, as shown in Figure 32.
+
+Note: by drawing the system boundary, is it easy to distinguish clearly between "inside" and
+"outside" in use case diagrams. Because of this and since actors are always outside the
+boundary, it is easy to recognize actors with any kind of representation even without the
+stereotype << actor >>. Many modeling tools allow you to display or hide the stereotype
+names like << actor >>. Figure 33 makes use of that simplified notation.
+
+Notation                      Name                                   Meaning
+Name                     System boundary
+                                          The rectangle depicts the scope of the system. Actors are
+                                          outside the scope. Use cases are inside the scope.
+
+ Name                    Actor            An actor can be a person, a company or organization, or a
+                                          software or system element (hardware, software or both).
+«actor»   (Alternative)
+ Name                                     Functionality of the system, needed by an actor that provides
+                                          value to the actor. The name should contain a verb, as it
+Name                     Use case         describes a functionality, and an object, to which the
+                                          functionality refers, e.g., "monitor velocity".
+
+          Name           Association      The (unnamed) line between the actor and the use case
+                                          indicates that this actor interacts with this use case.
+
+                                         Figure 34: Model elements of use case diagrams
+
+On the right-hand side, Figure 35 shows an example of a use case diagram with these four
+basic elements--the system boundary (scope), actors, use cases, and associations.
+
+Requirements Modeling | Handbook | © IREB  59 | 133
+                                                                             Read
+                                                                         sensor data
+
+          Sensor            Warning                             Sensor                 Update
+           Data                                                Operator               thresholds
+
+Sensor                                   Admin                                             Show detailed
+                                                                                                 Info
+Operator            Early
+Request           Warning                                                Acknowledge
+                  System                                                     alarm
+                                         Protocol
+                                                                                           Output compr.
+                            Day Results            Statistics                                    Data     Statistics
+                                                    System                                                 System
+                                                                         Output
+                   System                                                warning                            Admin
+                  Messages
+                                                                                      Output
+Operator                                                                              protocol
+
+                                                                         Early Warning System
+
+Figure 35: Example of a context diagram (left) and the corresponding use case diagram (right)
+
+4.2.3 Use case diagrams and context diagrams
+
+These two diagram types have similar content but different priorities. Both define a name for
+the system under development and the system boundary (i.e., the distinction between the
+scope and context) but with different precision.
+
+The focus of the context diagram is the precise functional definition of the interfaces to all
+neighboring systems. Good context diagrams contain (in addition to the system as a black
+box) all neighboring systems (people, IT systems, devices) that act as a source or sink for
+information of the system under development.
+
+If a context diagram exists in which all neighboring systems and actors of the system under
+development are shown, it may be sufficient to create a use case diagram that only contains
+actors which trigger the execution of use cases.
+
+These actors are called process-triggering actors; they justify the existence of use cases. In
+other words, without the respective actor there would be no demand for this use case.
+Therefore, if a context diagram exists, further actors that are involved in the use case (i.e.,
+during the execution of the process after the trigger by an actor) are not necessarily drawn in
+the use case diagram. This would only increase the complexity of the use case diagram and
+detract attention from the fact that the use case view mainly serves to decompose the
+overall functionality of a system into disjoint processes from a user perspective.
+
+          Requirements Modeling | Handbook | © IREB                                                       60 | 133
+              Read
+          sensor data
+
+ Sensor                 Update
+Operator               thresholds
+
+                            Show detailed  Statistics
+                                  Info      System
+
+          Acknowledge                        Admin
+              alarm
+
+                            Output compr.
+                                  Data
+
+          Output
+          warning
+
+                       Output
+                       protocol
+
+          Early Warning System
+
+                                                    Sensor      Read
+                                                     Data   Sensor data
+
+                                           Sensor                         Update
+                                                                         thresholds
+
+                                                            User need           Show detailed
+                                                                                      Info
+
+                                           Operator Alarm   Acknowledge                          Day
+                                                                alarm                          Results
+
+                                           Acknowledgement                      Output compr.             Statistics
+                                                                                                           System
+                                                                                Data
+
+                                                                       Output             Warning
+                                                                       warning
+                                                                                                          Admin
+
+                                                                                Output         Protocoll
+                                                                                protocol
+
+                                                            Early Warning System
+
+Figure 36: (a) Use case diagram with all neighboring systems, (b) Use case diagram with inputs
+                                                                     and outputs
+
+Recommendation 1: Use the strength of both diagram types to obtain on one hand an
+interface description that is as complete as possible (using the context diagram), and on the
+other hand, to achieve a rough outline of the functionality from a user perspective (in the
+form of use cases) that provides a good overview of the required overall functionality and
+allows a separate, additional specification of each use case.
+
+Recommendation 2: If you only model use case diagrams without a context diagram (e.g.,
+because the tool used does not support explicit context diagrams and the context diagram
+should not be expressed with a UML class diagram), then all neighboring systems of the
+system should be included in the use case diagrams. The additional use of graphical layout
+options allows an easy distinction between actors triggering use cases and other affected
+neighboring systems (e.g., by arranging the actors on the left and the other neighboring
+systems on the right). However, such an "extended use case diagram" still does not have the
+expressive power and precision of a context diagram because in the use case diagrams, the
+identifiers of the inputs and outputs are missing.
+
+          Requirements Modeling | Handbook | © IREB                                                61 | 133
+These could be written next to the directed associations between actors and use cases (see
+Figure 36, b). If we do this, however, the diagram becomes overcrowded and is more difficult
+to understand. This weakens the major purpose of the use case model.
+
+4.2.4 Finding use cases
+
+In order to find the relevant use cases of the system, it is often useful to focus first on the
+triggers for possible use cases. Triggers of use cases are events in the system context to
+which the system under development should adequately respond by executing a process
+which provides added business value to one or more actors in the system context.
+[McPa1984] divides these triggers into two categories:
+
+     External triggers: An actor (e.g., a neighboring system) wants to trigger a process in
+         our system. Our system will notice this when data coming from the neighboring
+         system crosses the system boundary.
+
+    For example, "A guest wants a room in a hotel system". Once the request is received (i.e., the
+    corresponding event in the system context happens), the hotel system should offer a suitable
+    room to the guest.
+
+     Time triggers: It is time to execute a process in our system, for example, at specific
+         times or on specific calendar days. By using time events to start a process, there is no
+         need for data to cross the system boundary. It is only necessary that the specified
+         point in time is reached.
+
+    For example, in the hotel system: "It is 6pm and thus time to cancel all no-shows and make the
+    rooms available for sale again." Monitoring of internal system resources is also considered as a
+    time event, for example "It is time to reprint our hotel catalog."
+
+4.2.4.1  Continuity of processes from system boundary to
+         system boundary
+
+Each use case should be modeled in a way that the process--once triggered--is considered
+until its end. The process of a use case should not be interrupted within the system (e.g., at
+already known software component or organizational boundaries within the system).
+
+The granularity of a use case is therefore determined by the complete reaction of the
+system under development to the trigger from the system context, that is, the primary
+actors get their added business value after the complete execution of a use case.
+
+         Requirements Modeling | Handbook | © IREB  62 | 133
+4.2.4.2  Pragmatic rules for the granularity of use cases:
+         the 80-20 rule
+
+During use case modeling, the question of adequate granularity for use cases is often raised.
+In which situations should different use cases be merged into one use case? A strong
+indication for merging use cases is the criterion regarding whether all processes provide the
+same added business value.
+
+In large and complex systems, it makes sense to analyze the various use cases. In the case of
+two use cases having 80% identical processes and similar added business values (e.g., when
+the processes are nearly identical but are executed with different data), only one use case
+should be modeled for both processes and the differences between the processes should be
+documented in the use case specification (see Section 4.2.5).
+
+However, in the case of two use cases having only 20% in common or if many different
+process steps are needed in the use case description, then separate use cases should be
+modeled. In the case of a "similarity" of 50%, a decision is often difficult. Ultimately, the
+similar added business value should be the determining factor for the decision about
+whether to merge multiple use cases.
+
+4.2.5 Specifying use cases
+
+The popularity of use cases can be explained by the fact that Ivar Jacobson has given the
+natural language back to the stakeholders for talking about their requirements. He proposed
+describing the desired process of a use case in natural language. UML does not make any
+suggestions about the style of use case descriptions. Over the years, many proposals have
+been made to resolve the weaknesses of purely natural language process descriptions. In
+particular, [Cock2000] suggests different levels of abstraction of use case descriptions for
+different groups of readers.
+
+The textual specification of a use case should document the essential inputs and outputs
+(i.e., data, see also Chapter 3) which are intentionally not shown in the use case diagram.
+
+Detailed textual use case specifications should also describe at least the main flow of control
+and, if applicable, alternative paths from the perspective of the primary actor (i.e., main and
+alternative scenarios, see also Section 5.2). Furthermore, they should also specify
+preconditions and postconditions of the use case execution, which can typically be
+characterized by states and state transitions (see Section 0). In addition, possible exception
+events and associated exception scenarios should be documented (see also Section 5.2).
+Table 2 shows an example of a template for the detailed textual specification of a use case.
+
+         Requirements Modeling | Handbook | © IREB  63 | 133
+Section         Content
+
+ID              Unique identifier of the use case in the development project or
+
+                program
+
+Name            Name of the use case in the model (this name is shown in the use case
+                diagram)
+
+Trigger         Event that triggers the execution of the use case
+
+Preconditions   Preconditions that must be fulfilled before execution of the use case
+
+Postconditions  Set of postconditions that are fulfilled after successful execution of
+                the use case
+
+Input data      Input data of the use case
+
+Output data     Output data of the use case
+
+Result          Result of the use case, i.e., the added business value which is provided
+                to the actors after execution of the use case
+
+Primary actor   Actor who receives the significant part of the added value of the use
+                case
+
+Further actors  Actors who are involved in the execution of the use case
+
+Main scenario   Normal sequence of activities (execution flow in 70% of all cases, for
+                example). See also Section 5.5.1.
+
+Alternative     Set of alternative activities. Each alternative process also leads to a
+scenarios       successful execution of the use case (e.g., in 30% of cases). See also
+                Section 5.5.2.1.
+
+Exception       Set of exception scenarios. These scenarios are executed when an
+scenarios       exceptional situation occurs in the use case process. These scenarios
+                ensure a controlled error and exception handling. See also Section
+                5.5.2.5.
+
+             Table 2: Example of a template for textual specification of use cases
+
+4.2.6 Structuring Use Cases
+
+UML provides three additional means of expression for structuring the use cases of a
+system. Figure 37 shows the notations for these three UML elements and briefly outlines
+their meaning.
+
+         Requirements Modeling | Handbook | © IREB                                  64 | 133
+Recommendation: Although these structuring elements do exist in the syntax of UML, you
+should use them very carefully and not too often. Avoiding too many includes, extends, and
+generalizations keeps the use case diagrams easy to understand and serving their purpose.
+More complex relationships between use cases can often be expressed in a more
+understandable and more precise way by using other diagram types, such as activity
+diagrams (see Section 4.3.3). Both the inclusion of sub-processes (using "Include") and the
+condition-dependent extension of use cases by sub-processes (using "Extend") can be
+expressed more precisely in activity diagrams.
+
+Name Include relationship                                                                                                   Meaning
+
+Notation                                                                                   The included process is a reused sub-process of both use
+                                                                                           cases 1 and 2. The dashed arrow with the stereotype
+                    Use-Case 1                                 <<include>>                 <<include>> points from the including main process to the
+                                                                            Sub-process    included sub-process.
+                    Use-Case 2
+                                                               <<include>>                 The sub-process extends the use case under conditions that
+                                                                                           lead to special or exeptional cases. The dashed arrow with the
+Name Extend relationship                                       <<extend>>     Sub-process  stereotype <<extend>> points from the extending sub-process
+Notation                                                       [Disturbance]               to the extended main process.
+
+                                 Use-Case 1                                                The main process is more precisely specified by
+                                                                                           specialized processes. The specialization is, as in
+                                            Extension points:                              information models, indicated by a hollow triangle at the
+                                               Disturbance                                 side of the generalized process.
+
+Name Generalization relationship                               Specialization 1
+
+Notation
+
+          Use-Case
+
+                                                               Specialization 2
+
+                    Figure 37: Model elements for structuring use cases in use case diagrams
+
+When applying the model elements mentioned above to structure use cases of a system, the
+following rules of thumb should be considered:
+
+     An include relationship can be used, for example, to explicitly document that several
+         use cases have an identical sub-process. Among other benefits, this saves extra work
+         during specification. Identical sub-processes can also be expressed by using
+         activities with the same name in the activity diagrams which document the process of
+         a use case. Doing this means that there are no additional elements in the use case
+         diagram. The use case diagram remains clear and legible.
+
+     An extend relationship can be used to document that an additional sub-process must
+         be executed within the "normal" process of a use case under a certain condition. It is
+         important that the extension point, that is, the condition under which the sub-process
+         is executed in addition, is formulated as precisely and understandably as possible.
+         Since this is often only possible in the use case specification (or in the corresponding
+         activity diagram), it is useful not to model such an extension explicitly in use case
+         diagrams.
+
+          Requirements Modeling | Handbook | © IREB                                        65 | 133
+     By generalizing (or specializing) use cases, we can express that specific processes of
+         one or more use cases can be generalized. In most cases, such relationships are
+         modeled when a use case diagram has multiple use cases whose specific processes
+         can be abstracted to a more general level. Figure 37 shows how to model a
+         generalization.
+         Experience shows that generalizations are rarely used in use case diagrams since this
+         form of abstraction is rather a concept of information structure modeling in which,
+         for example, common attributes are abstracted by the creation of superclasses (see
+         Section 3). The description of more abstract (generalized) processes compared to
+         their specific (specialized) forms is usually difficult in the context of use case
+         modeling. This model element should therefore only be used after careful
+         consideration and with very specific intentions.
+
+4.2.7 Packaging use cases
+
+For systems with a large number of use cases, it is possible to increase the readability of the
+use case model by using the following methods:
+
+     Group the use cases according to their business subject
+     Create a use case diagram for each group
+     Locate the use cases of a group in the same part of the use case diagram
+
+In UML, it is possible to package use cases (similar to packaging other elements of UML). The
+criteria for packaging can be chosen freely. Usually, logically related use cases (e.g., use
+cases with a similar added business value) or use cases relating to the same topic (e.g., all
+use cases for warehouse management in an ERP system) are packaged. Packaging is mainly
+used to improve handling and readability of a use case model with a large number of use
+cases.
+
+4.2.8 Summary
+
+Use case models are usually a first step in systematically understanding and specifying the
+overall complexity of a system (from the context diagram). A textual use case specification
+is associated with each use case. This specification is usually sufficient to describe the
+required functionality for simple processes.
+
+For complex processes, this specification is the starting point for the creation of more
+detailed diagrams that document the required behavior of the system precisely.
+
+The corresponding diagram types are presented in the next sections.
+
+4.3 Data flow-oriented and control flow-oriented modeling
+           of requirements
+
+The core elements of the models from the dynamic view are the functions which should be
+provided by the respective system. We identified these elements in the context diagram
+and/or in the use case diagrams and subsequently specified them initially on a high level.
+
+Requirements Modeling | Handbook | © IREB  66 | 133
+We will now specify the elements in a more detailed and more precise way by using UML
+activity diagrams and data flow diagrams (as used, for example, in the Structured Analysis
+approach [DeMa1979]). Both diagram types will be introduced in this chapter.
+
+The notation element for functions is (historically) different in the two diagram types (see
+Figure 38) but the purpose of the two diagram types in requirements engineering is the
+same: a decomposition of the required functionality into smaller functions and the
+description of the interactions between the smaller functions to provide the functionality
+required on the higher level.
+
+   Diagram type    Notation                  Terms used
+Data-Flow Diagram    Name                  Process, Bubble
+
+Activity Diagram   Name                    Activity, Action
+
+                        Figure 38: Modeling of functions in data flow and activity diagrams
+
+There are two basic concepts for the interaction of functions - data and control flow, which
+are motivated and explained in the next section. Here, the two perspectives for "control flow
+thinking" (here: UML activity diagrams) and "data flow thinking" (here: data flow diagrams)
+will be considered in more detail.
+
+4.3.1 Purpose/historic overview
+
+One of the earliest models in IT is the flow chart (e.g., according to DIN 66001). Flow charts
+were used to create program flow diagrams to visualize program logic (at code level). They
+showed functions (as boxes), alternatives and branches (as rhombuses), and jumps (with
+anchor links). These diagrams supported programmers in understanding the structure of
+large programs.
+
+There are two basic approaches for specifying functions and their related interactions
+further: data flow and control flow. Each of these approaches focuses on different aspects
+and the approaches are justified and explained in this section. This Handbook describes only
+one representative for each approach: UML activity diagrams for the "control flow thinking"
+and data flow diagrams for the "data flow thinking."
+
+Function 1         Function 2                                Function 3
+
+            Figure 39: Control flow between functions
+
+Requirements Modeling | Handbook | © IREB                                67 | 133
+In the late 1970s, books and publications on "Structured Analysis" [GaSa1977, DeMa1979,
+RoSc1977] were published. At this point, the focus of analysis approaches changed from
+considering the control flow to modeling the data flow. Data flow diagrams also examine the
+functions of the system (usually represented as circles, in some notations as rectangles with
+rounded corners, or as rectangles).
+
+Nevertheless, the (labeled) pointers between the function blocks have another meaning. The
+pointers in the data flow diagrams represent inputs and outputs of functions, that is, the data
+flow between the functions and not the control flow (see Figure 40).
+
+                                                                                                       d
+
+                                 b    Function 2
+                                                               e
+a
+             Function 1               e
+
+                                c                          f
+                                    Function 3
+
+                                                Figure 40: Data flow between functions
+
+In data flow-oriented views, all functions can be active simultaneously. The data flow
+specifies only causal dependencies, meaning that a function can only work when its inputs
+are available. However, in contrast to a control flow, no explicit sequence of the functions is
+modeled.
+
+With the introduction of UML in the late 1990s, the emphasis on control flow based on
+activity diagrams was introduced again. UML activity diagrams are very suitable for
+modeling process flows. They visualize the control flow between activities or actions of the
+system. If the sequence of activities is sequential, the follow-on action can only start when
+the preceding action is completed. Alternative control flows can be expressed using decision
+points. Concurrent control flows can also be expressed.
+
+In activity diagrams, functions are represented by boxes, control flows by arrows, and
+decision points by diamonds.
+
+To summarize: complex required functionality can be modeled either in a control flow-
+oriented way (by using activity diagrams) or in a data flow-oriented way (by using data flow
+diagrams). We should focus not on the choice between the two diagram types but rather on
+the fundamental thinking in data flows or in control flows. Both concepts are useful and as
+explained below, you can also represent data flow thinking in UML activity diagrams and
+conversely, express relatively linear processes with data flow diagrams.
+
+Requirements Modeling | Handbook | © IREB                         68 | 133
+Note: in some modeling approaches of the dynamic view, such as in Petri nets, the proposal is to
+model the data flow and control flow together in the diagrams. This often leads to a higher
+complexity in the diagrams, making them difficult to understand.
+
+4.3.2 Requirements modeling with data flow diagrams (DFDs)
+
+Data flow diagrams are often used to model requirements from a data flow-oriented
+perspective. They model the functionality of the system under development using functions,
+data stores, data/information flows, as well as sources and sinks.
+
+4.3.2.1 Model elements of data flow diagrams
+
+Figure 41 summarizes the main model elements of data flow diagrams.
+
+              Name                 Notation                Meaning
+
+    Neighboring System/Actor          Name   Depicts persons, organizations of technical
+(also Terminator, Source or Sink)            systems, equipment, sensors, actuators from
+                                             the system environment that are source of
+                  Nodes            Name      sink for the information to / from the system
+(Process, Function of the System)
+                                             Depicts a desired functionality in the
+                                             system
+
+Data flow                          Name      Depicts moving data (inputs, outputs,
+Data store                          Name     intermediate results). Not only data flows can be
+                                             depicted but also material flows or energy flows.
+
+                                             Depicts data at rest, i.e., information that is
+                                             stored for a certain period and that is not
+                                             directly flowing between functions
+
+                                        Figure 41: Model elements of data flow diagrams
+
+Figure 42 shows an example of a navigation system using the four elements that can be used
+in data flow diagrams. It also provides further information on the semantics.
+
+Requirements Modeling | Handbook | © IREB                                                       69 | 133
+Sensor                                        Route
+                                           Parameters
+
+        Determine                          Suggested Route ...
+         Position
+
+                     Calculate
+                       Route
+
+Driver  Determine
+        Destination
+                                             Traffic
+                                           Messages
+
+        Figure 42: Example of a data flow diagram (part)
+
+Data flows (such as GPS signal or desired destination) represent data in motion.
+
+Data stores (such as route parameters, traffic messages) represent data at rest. Data in
+data stores can be created and updated by one set of functions and read (non-
+destructively) by another set of functions. It is persistent data. The period for which the data
+is to be stored is not specified.
+
+The fourth element (the rectangles, in the example "sensor" and "driver") represents
+neighboring systems of the system under development. In the Structured Analysis approach,
+they are called terminators or sources and sinks, depending on whether they provide inputs
+or receive outputs. A terminator may be both a source and a sink.
+
+These terminators are usually listed completely in a context diagram (see Section 2.2). From
+this perspective, the classical context diagram is a specific data flow diagram in which all
+neighboring systems (or actors) and all input and all output data are modeled; however, the
+functionality of the system under development is compressed into a single node. If the
+neighboring systems (or actors) are already shown in the context diagram, then in the refined
+data flow diagrams, often no terminators are shown and only the associated data flows at
+the system boundary are modeled (see Section 4.3.6).
+
+For data flow diagrams, the following fundamental rule is valid: All input and all output data
+must be shown in the diagram.
+
+The data flow specifies causal dependencies, which means that a function can only work
+when its inputs are available. However, in contrast to a control flow, no explicit sequence of
+the functions is modeled.
+
+If there is a need to express the sequence of functions explicitly, data flow diagrams can be
+supplemented by state transition diagrams. State transition diagrams use events and states
+to express the sequence of functions.
+
+Requirements Modeling | Handbook | © IREB                 70 | 133
+The collaboration between data flow diagrams and state transition diagrams can be
+illustrated by the metaphor of a string puppet or marionette. The functions in the data flow
+diagram correspond to parts of the puppet (such as arms, legs, head) which can be moved
+freely and relatively independently of each other. A state machine corresponds to the
+wooden cross with the strings to the moving puppet parts. The wooden cross makes a
+(moving) connection between the moving parts of the puppet, whereby the puppetry can
+restrict the possible movements of the puppet parts.
+
+4.3.2.2  The relationship between data flow modeling and use
+         cases, control flow modeling, and information
+         structure modeling
+
+The data flow-oriented modeling of requirements using data flow diagrams has a substantial
+connection with the context diagram, the use case view, and the information structure view.
+Use cases are a tool for systematically specifying the functions within a defined scope from
+the user perspective and at a high level. During requirements engineering activities, these
+functions need to be detailed and decomposed into more detailed system functions and
+their dependencies.
+
+The system functions of a use case, including data dependencies between the functions and
+with actors (terminators), can be modeled using data flow diagrams. The more detailed
+system functions can be identified during the functional analysis of the use case scenarios
+(see also Section 5.5.3). The structure of the data, which is modeled in the data flow
+diagrams as data flows ("data in motion") and as a data store ("data at rest"), is defined in the
+diagrams of the information structure view (see Section 3.1).
+
+4.3.3 Requirements modeling with activity diagrams (ADs)
+
+UML activity diagrams can be used to model requirements from the control flow
+perspective. Activity diagrams specify the required processing logic of use cases, system
+functions, or processes that need to be delivered by the system under development so that
+it fulfills its purpose during operation.
+
+         Requirements Modeling | Handbook | © IREB  71 | 133
+4.3.3.1 Model elements of activity diagrams
+
+Figure 43 summarizes the main model elements of activity diagrams.
+
+                                         Figure 43: Model elements of activity diagrams
+
+Activity diagrams document the control flow between activities or functions of the system.
+The control flow starts at the start node and ends at the end node(s). The diagrams can be
+used to model sequential processes, branches of the control flow (using decision points), and
+concurrent processes (using synchronization bars). Concurrent processes contain activities
+which can be processed independently and therefore potentially at the same time.
+
+They are particularly important for the system analysis because in real systems, many things
+can happen simultaneously or independently of each other and not strictly sequential.
+
+For the exact syntax and semantics of the notation elements, please refer to advanced
+books on UML, such as [RuJB2004, BoRJ2005]. Figure 44 illustrates the use of the typical
+
+Requirements Modeling | Handbook | © IREB                           72 | 133
+model elements of activity diagrams and the essential syntactic rules with an abstract
+example.
+
+                                      Merge
+
+                   Start node
+
+                                                                          End node
+
+         Decision    Alternative      Fork                                        Join
+                   Kontrollflüsse
+                                                    Independent/concurrent
+                        Alternative                      activities/actions
+                       control flows
+
+         Figure 44: Using the model elements of activity diagrams
+
+4.3.3.2  Modeling object and data flows in activity diagrams
+         and their relationship to information structure
+         modeling
+
+Activity diagrams also allow us to model object or data flows, as shown in Figure 45 and
+Figure 46. This is done by inserting objects (see Figure 45) or parameters of the activities
+(see Figure 46), as well as all accesses to data stores, are included in the diagram. In
+contrast, activity diagrams do not define how much or how little data is displayed in the
+diagrams.
+
+                   Determine                   Calculate
+                     Position                   Route
+
+                      Enter
+                   Destination
+
+                                <<datastore>>   <<datastore>>
+                                     Maps      Traffic messages
+
+                   Figure 45: Modeling object flows in activity diagrams
+
+The example in Figure 45 shows that the activity "Calculate Route" requires an input from
+the objects "Maps" and "Traffic messages". However, it does not show the main output (the
+
+         Requirements Modeling | Handbook | © IREB                                      73 | 133
+route or several route suggestions). It also does not show any route parameters used (such
+as "fastest route", "shortest route").
+
+In contrast to data flow diagrams, where extreme importance is placed on the completeness
+and consistency of the models, UML diagrams are supposed to be "useful" mainly for the
+communication between the persons involved. The completeness of the specification can
+be achieved with supplementary activity descriptions.
+
+         Determine                 Maps
+          Position
+                      Destination  Calculate
+            Enter                   Route
+         Destination
+                                      Traffic messages
+                      Destination
+
+                                Figure 46: Modeling flows in activity diagrams using pins
+
+The "pins" at the functions represent the inputs and outputs of the function. Thus,
+relationships, such as that "Determine Position" creates a "Position" as output and "Calculate
+Route" requires a "position" as input, can be represented graphically.
+
+By using activity diagrams, the modeler can choose to include no data (objects) in the
+diagram or to intentionally add some data (objects) to highlight certain aspects. It is
+important to note that all inputs and outputs must be fully specified in the requirements
+specification (at the latest in a textual specification of each function, see Section 4.3.5). The
+structure of data or classes and their dependencies to each other should be modeled in the
+information structure view (see Section 3.1).
+
+4.3.3.3  Relationship of activity diagrams to use case and
+         scenario modeling
+
+Activity diagrams are often used to specify the processing logic of use case scenarios in
+detail (see Section 4.2.5). Activity diagrams are created to visualize the scenarios, which are
+processes with activities and processing logic. As long as the diagram remains
+understandable, the main scenario can be modeled jointly with the alternative scenarios and
+the exception scenarios as part of the same diagram.
+
+This is typically done by using decision points, where the control flow branches. Depending
+on a condition, either the process logic of the main scenario or the process of the alternative
+flow/exceptional flow is executed.
+
+Figure 47 with an example of a control flow related to a use case. There are many decision
+points where it is possible to switch between the scenarios. In this example, there is one
+switching point before the activities "Enter destination address via keyboard" and "Say
+
+         Requirements Modeling | Handbook | © IREB      74 | 133
+destination address". These activities belong to different scenarios. Exceptional scenarios
+can be modeled using decision points. Figure 47 shows this at the last decision point. It
+defines that in the case of the exception "Map information not available" the activities "Issue
+error message" and "Shut down system" are performed.
+
+aaddNNaavvigigaatitoento destinaFtaiohrner                    Navigation system                     Total control flow
+                                                                                                    of the use case
+   1. Switch on
+navigation system                                                                                Control flow of the
+                                                                                                 main scenario
+                                              2. Determine
+                                            GPS coordinates                                      Control flow of an
+                                                                                                 alternative scenario
+                      [GPS coordinates not available]
+
+                                            2a1. Request      [GPS coordinates
+                                            current position  available]
+
+  2a2. Enter
+current postion
+
+                                                              3. Request
+                                                              destination
+
+                                                                              5a1. Issue advice
+
+4. Enter destination  4a1. Say
+
+address via keyboard destination address
+
+                                                       4a2. Interpret            [Desti-
+                                                         voice entry             nation
+                                                                                 not
+                                                                                 found]
+
+                      [Map information                             [Map information              Control flow of the
+                               available]                          not available]                exeption scenario
+                                                                                                 on the event "Map
+                                       5. Calculate              5b1. Issue                      information not available"
+                                        route length           error message
+
+                                         6. Display           5b2. Shut down
+                                        route length                system
+
+Driver
+
+Figure 47: Modeling the control flow of use cases using activity diagrams
+
+To model exceptions which do not appear at a specific location in the control flow but in an
+area of the control flow or during execution of the whole use case, signal inputs and outputs
+and interruptible regions may be used (see Section 4.3.7).
+
+For all UML diagrams, it is important that they are easy and understandable. In this case, they
+should visualize the processing logic of a use case in a way that allows the reader to easily
+recall the context. The recommendation is therefore to show only a few aspects (scenarios)
+in one diagram. Further aspects (scenarios) can be shown in additional diagrams. It is also
+possible to create a diagram with the main scenario and further diagrams for each
+alternative scenario together with the main scenario. The textual description may contain
+further details.
+
+Requirements Modeling | Handbook | © IREB                                                                                    75 | 133
+4.3.4 Decomposing or combining functions
+
+Both types of diagrams (data flow diagrams and activity diagrams) support the
+decomposition of complex functions into simpler functions as well as the combination of
+simpler functions to form more complex functions. In other words, data flow diagrams and
+activity diagrams can represent hierarchies of functions (see Figure 48 and Figure 49).
+
+This abstraction mechanism allows us to structure complex issues in order to keep them
+understandable and manageable. Within the dynamic view of requirements modeling, this
+hierarchy is a powerful tool for controlling the scope and complexity of the systems under
+development.
+
+In Figure 48, the complex function "Determine Destination" of a navigation system is
+decomposed into five steps (which are not specified in the example diagram).
+
+Sensor                                          Route
+Driver                                       Parameters
+
+        Determine                                        Suggested Route ...
+         Position
+                                  Calculate
+               Determine            Route
+              Destination
+                                               Traffic
+                                             Messages
+
+1.2 Determine Destination
+
+        1.2.1              1.2.3  1.2.2
+                                         1.2.5
+        1.2.4                                      Maps
+
+                  Figure 48: Hierarchical decomposition and combination of functions in DFDs
+
+In Figure 49, the complex activity B is decomposed into a detailed process consisting of five
+activities. Conversely, the detail activities B1, B2a1, B2a2, B2b, and B3 can be combined to
+form the aggregated activity B.
+
+Requirements Modeling | Handbook | © IREB                                     76 | 133
+                             Figure 49: Decomposition of a function in an activity diagram
+
+In addition to content-based criteria (such as a technically strong relationship, which is often
+manifested in finding a good name for the whole of the detail activities), very pragmatic
+criteria are applied for decomposition or combination. One criterion is usually that the
+diagram should fit on one page of a document. Furthermore, most methods recommend
+modeling no more than 7 ± 2 functions per diagram.
+
+4.3.5 Textual function specifications
+
+How "far" (level of detail) should the functions be decomposed in data flow diagrams or
+activity diagrams? In other words: when should the decomposition of functions stop? A
+simple heuristic rule is the length of the required function description. If the precise
+specification of the requirements of a function needs more than a half-page description, the
+function should be refined again to avoid natural language specifications that are too large.
+
+If the diagram already expresses everything that needs to be stated, then you have probably
+decomposed too far. Models are easier to understand and read if you do not model the last
+one to two decomposition levels and instead, specify the functions in text form (for example,
+on half a page). It is also possible to refine a function (activity) by assigning a limited number
+of three to seven simple, natural language requirements which specify the considered
+function in detail.
+
+    Example: Textual description of the function "Determine Destination" (see Figure 48)
+    Function: determine destination
+    Input: destination selection (done by the user of the navigation system), map
+    Output: desired destination
+
+    The function should provide the user with four options for selecting a destination:
+    - By entering an address using the keyboard
+    - By entering an address using voice entry
+    - By selecting from a list of stored addresses
+    - If a map is displayed, by selecting a destination via the touchscreen
+
+Requirements Modeling | Handbook | © IREB  77 | 133
+For most users of these diagrams, the above-mentioned refinement level with a
+specification on half a page is sufficient to understand the functional requirements and to
+systematically derive test cases. This is especially true for testers who need to verify, after
+completion of the system development, whether the system in operation implements the
+requirements completely and correctly.
+
+4.3.6  Ensuring consistency between requirements at
+       different abstraction levels
+
+A requirements model contains diagrams and textual specifications at different levels of
+abstraction (see Section 0). It is important to keep the requirements at the various levels of
+abstraction consistent with each other. As part of the data flow view, such consistency
+conditions have been introduced in the form of "balancing rules" (cf. [DeMa1979]).
+
+These consistency rules between diagrams at various levels of abstraction can be adopted
+in the same way for activity diagrams:
+
+ Inputs and outputs of a function at one level must be consistently present as inputs
+    and outputs at the next lower level. This begins with the context diagram as the most
+    abstract representation. Each decomposition of the context diagram must include all
+    interfaces that were already included in the context diagram. The inputs and outputs
+    at the next lower level do not need to have the same name because data can be
+    decomposed, as can the functions. For example, on the higher level, we find the
+    output "statistics" and at the next lower level "product statistics", "regional statistics",
+    and "sales statistics". This decomposition is usually described in a glossary (or data
+    dictionary) or modeled in the information structure view. The ground rule is that the
+    higher level may contain more abstract concepts which are specified more precisely
+    during refinement.
+
+ A special rule applies to the balancing of data stores: data stores should be
+    introduced only at that level of abstraction where they offer an interface between at
+    least two functions. In other words, a data store which is written and read by the same
+    function should be hidden inside the function (i.e., it should be shown only in a
+    refinement of this function). A data store should not be shown in a diagram where it is
+    needed only by one function. From the abstraction level at which the data store is first
+    modeled, the read or write access to this data store must be repeated at each lower
+    level.
+
+Even though activity diagrams usually do not model data flows and data stores, the
+balancing rules should be considered. The review/verification of requirements must cover
+both the diagrams and the supplementary descriptions. You have to check that the
+refinement of diagrams and specifications is consistent at all the different levels.
+
+       Requirements Modeling | Handbook | © IREB     78 | 133
+4.3.7  Interruptible activity region and receiving/sending
+       messages
+
+Using an example, this chapter introduces the last two model elements for activity diagrams
+which are relevant for requirements engineering: the interruptible activity region and the
+receiving/sending of messages:
+
+Example:
+A user should have the option to select a person for whom the account transactions should be
+displayed. While the transactions are displayed, the user can close the window or select another
+person. New transactions can also be received by the system. Thus, the content in the window
+should be updated automatically.
+
+In Figure 50 the desired behavior of the system is modeled using an activity diagram. The
+box with dashed lines defines the interruptible activity region. All actions that are in the
+diagram can be interrupted when signals are received (in the example, only the activity
+"Display account transactions"). If a signal receipt is modeled within the interruptible activity
+region, all actions in the region will be interrupted when a signal is received.
+
+To better distinguish the signals and to further specify the trigger of the signal, the
+stereotypes "User action" and "System event" are used. After receipt of a signal (and the
+interruption of the current action), if necessary, another action is executed and the cycle can
+start again (here: after receiving the signal "New transactions").
+
+       Requirements Modeling | Handbook | © IREB  79 | 133
+            Figure 50: Example of the modeling of signals in an interruptible activity region
+
+The user terminates the activity by clicking on "Cancel". To complete requirements analysis,
+the activities in this diagram should be further specified by refined activity diagrams or
+textual specifications. The following must be specified:
+
+     exactly how and in which sequences the transactions are to be displayed
+     which options the user has for selecting another person
+
+Signals can also be created and sent (and not only received) as part of an activity diagram.
+An example activity diagram for a type of function known as heartbeats is provided in Figure
+51. A sign of life is sent out every second. This is triggered by a "Time event" (the hourglass),
+which stops the flow each time for the specified time (one second). Again, an interruptible
+activity region is used to indicate when the heartbeat should stop.
+
+Requirements Modeling | Handbook | © IREB  80 | 133
+       Figure 51: Example of heartbeats
+
+4.3.8  Comparison of data flow diagrams and activity
+       diagrams in requirements modeling
+
+The concepts behind both diagram types and the available model elements have a big
+influence on our thinking. In activity diagrams it is easy to express: "F1 is executed before F2"
+(indicated by an arrow). In data flow diagrams, it is easy to express: "F1 produces D as output
+data and F2 needs D as input data" (with a labeled arrow).
+
+       Requirements Modeling | Handbook | © IREB      81 | 133
+Activity diagrams                          Data flow diagrams
+
+Emphasis on control flow (processing       Emphasis on input/output dependencies
+logic)                                     (data dependencies)
+
+     Sequences                                  Who produces what?
+     Branches after decisions                   Who needs what?
+     Concurrency (fork/join)
+
+Inputs and outputs have less importance    Control flow (processing logic) has less
+                                           importance
+
+In the case of sequential activities, the  Availability of inputs allows the execution of a
+completion of one activity triggers the    function (process)
+activation of the next activity
+
+Strict time flow (apart from concurrent    No implied sequence (except for the causal
+control flows, i.e., fork/join)            dependency induced by data dependencies)
+
+Table 3: Differences in requirements modeling with data flow diagrams and activity diagrams
+
+To summarize: the emphasis in the modeling languages has shifted back and forth over the
+decades. It started with the emphasis on control flows (in flow charts and program flow
+diagrams). Later, the emphasis changed to data flows (in DFDs) and back to control flows
+again (with UML activity diagrams).
+
+Both concepts--control flow and data flow--are useful tools to support thinking,
+visualization, and specification of required functions and their dependencies. A requirements
+engineer should be familiar with both concepts and know how they can be used. Due to the
+current dominant position of UML and the corresponding tools, you will probably use activity
+diagrams. However, you should be able to deal with data flows and data stores in this
+notation too.
+
+4.4 State-oriented modeling of requirements
+
+Requirements are mostly derived from dynamic views of the system. The requirements of a
+system also can be modeled using a state-oriented view, with a finite set of states and
+associated state transitions. This view is particularly important for systems whose behavior:
+
+     Specifically depends on what has been done already (history)
+     Is strongly influenced by asynchronous events
+
+Requirements Modeling | Handbook | © IREB                      82 | 133
+

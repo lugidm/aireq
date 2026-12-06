@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block 4 — Elicitation Practices | AIREQ WS2026</title>
+<style>
+  :root { --bg:#0f1420; --card:#182136; --card2:#1f2b47; --ink:#e8edf7; --mut:#9aa7c4;
+          --acc:#5b8cff; --acc2:#38c98e; --warn:#e8b23c; --bad:#e05f6a; --line:#2c3a5c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         background:var(--bg); color:var(--ink); }
+  main { max-width:980px; margin:0 auto; padding:32px 20px 64px; }
+  header.hero { background:linear-gradient(135deg,#1c2a4d,#142036); border:1px solid var(--line);
+                border-radius:14px; padding:28px 28px 22px; margin-bottom:26px; }
+  h1 { margin:0 0 6px; font-size:1.55rem; }
+  h2 { margin:36px 0 12px; font-size:1.22rem; border-bottom:2px solid var(--line); padding-bottom:6px; }
+  h3 { margin:20px 0 8px; font-size:1.02rem; color:var(--acc); }
+  .sub { color:var(--mut); margin:0; }
+  .pills { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .pill { font-size:.8rem; padding:4px 12px; border-radius:999px; border:1px solid var(--line);
+          background:var(--card); color:var(--mut); }
+  .pill.hot { border-color:var(--warn); color:var(--warn); font-weight:700; }
+  .pill.ok  { border-color:var(--acc2); color:var(--acc2); }
+  .def { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--warn);
+         border-radius:10px; padding:12px 16px; margin:12px 0; font-size:.93rem; }
+  .def .lbl { display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+              color:var(--warn); font-weight:700; margin-bottom:6px; }
+  .example { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--acc);
+             border-radius:10px; padding:12px 16px; margin:12px 0; font-size:.93rem; }
+  .example .lbl { display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+                  color:var(--acc); font-weight:700; margin-bottom:6px; }
+  .note { background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding:14px 18px; color:var(--mut); font-size:.92rem; margin:12px 0; }
+  .note b { color:var(--ink); }
+  figure { margin:18px 0; background:#fff; border:1px solid var(--line); border-radius:12px;
+           padding:12px; }
+  figure img { display:block; width:100%; height:auto; border-radius:8px; }
+  figcaption { color:#33415e; font-size:.82rem; padding:10px 4px 2px; }
+  table { border-collapse:collapse; width:100%; font-size:.88rem; margin:12px 0; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; }
+  ul,ol { margin:8px 0 12px; padding-left:22px; }
+  li { margin:4px 0; }
+  code { background:#0b1120; padding:1px 6px; border-radius:6px; font-size:.85em; }
+  /* quiz */
+  #quiz { margin-top:10px; }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--card2); border:1px solid var(--line);
+              border-radius:10px; padding:8px 14px; margin:10px 0 18px; font-weight:700; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:12px;
+       padding:16px 18px; margin:0 0 16px; }
+  .q .qtext { font-weight:600; margin:0 0 10px; }
+  .q .qtext .qn { color:var(--acc); margin-right:8px; }
+  .opt { display:block; width:100%; text-align:left; margin:6px 0; padding:9px 12px; cursor:pointer;
+         background:var(--card2); color:var(--ink); border:1px solid var(--line); border-radius:8px;
+         font-size:.92rem; }
+  .opt:hover:not(:disabled) { border-color:var(--acc); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { border-color:var(--acc2); background:rgba(56,201,142,.15); color:var(--acc2); font-weight:600; }
+  .opt.wrong { border-color:var(--bad); background:rgba(224,95,106,.15); color:var(--bad); }
+  .why { display:none; margin-top:10px; padding:10px 12px; border-radius:8px; font-size:.88rem;
+         background:#0b1120; border:1px solid var(--line); color:var(--mut); }
+  .why.show { display:block; }
+  .why b { color:var(--ink); }
+  footer { margin-top:40px; color:var(--mut); font-size:.82rem; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <h1>Block 4 — Elicitation Practices: Stakeholders, Sources of Requirements, Techniques, Quality Criteria &amp; EU&nbsp;AI&nbsp;Act Roles</h1>
+    <p class="sub">How to find out what a system (e.g. SkillMatch AI, an automated candidate-screening platform) must do — who to ask, where to look, which techniques to use, and how to keep terminology and quality under control.</p>
+    <div class="pills">
+      <span class="pill">Block 4 of 5</span>
+      <span class="pill hot">INTERIM EXAM — covers blocks 2, 3, 4 (this block is included)</span>
+      <span class="pill ok">~10–15 min read + quiz</span>
+    </div>
+  </header>
+
+  <p><b>Overview.</b> Elicitation is the heart of Requirements Engineering: turning the implicit wishes, needs and expectations hidden in sources into explicit, understandable and verifiable requirements. No requirement comes without a source, so elicitation starts by identifying <b>sources of requirements</b> — stakeholders, documents and other systems — and continues iteratively throughout the project. <b>Stakeholders</b> are classified with models such as the <b>Onion Model</b> and by influence and motivation; for AI systems, the <b>EU AI Act</b> adds regulatory roles (provider, deployer, …) that must be mapped onto the concrete system. The actual gathering is done with a <b>mix of elicitation techniques</b> (interviews, workshops, observation, prototyping, the Kano model, …). Results are kept consistent with a central <b>glossary</b>, structured in <b>requirements documents or backlogs</b>, explored with <b>prototypes</b>, and checked against <b>quality criteria</b>. AI tools can support all of this — but the Requirements Engineer stays accountable and must review AI-generated output.</p>
+
+  <h2>1. Stakeholders and the Onion Model</h2>
+  <div class="def"><span class="lbl">Verbatim (exam-critical) — definition of stakeholder</span>
+    A <b>stakeholder</b> is “a person or organization that <b>influences a system's requirements or is impacted by that system</b>.”
+  </div>
+  <p>The prime question for identifying a stakeholder is: <i>“Does a relevant relationship exist between the person/organization and the system?”</i> Stakeholders are the main source of requirements; missing a relevant one has a major negative impact on the quality of the requirements — discovering it late can cause expensive changes or a useless system. When a stakeholder is an organization, look for a concrete person who represents it (e.g. the head of the internal legal department rather than the Prime Minister).</p>
+
+  <h3>1.1 Alexander's Onion Model — three classes of stakeholders</h3>
+  <p>The Onion Model (Ian Alexander) views the system as surrounded by three layers of socio-technical and social systems, each with its own stakeholders:</p>
+  <ol>
+    <li><b>Stakeholders of the system</b> — directly affected by the new or modified system. Typical examples: <b>users, maintenance staff, system administrators</b>.</li>
+    <li><b>Stakeholders of the containing system</b> — indirectly affected by the new or modified system. Typical examples: <b>managers of users, project owners, sponsors</b>.</li>
+    <li><b>Stakeholders of the wider environment</b> — have an indirect relationship to the system. Typical examples: <b>legislators, standard-setting bodies, NGOs (e.g. unions, consumer or environment protection associations), competitors</b>, and also <b>project members</b> who are involved in developing the system but will not be affected by it in productive use.</li>
+  </ol>
+  <p>In the handbook's figure the innermost layer is called the <i>business system</i> (the system itself plus its direct surroundings), then the <i>containing system</i>, then the <i>wider environment</i>; everything beyond is the <i>irrelevant environment</i>. Identification follows the <b>snowball principle</b>: start with the evident inner-layer stakeholders, analyze their relationships outward — the more stakeholders you have found, the easier it becomes to find new ones, until outer relationships end in the irrelevant environment.</p>
+  <figure>
+    <img src="../assets/block4/pres-13.png" alt="Diagram of the Onion Model: the software system in the center, surrounded by the business system layer, the containing system layer and the wider environment, with example stakeholders in each layer and the irrelevant environment outside.">
+    <figcaption>Alexander's Onion Model: the system sits in the center; stakeholders are grouped into three surrounding layers — the system's own layer, the containing system, and the wider environment — with the irrelevant environment outside.</figcaption>
+  </figure>
+
+  <h3>1.2 Influence × motivation and the stakeholder list</h3>
+  <p>Stakeholders can also be classified by their <b>influence on the project</b> (high vs. low) and their <b>motivation</b> toward the project (strong vs. weak): stakeholders with large influence can <b>obstruct or advance</b> the project; stakeholders with strong motivation are valuable because they have their own interest in advancing it. In practice this data is kept in a continuously updated <b>stakeholder list</b> (name, contact, availability, role, influence, interest/attitude) so the team knows whom to engage, how intensely, and when.</p>
+  <figure>
+    <img src="../assets/block4/pres-14.png" alt="Example table listing stakeholders with columns name, department, phone, availability, role, influence and interest, rated with plus and minus signs.">
+    <figcaption>Example stakeholder list: every stakeholder is recorded with contact data, role, influence and interest, so the team knows whom to engage, how strongly, and when.</figcaption>
+  </figure>
+
+  <h3>1.3 Users, user roles and personas</h3>
+  <ul>
+    <li><b>Internal users</b> belong to the developing organization (staff, management, subcontractors) and can be reached through formal channels; <b>external users</b> (customers, business partners, civilians) may be numerous and unknown — reach them via advertising, rewards, beta access, user panels or crowd sourcing.</li>
+    <li><b>Misusers</b> intentionally interact with the system in a harmful way (hackers, competitors); you usually cannot contact them — instead deter, keep out, or detect misuse.</li>
+    <li>There is <b>no such thing as “The User”</b> — discern <b>user roles/groups</b> (typically 3–7), each a distinct source: different information needs, usage patterns, access rights. Include representatives of all relevant roles in elicitation.</li>
+    <li><b>Personas</b> are fictitious individuals describing typical user groups with similar needs, goals, behaviors or attitudes. Created <b>data-driven</b> (qualitative: interviews, focus groups, ethnographic techniques; quantitative: statistical analysis of a large user sample) or by <b>imagination</b> (ad hoc / proto-personas — based on assumptions that must be validated during the project).</li>
+  </ul>
+  <div class="example"><span class="lbl">SkillMatch AI example</span>
+    HR recruiters who operate the screening UI are <b>stakeholders of the system</b>; the HR department heads, the deployer organization and the project sponsor sit in the <b>containing system</b>; legislators (EU AI Act), works councils/unions, competitors and the development team itself belong to the <b>wider environment</b>. A recruiter persona (“HR-Recruiter, 8 years experience, screens ~50 CVs/day”) makes the user group tangible for elicitation.</div>
+
+  <h2>2. EU AI Act roles (Regulation (EU) 2024/1689)</h2>
+  <p>The EU AI Act defines roles along the AI value chain, oriented on EU product law. For an AI system like SkillMatch AI, each role maps to concrete stakeholders and determines <b>who bears which compliance obligations</b> (e.g. conformity assessment and post-market monitoring for providers; human oversight, logging and transparency duties for deployers of high-risk systems — recruitment screening is a high-risk use case).</p>
+  <div class="def"><span class="lbl">Verbatim (exam-critical) — actors under Art. 3(8)</span>
+    The actors in the EU AI Act are: <b>provider, product manufacturer, authorised representative, importer, distributor, deployer</b>. “Users” and “affected persons” also appear in the Act, but they are <b>not</b> actors within its meaning; the term “user” is not legally defined (in the version approved by Parliament it was partially equated with the operator).
+  </div>
+  <table>
+    <tr><th>Actor (Art. 3(8))</th><th>Meaning</th><th>SkillMatch AI example</th></tr>
+    <tr><td><b>Provider</b></td><td>Develops an AI system / GPAI model or has it developed and places it on the market or puts it into service under its own name or trademark.</td><td>The company that builds SkillMatch AI and offers it as a service.</td></tr>
+    <tr><td><b>Product manufacturer</b></td><td>Places an AI system on the market under its own name/trademark (often identical to the provider).</td><td>The company branding the platform “SkillMatch AI”.</td></tr>
+    <tr><td><b>Authorised representative</b></td><td>Established in the EU; mandated in writing by a provider outside the EU to act on its behalf.</td><td>EU-based rep of a non-EU provider of SkillMatch AI.</td></tr>
+    <tr><td><b>Importer</b></td><td>Established in the EU; places on the market an AI system bearing the name of a person established outside the EU.</td><td>An EU company importing the system for distribution.</td></tr>
+    <tr><td><b>Distributor</b></td><td>Makes an AI system available on the market in the course of a commercial activity, without being provider or importer.</td><td>A reseller / HR-tech integrator offering SkillMatch AI.</td></tr>
+    <tr><td><b>Deployer</b></td><td>Uses an AI system under its own authority in a professional capacity.</td><td>The employer / HR department using SkillMatch AI to screen candidates.</td></tr>
+    <tr><td><i>Not actors:</i> users &amp; affected persons</td><td>Users operate the system; affected persons are subject to it — neither is an “actor” in the legal sense.</td><td>HR staff operating the tool (users); job candidates being screened (affected persons).</td></tr>
+  </table>
+  <figure>
+    <img src="../assets/block4/assign-4.png" alt="Diagram of the AI value chain showing provider and product manufacturer inside and outside the EU, authorised representative, importer, distributor, deployer, plus users and affected persons on the right.">
+    <figcaption>The EU AI Act's actors along the AI value chain: provider / product manufacturer, authorised representative, importer, distributor and deployer — with users and affected persons shown separately, because they are not actors.</figcaption>
+  </figure>
+
+  <h2>3. Sources of Requirements</h2>
+  <p>“Where are the wells?” — no requirement comes without a source. Identifying sources is <b>not a one-time task</b>: it is an iterative, recursive process that continues until the end of development and repeatedly sharpens the system and context boundaries. Entities in the <b>context</b> (between system boundary and context boundary) influence or interact with the system but are not contained in it.</p>
+  <p>Three major categories of sources:</p>
+  <ul>
+    <li><b>Stakeholders</b> — the main source (see Section 1). Failure to include a relevant stakeholder degrades the requirements massively.</li>
+    <li><b>Documents</b> — internal (may be confidential; NDA often required) and external (public). Always check <b>validity, authenticity and relevance</b> — deriving requirements from an outdated document is dangerous. Documents can reveal new stakeholders and direct requirements: constraints in standards and legal/regulatory documents, detailed requirements in procedures, ideas in competitor marketing. Manage them in an indexed <b>document list</b> with unique IDs, versions and status (supports backward traceability).</li>
+    <li><b>Other systems</b> — <b>similar systems</b> (legacy/predecessor, competitor, comparable systems in other organizations — good for detailed requirements, constraints and delighters) vs. <b>interfacing systems</b> (exchange data with your system via interfaces; must be understood in detail — documentation of legacy interfaces cannot be trusted blindly, use simulation/testing). Users of interfacing systems may be stakeholders in the wider environment.</li>
+  </ul>
+  <div class="example"><span class="lbl">SkillMatch AI example</span>
+    Sources: recruiters and candidates' representatives (stakeholders); the EU AI Act text and GDPR (documents → constraints such as information duties and deletion); the existing ATS (applicant tracking system) that exchanges CV data with SkillMatch AI (interfacing system); a competitor screening tool (similar system → delighters).</div>
+
+  <h2>4. Elicitation Techniques</h2>
+  <p>Requirements Engineering is <b>not a linear process</b>: source identification, elicitation, conflict handling and validation run in loops and may repeat even during development. <b>Elicitation</b> is the effort of turning implicit desires, demands, wishes, needs and expectations into explicit, understandable, recognizable and verifiable requirements — using the right <b>mix of techniques</b> (a critical competence of the Requirements Engineer).</p>
+  <p>Techniques fall into two main categories — <b>gathering techniques</b> and <b>design &amp; idea-generating techniques</b>:</p>
+  <figure>
+    <img src="../assets/block4/pres-16.png" alt="Taxonomy diagram of elicitation techniques split into gathering techniques (questioning: interview, questionnaire; collaboration: workshops, crowd-based RE; observation: field observation, apprenticing; artifact-based: system archaeology, feedback analysis, reuse of requirements) and design and idea-generating techniques (creativity: brainstorming, analogy technique; design: prototyping, scenarios and storyboards).">
+    <figcaption>Taxonomy of elicitation techniques: gathering techniques (questioning, collaboration, observation, artifact-based) and design &amp; idea-generating techniques (creativity and design).</figcaption>
+  </figure>
+  <ul>
+    <li><b>Questioning:</b> <b>Interviews</b> — flexible, usually one-to-one, no special tools; elicit high-level and very specific requirements, mostly satisfiers; time-consuming, so not for large groups — needs clear goals and preparation. <b>Questionnaires</b> — same questions to a larger group; quantitative (closed questions, confirm hypotheses, statistical) vs. qualitative (open questions, find new requirements); good after interviews to validate ideas at scale.</li>
+    <li><b>Collaboration:</b> <b>Workshops</b> — a structured meeting in which a carefully selected group of stakeholders and content experts work together to define, create, refine and reach closure on deliverables representing user requirements; fast global insight via participant interaction. <b>Crowd-based RE</b> — participatory elicitation with a large crowd (users), needs an automated platform for processing.</li>
+    <li><b>Observation:</b> <b>Field observation</b> — watch users in their normal environment without interfering; uncovers (often detailed) requirements that are too tacit to verbalize — especially <b>dissatisfiers</b>; preparation- and time-intensive, video helps. <b>Apprenticing</b> — the Requirements Engineer does a participatory internship (“apprentice”); experienced users (“masters”) teach how things work; builds deep domain understanding.</li>
+    <li><b>Artifact-based:</b> <b>System archaeology</b> (extract requirements from legacy/competitor systems' documentation and code — then re-validate relevance), <b>document analysis</b> (collect → select by validity/authenticity → analyze → interpret, using triangulation across sources), <b>feedback analysis</b> (reviews, ratings, social media, beta/A-B tests → pains, gains, dissatisfiers, delighter ideas), <b>reuse of requirements</b> (from earlier projects — only if up to date, and always re-validate with stakeholders).</li>
+    <li><b>Design &amp; idea-generating:</b> creativity techniques — <b>brainstorming</b>, <b>analogy technique</b> (elaborate a close or distant analogy in detail, then transfer aspects back); design techniques — <b>prototyping</b>, <b>scenarios &amp; storyboards</b> (visual scenario = storyboard, a comic-strip of personas interacting with the system). <b>Design thinking</b> is the underlying philosophy: <b>empathy</b> (human-centered: what stakeholders really think, feel, do) + <b>creativity</b> (the double diamond: alternate divergent problem-space and convergent solution-space thinking).</li>
+  </ul>
+  <p><b>Choosing techniques</b> depends on: type of system (new innovative → design/idea-generating; safety-critical replacement → questioning + system archaeology), the development life-cycle model (waterfall vs. agile), the people involved (e.g. no field observation in highly confidential businesses — prefer surveys), and the organizational setup. Best results come from a <b>combination</b> of techniques. Note that gathering techniques predominantly yield <b>satisfiers and dissatisfiers</b>; explicit functional requirements are often overrated while quality requirements and constraints get too little attention (use ISO 25010 checklists for quality requirements).</p>
+
+  <h3>4.1 The Kano Model</h3>
+  <p>The Kano model classifies system features from the customer's perspective into three main categories (plus <i>indifferent</i> and <i>reject</i>):</p>
+  <ul>
+    <li><b>Delighters</b> (excitement factors, <i>unconscious</i> requirements): features the stakeholder does not know and therefore does not ask for — discovered during use, then arousing enthusiasm. Absent → nobody complains; present → differentiating feature.</li>
+    <li><b>Satisfiers</b> (performance factors, <i>conscious</i> requirements): explicitly asked for. The more are implemented, the higher the satisfaction (often needs cost/benefit analysis).</li>
+    <li><b>Dissatisfiers</b> (basic factors, <i>subconscious</i> requirements): so obvious that they are tacitly assumed — must-haves. Present → unnoticed; omitted → customers are very upset and refuse to use the system.</li>
+  </ul>
+  <p><b>Kano analysis</b>: for a feature, ask a representative group two questions — “What would you feel if this feature were present?” and “… if it were absent?” — score on a 5-point scale (“I love it” … “I hate it”) and plot the averages on the Kano analysis matrix; the resulting cell gives the classification. Features <b>migrate over time</b>: delighter → satisfier → dissatisfier (classic example: the camera in mobile phones). Stakeholders mainly voice satisfiers; delighters need design/idea-generating techniques, dissatisfiers need observation.</p>
+  <figure>
+    <img src="../assets/block4/pres-17.png" alt="Kano model diagram with satisfaction on the vertical axis and implementation on the horizontal axis, showing curves for delighters, satisfiers, dissatisfiers, indifferent and reject, plus a change-over-time arrow.">
+    <figcaption>The Kano model: delighters, satisfiers and dissatisfiers (plus indifferent and reject), with the “change over time” arrow showing how features migrate from delighter to dissatisfier.</figcaption>
+  </figure>
+  <div class="example"><span class="lbl">SkillMatch AI example</span>
+    “GDPR-compliant automatic deletion of rejected CVs after 6 months” is a <b>dissatisfier</b> (nobody asks; its absence causes outrage). “Ranking score with adjustable weights per job profile” is a <b>satisfier</b> (explicitly requested; more flexibility = more satisfaction). “Explainable AI: a per-candidate explanation of why the score was given” can be a <b>delighter</b> (candidates/recruiters did not know to ask for it).</div>
+
+  <h2>5. Glossaries</h2>
+  <p>A common cause of conflicts in RE is different understanding of the same term — consistent terminology is essential. A <b>glossary</b> is the central collection of definitions of terms and contains: context-specific technical terms; abbreviations and acronyms; everyday terms that have a specific meaning in the given context; <b>synonyms</b> (different terms with the same meaning — marked as such); <b>homonyms</b> (identical terms with different meanings — avoided, or at least marked).</p>
+  <p><b>Rules for creating, using and maintaining a glossary:</b></p>
+  <ul>
+    <li>It is <b>centrally managed</b> — there is exactly <b>one valid version</b> — and responsibilities for maintenance are defined (one person or a small group).</li>
+    <li>It is <b>maintained during the whole project</b>, <b>generally accessible</b> (read permission for everybody), and used <b>authoritatively</b> — its use is mandatory and work products are checked for correct glossary usage.</li>
+    <li>The <b>origin of the terms</b> is included; entries have a <b>uniform structure</b> (template); the glossary is <b>agreed with the stakeholders</b>.</li>
+    <li>Start <b>early</b> — this reduces later adjustment effort. For related systems across projects, an <b>enterprise-level glossary</b> ensures consistent terminology.</li>
+  </ul>
+  <div class="example"><span class="lbl">SkillMatch AI example</span>
+    The glossary defines “candidate” (person who submitted a CV) and marks “applicant” as a synonym; “match score” is the single valid term for the ranking number (homonym “score” in the sports sense is flagged); the origin (e.g. EU AI Act Art. 3) is recorded for regulatory terms.</div>
+
+  <h2>6. Requirements Documents and Documentation Structures</h2>
+  <p>Requirements must be collated and grouped in suitable <b>work products</b> — explicit requirements documents or other documentation structures (e.g. a product backlog). Use a <b>standardized document structure</b> (templates, e.g. ISO/IEC/IEEE 29148) or an individually defined one; a requirements document may also contain additional information such as a glossary, acceptance criteria, project information or characteristics of the technical implementation.</p>
+  <table>
+    <tr><th>Document</th><th>Covers</th></tr>
+    <tr><td><b>Stakeholder requirements specification</b></td><td>The stakeholders' desires and needs to be satisfied by the system, from the stakeholders' perspective (customer-written → <i>customer</i> requirements specification).</td></tr>
+    <tr><td><b>User requirements specification</b></td><td>Subset of the stakeholder requirements specification covering only prospective <b>users</b> of the system.</td></tr>
+    <tr><td><b>System requirements specification</b></td><td>Requirements for the system to be built <b>and its context</b>, so that it satisfies the stakeholders' desires and needs.</td></tr>
+    <tr><td><b>Business requirements specification</b></td><td>The organization's business goals, objectives and needs to be achieved by employing a system (or systems).</td></tr>
+    <tr><td><b>Vision document</b></td><td>Conceptual imagination of a future system: key characteristics and how it creates value for users.</td></tr>
+  </table>
+  <p><b>Alternative documentation structures:</b> <b>product backlog</b> (prioritized list of all known work items/requirements for the product), <b>sprint backlog</b> (subset to be realized in the next iteration), <b>story map</b> (visual two-dimensional organization of user stories by time and content).</p>
+  <div class="note"><b>There is no universal “right” document.</b> Do not reuse a structure from a previous project without reflection — the choice depends on the development process, project type and domain (custom solution vs. product development vs. standard-product customization), the contract (a customer may prescribe a structure), and the document size (the larger, the more structure needed).</div>
+
+  <h2>7. Prototypes</h2>
+  <div class="def"><span class="lbl">Verbatim (exam-critical) — definition of prototype</span>
+    <b>Prototype:</b> 1. In manufacturing: a piece built prior to the start of mass production. 2. In software and systems engineering: <b>a preliminary, partial realization of certain characteristics of a system</b>. 3. In design: a preliminary, partial instance of a design solution.
+  </div>
+  <ul>
+    <li><b>Exploratory prototypes</b> — create shared understanding, clarify or validate requirements at different levels of fidelity; may serve as <b>specification by example</b>; temporary (discarded after use) or durable work products. <b>These are what Requirements Engineers primarily use</b>, for elicitation (stakeholders often cannot say what they want — a prototype shows what they would get) and for validation (checking the <b>adequacy</b> of requirements).</li>
+    <li><b>Experimental prototypes</b> (“breadboards”) — explore technical feasibility of design concepts; discarded after use; <b>not used in RE</b>.</li>
+    <li><b>Evolutionary prototypes</b> — pilot systems that form the core of the system to be developed; the final system evolves by incrementally extending the pilot (frequent in agile development).</li>
+  </ul>
+  <p>Exploratory prototypes differ in <b>fidelity</b>: <b>wireframes</b> (paper prototypes — low fidelity; quick to build, easy to modify, deliberately unpolished), <b>mock-ups</b> (medium fidelity; real screens and click flows but no real functionality; realistic UI experience), <b>native prototypes</b> (high fidelity; critical parts actually work — used to check that prototyped behavior works as expected and to decide between requirement variants). Consider the <b>trade-off</b> between the cost of building a prototype and the value gained (easier elicitation, reduced risk of inadequate or wrong requirements). Directly experiencing requirements through a prototype is one of the most effective ways to uncover failures and to spot deviations between the stakeholders' imagination and the implementation.</p>
+
+  <h2>8. Quality Criteria for Requirements and Work Products</h2>
+  <p>Modern RE is value-oriented: the degree to which a requirement fulfills the quality criteria should correspond to the value it creates — so requirements <b>do not have to fully adhere to all criteria</b>, and some criteria are more important than others. Criteria are distinguished for <b>single requirements</b> and for <b>work products covering multiple requirements</b>.</p>
+  <div class="def"><span class="lbl">Verbatim (exam-critical) — quality criteria for a single requirement</span>
+    <ul>
+      <li><b>Adequate:</b> the requirement describes true and agreed stakeholder needs.</li>
+      <li><b>Necessary:</b> the requirement is part of the relevant system scope, i.e. it contributes to at least one stakeholder goal or need.</li>
+      <li><b>Unambiguous:</b> there is a true shared understanding of the requirement — everybody involved interprets it in the same way.</li>
+      <li><b>Complete:</b> the requirement is self-contained — no parts necessary for understanding it are missing.</li>
+      <li><b>Understandable:</b> the requirement is comprehensible to the target audience.</li>
+      <li><b>Verifiable:</b> the fulfillment of the requirement by an implemented system can be checked indisputably (so stakeholders/customers can decide whether it is fulfilled).</li>
+    </ul>
+  </div>
+  <p><b>Adequacy and understandability are the most important criteria</b> — without them a requirement is useless or even detrimental, no matter how well it meets the others. <b>Verifiability</b> is important when the system must undergo a formal acceptance procedure. The term <b>adequacy</b> is preferred over “correctness”, because there is no formal procedure for validating a documented requirement against the desires and needs stakeholders have in mind.</p>
+  <div class="def"><span class="lbl">Verbatim (exam-critical) — quality criteria for work products with multiple requirements</span>
+    <ul>
+      <li><b>Consistent:</b> no two requirements, recorded in a single work product or in different work products, contradict each other.</li>
+      <li><b>Non-redundant:</b> each requirement is documented only once and does not overlap with another requirement.</li>
+      <li><b>Complete:</b> the work product contains all relevant requirements (functional, quality, constraints) known at this point in time and related to this work product.</li>
+      <li><b>Modifiable:</b> the work product can be modified without degrading its quality.</li>
+      <li><b>Traceable:</b> requirements can be traced back to their origins, forward to their implementation (design, code, test), and to other requirements they depend on.</li>
+      <li><b>Conformant:</b> if there are mandatory structuring or formatting instructions, the work product conforms to them.</li>
+    </ul>
+  </div>
+
+  <h2>9. AI Support for Elicitation</h2>
+  <p>AI (generative AI, LLMs) can support all four core RE activities — elicitation, documentation, validation, management — but it is a <b>supportive tool, not a replacement</b> for human expertise and judgment. The Requirements Engineer <b>remains accountable</b>: AI-generated outputs must be carefully reviewed, and all RE principles and quality criteria still apply. In elicitation, AI helps in three areas:</p>
+  <ul>
+    <li><b>Exploration</b> — before eliciting, understand domain, goals, stakeholders, constraints: AI summarizes internal/public documentation into domain overviews (incl. regulatory context), analyzes org charts to find stakeholder groups, generates structured interview guides with open-ended questions, helps organize workshops (key topics, roles, conflict areas), and identifies the <b>system context</b> across its five aspects — <b>stakeholders, documents, systems, processes, events</b> — e.g. by extracting them from stakeholder lists, system landscape diagrams, process descriptions and org charts, or by generating checklists/questions per context aspect. It can also draft <b>glossary</b> entries, detect inconsistent terminology and flag homonyms.</li>
+    <li><b>Transcription</b> — converts stakeholder interviews, workshops, whiteboards, sticky notes and sketches into structured, searchable, timestamped text (speaker IDs, highlighted candidate terms for the glossary), reducing manual effort and improving <b>traceability</b>.</li>
+    <li><b>Extraction</b> — analyzes emails, chats, meeting minutes, collaboration threads and existing documents (business process docs, regulatory documents, legacy specs, market reports) to surface requirements-relevant content, <b>classify</b> items as functional requirements, quality requirements or constraints, group them by topic/feature, and flag conflicts or inconsistencies with official documents.</li>
+  </ul>
+  <div class="note"><b>Critical duty:</b> particularly for requirements that are supplemented or created by AI, the Requirements Engineer must always critically question whether they are <b>desired</b>, and <b>traceability</b> (requirement source, necessity, assignability) must be documented. AI-supported elicitation improves efficiency and coverage — the human expert remains indispensable.</div>
+
+  <h2 id="quizhead">Quiz — check yourself</h2>
+  <p class="sub">Click an answer: you get instant feedback and an explanation. Score is shown above the questions.</p>
+  <div class="scorebar" id="scorebar">Score: 0 / 0</div>
+  <div id="quiz"></div>
+
+  <footer>AIREQ WS2026 · Block 4 exam-prep page · knowledge first, quiz last</footer>
+</main>
+
+<script>
+const QUESTIONS = [
+  { type:'mc',
+    q:'Which of the following is NOT one of the three stakeholder classes of the Onion Model?',
+    options:['Stakeholders of the system','Stakeholders of the containing system','Stakeholders of the wider environment','Stakeholders of the irrelevant environment'],
+    a:3,
+    why:'The Onion Model has exactly three classes: system, containing system, wider environment (see “Stakeholders and the Onion Model”). The irrelevant environment lies outside the model — entities there have no relationship to the system and reveal no further sources.' },
+  { type:'mc',
+    q:'For SkillMatch AI, where do legislators and standard-setting bodies (e.g. bodies shaping AI regulation) belong in the Onion Model?',
+    options:['Stakeholders of the system','Stakeholders of the containing system','Stakeholders of the wider environment','They are not stakeholders at all'],
+    a:2,
+    why:'Legislators, standard-setting bodies, NGOs, competitors and project members belong to the wider environment: they have an indirect relationship to the system (see “1.1 Alexander’s Onion Model”). Users and administrators would be in the system layer; managers of users and sponsors in the containing system.' },
+  { type:'tf',
+    q:'In the EU AI Act, “users” and “affected persons” are actors within the meaning of Art. 3(8).',
+    a:false,
+    why:'False. Art. 3(8) lists exactly six actors — provider, product manufacturer, authorised representative, importer, distributor, deployer. Users and affected persons appear in the Act but are NOT actors (see “2. EU AI Act roles”). For SkillMatch AI: HR staff are users, screened candidates are affected persons.' },
+  { type:'mc',
+    q:'Which list contains exactly the six EU AI Act actors of Art. 3(8)?',
+    options:['Provider, deployer, user, auditor, importer, distributor','Provider, product manufacturer, authorised representative, importer, distributor, deployer','Manufacturer, reseller, operator, affected person, regulator, provider','Provider, importer, distributor, end user, supervisor, legislator'],
+    a:1,
+    why:'The six actors are provider, product manufacturer, authorised representative, importer, distributor and deployer (see “2. EU AI Act roles”). “User” and “affected person” are explicitly not actors.' },
+  { type:'mc',
+    q:'Your organization develops SkillMatch AI and places it on the market under its own brand. Which EU AI Act role(s) does it hold?',
+    options:['Only distributor','Provider (and, when placing it under its own name/trademark, also product manufacturer)','Only authorised representative','Deployer only'],
+    a:1,
+    why:'A provider develops or has developed an AI system and places it on the market / puts it into service under its own name or trademark; when it also bears its own brand it acts as product manufacturer too (see the role table in “2. EU AI Act roles”). The employer using the system is the deployer.' },
+  { type:'mc',
+    q:'A stakeholder has HIGH influence on the project but WEAK motivation. What does this mean for you as Requirements Engineer?',
+    options:['Ignore them — low motivation means low relevance','They can obstruct the project, so they must be engaged and their concerns addressed early','They are ideal champions — ask them to promote the project','Automatically escalate to senior management'],
+    a:1,
+    why:'Influence (high/low) describes the power to obstruct or advance the project; motivation (strong/weak) describes their own interest in it (see “1.2 Influence × motivation”). High influence + weak motivation = potential blocker: engage early, understand and address their needs. The stakeholder list records both dimensions.' },
+  { type:'tf',
+    q:'In a glossary, homonyms (the same term with different meanings, e.g. “bank”) should be encouraged as long as synonyms are marked.',
+    a:false,
+    why:'False. Synonyms (different terms, same meaning) are marked; homonyms are avoided or at least marked — they are a classic cause of misunderstandings (see “5. Glossaries”). The glossary must be centrally managed with one valid version and used authoritatively.' },
+  { type:'mc',
+    q:'Which glossary practice is correct?',
+    options:['Each team maintains its own local glossary to stay flexible','The glossary is centrally managed, has one valid version, is read-accessible to all, its use is mandatory, and work products are checked for correct usage','The glossary is written once at project start and then frozen','Only technical abbreviations belong in the glossary'],
+    a:1,
+    why:'Glossary rules: central management (one valid version), defined responsibilities, maintenance during the whole project, general read access, authoritative/mandatory use with checks of work products, origin of terms included, stakeholder agreement, uniform entry template (see “5. Glossaries”). Start early. Everyday terms with a context-specific meaning also belong in.' },
+  { type:'mc',
+    q:'Which prototype type is NOT used in Requirements Engineering?',
+    options:['Exploratory prototype','Experimental prototype (breadboard)','Evolutionary prototype','None of the above — all three are used in RE'],
+    a:1,
+    why:'Experimental prototypes (breadboards) explore technical feasibility and are discarded — they are not used in RE (see “7. Prototypes”). RE primarily uses exploratory prototypes (elicitation/validation, specification by example); evolutionary prototypes are pilot systems that grow into the final system (agile).' },
+  { type:'mc',
+    q:'A click-through demo of SkillMatch AI with real screens and click flows but no working backend is a…',
+    options:['Wireframe','Mock-up','Native prototype','Evolutionary prototype'],
+    a:1,
+    why:'By fidelity: wireframes = low (paper/sketch, unpolished), mock-ups = medium (real screens and click flows, no real functionality), native prototypes = high (critical parts actually work) — see “7. Prototypes”.' },
+  { type:'mc',
+    q:'Which pair of quality criteria for a SINGLE requirement is the most important — without them a requirement is useless or even detrimental?',
+    options:['Verifiable and modifiable','Consistent and non-redundant','Adequate and understandable','Traceable and conformant'],
+    a:2,
+    why:'For single requirements, adequacy (“describes true and agreed stakeholder needs”) and understandability are the most important; verifiability matters especially under a formal acceptance procedure (see “8. Quality Criteria”). Consistent/non-redundant/traceable etc. apply to work products with multiple requirements.' },
+  { type:'tf',
+    q:'“Verifiability” is the single most important quality criterion for an individual requirement.',
+    a:false,
+    why:'False. Adequacy and understandability are the most important; verifiability is important when the system must undergo a formal acceptance procedure (see “8. Quality Criteria”). Also note: “adequacy” is preferred over “correctness”, since there is no formal procedure to validate a requirement against stakeholders’ unstated desires.' },
+  { type:'mc',
+    q:'In the Kano model, SkillMatch AI’s “automatic GDPR-compliant deletion of rejected CVs after 6 months” — which nobody explicitly asks for because it is taken for granted — is a…',
+    options:['Delighter','Satisfier','Dissatisfier','Indifferent feature'],
+    a:2,
+    why:'Dissatisfiers (basic factors, subconscious requirements) are must-haves: present → unnoticed, absent → customers are very upset (see “4.1 The Kano Model”). Delighters are unknown features that excite; satisfiers are explicitly requested performance features.' },
+  { type:'mc',
+    q:'Which elicitation technique is best suited to uncover requirements that stakeholders take for granted and therefore never mention?',
+    options:['Structured questionnaire','Observation techniques (field observation / apprenticing)','Brainstorming','Reuse of requirements from an old project'],
+    a:1,
+    why:'Observation techniques watch stakeholders in their normal work context and reveal tacit, often detailed requirements — especially dissatisfiers (see “4. Elicitation Techniques”). Questionnaires/interviews mainly yield satisfiers; brainstorming yields ideas/delighters.' },
+  { type:'tf',
+    q:'Identifying the sources of requirements is a one-time activity at the start of the project.',
+    a:false,
+    why:'False. Source identification is iterative, recursive and continuous — new sources surface during elicitation, conflict handling and validation, until the end of development; it repeatedly sharpens the system and context boundaries (see “3. Sources of Requirements”). The three source categories are stakeholders, documents and other systems.' },
+  { type:'mc',
+    q:'Which statement about AI support in elicitation is correct?',
+    options:['AI-generated requirements can be adopted directly if they look plausible','AI replaces the Requirements Engineer in interviewing stakeholders','AI can support exploration, transcription and extraction, but the Requirements Engineer remains accountable, must critically review AI outputs, and must document traceability (source, necessity) of AI-created requirements','AI may only be used for documentation, never for elicitation'],
+    a:2,
+    why:'AI supports exploration (domain summaries, stakeholder identification, interview guides, context aspects, glossary drafts), transcription (interviews/workshops → structured text) and extraction (emails, minutes → classified requirements, conflict detection) — but it is a supportive tool, not a replacement; outputs need human curation and traceability (see “9. AI Support for Elicitation”).' }
+];
+
+(function(){
+  const quiz = document.getElementById('quiz');
+  const scorebar = document.getElementById('scorebar');
+  let answered = 0, correct = 0;
+  const total = QUESTIONS.length;
+  scorebar.textContent = 'Score: 0 / ' + total + ' (answered 0)';
+
+  QUESTIONS.forEach(function(Q, qi){
+    const box = document.createElement('div');
+    box.className = 'q';
+    const t = document.createElement('p');
+    t.className = 'qtext';
+    t.innerHTML = '<span class="qn">Q' + (qi+1) + '</span>' + Q.q;
+    box.appendChild(t);
+
+    const opts = Q.type === 'tf' ? ['True','False'] : Q.options;
+    const correctIdx = Q.type === 'tf' ? (Q.a ? 0 : 1) : Q.a;
+
+    opts.forEach(function(label, oi){
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.type = 'button';
+      b.textContent = label;
+      b.addEventListener('click', function(){
+        if (box.dataset.done) return;
+        box.dataset.done = '1';
+        answered++;
+        const buttons = box.querySelectorAll('.opt');
+        buttons.forEach(function(x){ x.disabled = true; });
+        if (oi === correctIdx) { b.classList.add('correct'); correct++; }
+        else { b.classList.add('wrong'); buttons[correctIdx].classList.add('correct'); }
+        const why = document.createElement('div');
+        why.className = 'why show';
+        why.innerHTML = (oi === correctIdx ? '<b>Correct.</b> ' : '<b>Not quite.</b> ') + Q.why;
+        box.appendChild(why);
+        scorebar.textContent = 'Score: ' + correct + ' / ' + total + ' (answered ' + answered + ')';
+        if (answered === total) {
+          scorebar.textContent += correct === total ? ' — perfect! 🎉' : (correct >= total*0.7 ? ' — solid, review the red ones.' : ' — worth re-reading the sections above.');
+        }
+      });
+      box.appendChild(b);
+    });
+    quiz.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>

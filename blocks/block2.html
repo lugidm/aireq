@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIREQ Block 2 — Documenting Requirements &amp; Agile RE</title>
+<style>
+  :root { --bg:#0f1420; --card:#182136; --card2:#1f2b47; --ink:#e8edf7; --mut:#9aa7c4;
+          --acc:#5b8cff; --acc2:#38c98e; --warn:#e8b23c; --bad:#e06a6a; --line:#2c3a5c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         background:var(--bg); color:var(--ink); }
+  main { max-width:980px; margin:0 auto; padding:32px 20px 64px; }
+  header.hero { background:linear-gradient(135deg,#1c2a4d,#142036); border:1px solid var(--line);
+                border-radius:14px; padding:28px 28px 22px; margin-bottom:26px; }
+  h1 { margin:0 0 6px; font-size:1.6rem; }
+  h2 { margin:36px 0 12px; font-size:1.25rem; border-bottom:2px solid var(--line); padding-bottom:6px; }
+  h3 { margin:20px 0 8px; font-size:1.02rem; color:var(--acc); }
+  .sub { color:var(--mut); margin:0; }
+  .pills { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .pill { font-size:.8rem; padding:4px 12px; border-radius:999px; border:1px solid var(--line);
+          background:var(--card); color:var(--mut); }
+  .pill.hot { border-color:var(--warn); color:var(--warn); }
+  .pill.ok  { border-color:var(--acc2); color:var(--acc2); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .def { background:var(--card2); border-left:4px solid var(--warn); border-radius:8px;
+         padding:12px 16px; margin:12px 0; font-size:.95rem; }
+  .def .tagv { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.06em;
+               color:var(--warn); text-transform:uppercase; margin-bottom:4px; }
+  .tip { background:var(--card2); border-left:4px solid var(--acc2); border-radius:8px;
+         padding:12px 16px; margin:12px 0; font-size:.93rem; }
+  .warn { background:var(--card2); border-left:4px solid var(--bad); border-radius:8px;
+          padding:12px 16px; margin:12px 0; font-size:.93rem; }
+  table { border-collapse:collapse; width:100%; font-size:.88rem; margin:10px 0; }
+  th,td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mut); font-weight:600; }
+  code { background:#0b1120; padding:1px 6px; border-radius:6px; font-size:.85em; }
+  .tpl { font-family:ui-monospace,Consolas,monospace; background:#0b1120; border:1px solid var(--line);
+         border-radius:8px; padding:8px 12px; display:block; margin:6px 0; font-size:.88rem; color:#cfe0ff; }
+  ul,ol { margin:8px 0 8px 22px; padding:0; }
+  li { margin:3px 0; }
+  figure { margin:18px 0; text-align:center; }
+  figure img { max-width:100%; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  figcaption { color:var(--mut); font-size:.82rem; margin-top:6px; }
+  /* quiz */
+  #quizbox .q { background:var(--card); border:1px solid var(--line); border-radius:12px;
+                padding:16px 18px; margin:14px 0; }
+  #quizbox .q h4 { margin:0 0 10px; font-size:.98rem; }
+  #quizbox .opts { display:flex; flex-direction:column; gap:6px; }
+  #quizbox .opt { text-align:left; background:var(--card2); color:var(--ink); border:1px solid var(--line);
+                  border-radius:8px; padding:8px 12px; font-size:.9rem; cursor:pointer; }
+  #quizbox .opt:hover:not(:disabled) { border-color:var(--acc); }
+  #quizbox .opt:disabled { cursor:default; opacity:.85; }
+  #quizbox .opt.correct { border-color:var(--acc2); background:rgba(56,201,142,.12); }
+  #quizbox .opt.wrong { border-color:var(--bad); background:rgba(224,106,106,.12); }
+  .why { display:none; margin-top:10px; font-size:.87rem; color:var(--mut); background:#0b1120;
+         border-radius:8px; padding:10px 12px; }
+  .why.show { display:block; }
+  .why b { color:var(--ink); }
+  #scorebar { position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0; font-weight:700; }
+  #scorebar .pill { font-size:.85rem; }
+  footer { margin-top:40px; color:var(--mut); font-size:.82rem; text-align:center; }
+  a { color:var(--acc); }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <h1>Block 2 — Documenting Requirements: Work Products, Templates &amp; RE in Agile (with AI assistance)</h1>
+    <p class="sub">How requirements are recorded as work products, written precisely in natural language with phrase templates, organized in agile backlogs — and how AI assistants support (and must be supervised in) documentation.</p>
+    <div class="pills">
+      <span class="pill hot">INTERIM EXAM — blocks 2, 3, 4</span>
+      <span class="pill">Block 2 of 5</span>
+      <span class="pill ok">Running example: SkillMatch AI</span>
+    </div>
+  </header>
+
+  <div class="card">
+    <b>Overview.</b> Requirements engineering produces <b>work products</b> — recorded results of the RE process, from a single requirement sentence up to a full system requirements specification. Because natural language is flexible but imprecise, requirements are written with <b>rules</b> and <b>templates</b> (phrase, form, and document templates) so they become unambiguous and testable. In <b>agile</b> settings the same requirements live in a product backlog instead of a big specification document, and RE becomes a continuous activity owned by the product owner. Increasingly, <b>AI assistants</b> draft, structure, and transform requirements — but every AI-generated statement must be validated by a human against the RE quality criteria and documented for traceability. This page covers all of that, using the course example <b>SkillMatch AI</b>, an automated candidate-screening and ranking platform used by HR departments.
+  </div>
+
+  <h2>1&nbsp;&nbsp;Work products in requirements engineering</h2>
+
+  <div class="def"><span class="tagv">Verbatim definition</span><br>
+    <b>Work product:</b> “A recorded intermediate or final result generated in a work process.” (The term <i>artifact</i> is used as a synonym.)
+  </div>
+
+  <p>A work product can be anything that expresses requirements — a single sentence, a user story, a diagram, a glossary, or a hundreds-of-pages specification. A work product may contain other work products. Work products are characterized by five facets:</p>
+  <ul>
+    <li><b>Purpose</b> — what the work product specifies or provides (a single requirement, a set of requirements, a document, or other RE information such as a glossary).</li>
+    <li><b>Representation</b> — natural-language-based, template-based, or model-based (plus drawings and prototypes).</li>
+    <li><b>Size</b> — small (single requirement, story) to very large (system requirements specification).</li>
+    <li><b>Lifespan</b> — <b>temporary</b> (discarded after use, e.g. a workshop sketch), <b>evolving</b> (grows over iterations; keep at least owner, status, revision history; change control may apply), <b>durable</b> (baselined/released, e.g. a contractual specification or a sprint backlog; full metadata and formal change process).</li>
+    <li><b>Storage</b> — nowadays almost always electronic (files, databases, RE tools); informal ones may live on paper or a Kanban board.</li>
+  </ul>
+
+  <h3>Abstraction levels and level of detail</h3>
+  <p>Requirements occur at different <b>abstraction levels</b>: business → domain → stakeholder/user → system (and further down to components). High-level requirements are often refined into several more concrete ones; do not mix levels inside small work products, and structure large documents so levels stay separate. The right <b>level of detail</b> depends on the project context: the harder the problem and the lower the shared understanding between stakeholders and developers, the more detail is needed; more detail lowers the risk of building the wrong system but increases specification cost. Rapid stakeholder feedback, agreed known solutions, and regulatory pressure (e.g. safety-critical or legally regulated AI systems) are further deciding factors. There is no universally “right” level of detail.</p>
+
+  <h3>Typical work products</h3>
+  <table>
+    <tr><th>Group</th><th>Work products</th><th>Purpose</th></tr>
+    <tr><td>Single requirements</td><td>Individual requirement · user story</td><td>One requirement / one function from a stakeholder’s perspective</td></tr>
+    <tr><td>Coherent sets</td><td>Use case · task description · graphic model · external interface description · epic · feature</td><td>A system function from an actor’s perspective; a high-level stakeholder need; a distinguishing characteristic</td></tr>
+    <tr><td>Documents / structures</td><td>System requirements specification (and business/domain/stakeholder variants) · product backlog · sprint backlog · story map · vision</td><td>Comprehensive specification; ordered list of work items; visual arrangement of stories; imagined future system</td></tr>
+    <tr><td>Other</td><td>Glossary · note/sketch · prototype</td><td>Agreed terminology; communication memo; specification by example</td></tr>
+  </table>
+
+  <div class="tip"><b>Plan work products early.</b> Agree which work products record the requirements, at which abstraction levels and level of detail, in which representation — early definition helps planning, avoids redundancy and “final editing”, and ensures results land in the right place.</div>
+
+  <h2>2&nbsp;&nbsp;The three kinds of requirements — and AI-specific qualities</h2>
+
+  <p>Every specification must cover all three kinds of requirements — stakeholders tend to omit quality requirements and to state constraints as if they were functional requirements:</p>
+  <table>
+    <tr><th>Kind</th><th>Meaning</th><th>SkillMatch AI example</th></tr>
+    <tr><td><b>Functional requirement</b></td><td>What the system shall do — functions, data, flows, state-dependent behavior (aspects: structure &amp; data · function &amp; flow · state &amp; behavior)</td><td>Parse unstructured CV data; match candidate profiles against the job specification; generate a ranking score; allow a recruiter override</td></tr>
+    <tr><td><b>Quality requirement (NFR)</b></td><td>How well the system shall do it — performance, reliability, usability, fairness, … (checklist: ISO/IEC 25010 quality model)</td><td>Explainability of ranking scores, accuracy / false-negative rate, processing latency, fairness (demographic parity), robustness against adversarial CV formatting</td></tr>
+    <tr><td><b>Constraint</b></td><td>A restriction on the solution space — technical, <b>legal</b>, organizational, cultural, environmental, physical, or demanded by key stakeholders</td><td>EU AI Act Art. 14 human oversight for high-risk AI; GDPR Art. 22 limits on solely automated decisions; audit logging &amp; data-retention policies</td></tr>
+  </table>
+
+  <h3>Representing quality requirements</h3>
+  <ul>
+    <li><b>Qualitative</b> (“the system shall be fair and easy to use”) — ambiguous, hard to validate; acceptable only with strong shared understanding, an agreed known solution, or short feedback loops.</li>
+    <li><b>Quantitative</b> (“ranking latency &lt; 2 s in 95 % of cases”) — measurable and systematically validatable, but expensive to specify; for values with a distribution, give min/max or 95 % values in addition to averages. The old rule “only a quantified quality requirement is a good one” is outdated — use a <b>risk-based</b> approach: quantify fully only for high-risk (e.g. safety-critical) qualities.</li>
+    <li><b>Operationalized</b> — state the quality as functional requirements that achieve it (e.g. “encrypt stored data” for confidentiality). Makes quality testable but may imply premature design decisions.</li>
+  </ul>
+  <p>Performance requirements deserve special attention: <b>time</b>, <b>volume</b>, <b>frequency</b>, <b>throughput</b>, <b>resource consumption</b> (and often accuracy). Finally, requirements only make sense in <b>context</b>: document domain assumptions, external actors, and the external interfaces at the system boundary.</p>
+
+  <h2>3&nbsp;&nbsp;Writing requirements in natural language — rules and pitfalls</h2>
+
+  <p>Natural language is expressive and needs no training to read — but it is <b>not optimized for precise, unambiguous written communication</b>: unlike face-to-face conversation there is no immediate feedback to catch misunderstandings, and finding ambiguities in large texts is difficult and expensive. Proven writing rules mitigate this:</p>
+  <ul>
+    <li>Write <b>short, well-structured sentences</b> — one requirement per sentence, ideally using a phrase template (see §4).</li>
+    <li>Structure the whole work product hierarchically (parts, chapters, sections) — document templates help (§4).</li>
+    <li>Define and consistently use a <b>uniform terminology</b> — a glossary is the core means against terminology misunderstandings.</li>
+    <li>Avoid vague or ambiguous terms and the known pitfalls below.</li>
+  </ul>
+
+  <div class="warn"><b>Pitfalls to avoid / use with care in requirement texts:</b>
+    <ul>
+      <li><b>Incomplete descriptions</b> — fill all placeholders of the verb (who does what to whom).</li>
+      <li><b>Unspecific nouns</b> — “the data”, “the user” leave room for interpretation; make them specific.</li>
+      <li><b>Incomplete conditions</b> — state when something happens; give both <i>then</i> and <i>else</i> branches.</li>
+      <li><b>Incomplete comparisons</b> — comparatives need a reference object (“faster than 0.1 ms”, not “much faster”).</li>
+      <li><b>Passive voice</b> — hides who is responsible for the action.</li>
+      <li><b>Universal quantifiers</b> — “all”, “always”, “never” are rarely truly universal in technical systems; specify the exceptions.</li>
+      <li><b>Nominalizations</b> — a noun derived from a verb (e.g. “authentication”) may hide unspecified requirements about the underlying procedure.</li>
+    </ul>
+  </div>
+
+  <div class="def"><span class="tagv">Quality criteria for a good requirement (checklist)</span><br>
+    A requirement should be: <b>agreed · unambiguous · necessary · consistent · verifiable · feasible · traceable · complete · understandable</b>.
+  </div>
+
+  <h2>4&nbsp;&nbsp;Template-based documentation</h2>
+
+  <p>A <b>template</b> is a ready-made blueprint for the syntactic structure of a work product. Three classes are distinguished:</p>
+  <div class="def"><span class="tagv">Verbatim definitions</span><br>
+    <b>Phrase template:</b> “A template for the syntactic structure of a phrase that expresses an individual requirement or a user story in natural language.”<br>
+    <b>Form template:</b> “A template providing a form with predefined fields to be filled in.”<br>
+    <b>Document template:</b> “A template providing a predefined skeleton structure for a document.”
+  </div>
+
+  <h3>4.1&nbsp;&nbsp;Phrase templates for individual requirements (ISO/IEC/IEEE 29148)</h3>
+  <span class="tpl">[<i>&lt;Condition&gt;</i>] &lt;Subject&gt; &lt;Action&gt; &lt;Objects&gt; [<i>&lt;Restriction&gt;</i>].</span>
+  <p>Example: <i>“When a valid card is sensed, the system shall display the ‘Enter your PIN’ message on the dialog screen within 200 ms.”</i></p>
+  <div class="def"><span class="tagv">Verbatim conventions for auxiliary verbs</span><br>
+    <b>Shall</b> denotes a mandatory requirement. <b>Should</b> denotes a requirement that is not mandatory but strongly desired. <b>May</b> denotes a suggestion. <b>Will</b> (or a verb in present tense without one of these auxiliary verbs) denotes a factual statement that is <i>not</i> considered a requirement. If no meanings are agreed in a project, pin them down in the specification itself.
+  </div>
+
+  <figure>
+    <img src="../assets/block2/pres-15.png" alt="ISO 29148 phrase template and the five EARS requirement patterns">
+    <figcaption>The ISO/IEC/IEEE 29148 phrase template for individual requirements, the shall/should/may conventions, and the five EARS patterns for different situations.</figcaption>
+  </figure>
+
+  <p><b>EARS</b> (Easy Approach to Requirements Syntax) adapts the template to the situation:</p>
+  <ul>
+    <li><b>Ubiquitous</b> (always holds): <span class="tpl">The &lt;system name&gt; shall &lt;system response&gt;.</span></li>
+    <li><b>Event-driven</b>: <span class="tpl">WHEN &lt;optional preconditions&gt; &lt;trigger&gt;, the &lt;system name&gt; shall &lt;system response&gt;.</span></li>
+    <li><b>Unwanted behavior</b> (situations to avoid — a major source of omissions): <span class="tpl">IF &lt;optional preconditions&gt; &lt;trigger&gt;, THEN the &lt;system name&gt; shall &lt;system response&gt;.</span></li>
+    <li><b>State-driven</b>: <span class="tpl">WHILE &lt;in a specific state&gt;, the &lt;system name&gt; shall &lt;system response&gt;.</span></li>
+    <li><b>Optional features</b>: <span class="tpl">WHERE &lt;feature is included&gt;, the &lt;system name&gt; shall &lt;system response&gt;.</span></li>
+  </ul>
+  <p>Complex requirements can combine WHEN / WHILE / WHERE. A related staged approach (Rupp) builds a sentence by first fixing the <b>legal binding nature</b> (shall/should/may), then the <b>core process</b>, then the <b>type of functionality</b> (user activity vs. independent system activity), then the <b>object(s)</b>.</p>
+
+  <h3>4.2&nbsp;&nbsp;Phrase template for user stories (agile)</h3>
+  <span class="tpl">As a &lt;role&gt;, I want &lt;requirement&gt; so that &lt;benefit&gt;.</span>
+  <p>User stories are short, simple descriptions of a need from the perspective of the person who wants it; they are one or two written sentences plus, more importantly, a series of <b>conversations</b> about the desired functionality. Although the benefit was originally optional, today every story should state one. <b>Every user story should be accompanied by acceptance criteria</b> — criteria the implementation must satisfy to be accepted; they make the story concrete and less ambiguous and help avoid implementation errors.</p>
+
+  <h3>4.3&nbsp;&nbsp;Form and document templates</h3>
+  <ul>
+    <li><b>Form templates</b> structure medium-sized work products such as use cases — predefined fields like <i>name, precondition, trigger, primary actor, normal flow, alternate flows, extensions, success/failed end condition, related information</i>. They are also used to make quality requirements measurable (Gilb: ID, goal, scale, meter, minimum OK range, desired range, best case).</li>
+    <li><b>Document templates</b> give a specification a predefined skeleton — e.g. ISO/IEC/IEEE 29148 or the Volere template. A typical system requirements specification: introduction (purpose, scope, stakeholders) → system overview (vision, context &amp; boundary, structure, user characteristics) → system requirements organized hierarchically per component (functional · quality · constraints · interfaces, with a numbering scheme) → glossary → appendices (assumptions, dependencies).</li>
+  </ul>
+  <div class="tip"><b>Templates: advantages and the one pitfall.</b> Templates give a clear, reusable, uniform structure, improve readability, and prevent errors of omission. Pitfall: using them <i>mechanically</i> — focusing on syntax while neglecting content that does not fit the template.</div>
+
+  <h2>5&nbsp;&nbsp;Worked example: documenting SkillMatch AI</h2>
+  <p>SkillMatch AI screens and ranks incoming CVs for HR departments and recommends candidates for interviews — a high-risk AI system (recruitment) under the EU AI Act. Requirements for it are documented in all three categories:</p>
+  <table>
+    <tr><th>Category</th><th>Format</th><th>Examples for SkillMatch AI</th></tr>
+    <tr><td>Functional (≥ 3, ≥ 2 roles)</td><td>User stories</td>
+      <td>“As a <b>recruiter</b>, I want the system to parse unstructured CV data into a structured candidate profile so that I can review complete data.” · “As an <b>HR admin</b>, I want to override the ranking score for a candidate so that I can correct obvious mismatches.”</td></tr>
+    <tr><td>Quality / NFRs (≥ 3)</td><td>Phrase template (29148)</td>
+      <td>“WHILE a ranking is displayed, the system shall provide an explanation of the top-3 score factors within 1 s.” · “The system shall rank CVs with a false-negative rate ≤ 5 % on the evaluation set.” · “The demographic-parity difference between gender groups shall not exceed 0.05.” · “The system shall complete screening of one CV within 2 s in 95 % of cases.”</td></tr>
+    <tr><td>Constraints (≥ 3)</td><td>Plain statement, categorized</td>
+      <td>Legal: EU AI Act Art. 14 — meaningful human oversight of high-risk decisions; GDPR Art. 22 — no decision based solely on automated processing with legal/significant effect. Organizational: audit logging of all ranking decisions; data-retention policy for CV data.</td></tr>
+    <tr><td>Acceptance criteria</td><td>Per FR and QR</td>
+      <td>“Given a CV with unusual formatting, when screening runs, then all mandatory fields are extracted with ≥ 98 % field accuracy (measured on the labeled test set).”</td></tr>
+  </table>
+  <p>Note how the vague demand “the AI must be fair” becomes a <b>testable</b> requirement only with a measurable threshold (demographic parity difference ≤ 0.05) — exactly the kind of refinement required when validating AI-generated drafts.</p>
+
+  <h2>6&nbsp;&nbsp;Requirements engineering in agile environments</h2>
+
+  <h3>6.1&nbsp;&nbsp;Why agile — and the manifesto</h3>
+  <p>Markets and stakeholder needs change constantly; stakeholders often do not know at the beginning exactly what they need. Planned-everything-upfront approaches fail in such settings; agile methods respond with frequent delivery and short feedback cycles. The <b>Agile Manifesto</b> values:</p>
+  <div class="def"><span class="tagv">Verbatim — Agile Manifesto values</span><br>
+    <b>Individuals and interactions</b> over processes and tools · <b>Working software</b> over comprehensive documentation · <b>Customer collaboration</b> over contract negotiation · <b>Responding to change</b> over following a plan. — “While there is value in the items on the right, we value the items on the left more.”
+  </div>
+  <p>The twelve principles behind it include: satisfy the customer through early and continuous delivery of valuable software; <b>welcome changing requirements, even late in development</b>; deliver working software frequently; businesspeople and developers work together daily; build projects around motivated individuals and trust them; <b>face-to-face conversation</b> is the most efficient method of conveying information; <b>working software is the primary measure of progress</b>; sustainable pace; continuous technical excellence; <b>simplicity</b> (maximize the work not done); self-organizing teams produce the best requirements and designs; and <b>regular reflection</b> on how to become more effective (inspect and adapt).</p>
+
+  <figure>
+    <img src="../assets/block2/pres-08.png" alt="Agile approach: repeated short development cycles with customer contact and frequent releases">
+    <figcaption>Traditional plan-driven development runs one long sequence with customer contact only at the start and end; the agile approach repeats short design–implement–integrate–accept cycles with continuous customer contact, frequent releases, and room for change.</figcaption>
+  </figure>
+
+  <h3>6.2&nbsp;&nbsp;Scrum as the reference framework</h3>
+  <figure>
+    <img src="../assets/block2/pres-09.png" alt="Scrum framework cycle with roles, events and artifacts">
+    <figcaption>The Scrum framework: the product owner maintains a ranked product backlog; each sprint (1–4 weeks) plans, builds, reviews and retrospects, ending in a potentially releasable increment.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Three accountabilities (roles):</b> product owner (owns the product backlog, defines vision and requirements, maximizes business value), developers (build the increment), scrum master (facilitates the framework).</li>
+    <li><b>Five events:</b> sprint, sprint planning, daily scrum, sprint review, sprint retrospective.</li>
+    <li><b>Three artifacts with commitments:</b> product backlog, sprint backlog, increment. Each sprint has a timebox (≤ 1 month), a sprint goal, and ends with a review of the increment and a retrospective; the sprint backlog and its end date do not change mid-sprint.</li>
+  </ul>
+  <p>Good practices around the backlog: it should be <b>DEEP</b> — Detailed appropriately, Estimated, Emergent, Prioritized. User stories should satisfy <b>INVEST</b>: <b>I</b>ndependent, <b>N</b>egotiable, <b>V</b>aluable, <b>E</b>stimable, <b>S</b>mall enough to fit into one sprint, <b>T</b>estable. Requirements are decomposed by granularity: <b>epic → feature → user story</b> (and grouped by themes / arranged on a story map). The <b>Definition of Done (DoD)</b> is the quality gate that makes an increment “done”; a <b>Definition of Ready (DoR)</b> is the analogous good-practice gate for backlog items before they enter a sprint. Acceptance criteria belong to user stories; success criteria to epics/visions.</p>
+
+  <h3>6.3&nbsp;&nbsp;Specification document vs. product backlog — and who does RE</h3>
+  <table>
+    <tr><th></th><th>Classic / plan-driven RE</th><th>Agile (e.g. Scrum product owner)</th></tr>
+    <tr><td>Main work product</td><td>Comprehensive requirements specification document</td><td>Product backlog — an ordered, dynamic list of everything that might be needed; not yet fully formulated, refined just-in-time (higher priority / closer to implementation → more precise)</td></tr>
+    <tr><td>Documentation style</td><td>More documentation, versioning &amp; history, formal notations and tools</td><td>More conversation; story cards / backlog items; focus on current needs and value</td></tr>
+    <tr><td>Role</td><td>Requirements engineer: focuses on requirements quality, structured RE practices, requirements management</td><td>Product owner: covers the same core RE activities (elicit, document, validate &amp; negotiate, manage) but is additionally accountable for overall product success and value, prioritizes the backlog, manages stakeholders &amp; feedback</td></tr>
+  </table>
+  <p>In agile, RE is <b>not a one-time upfront phase</b> but a continuous, iterative activity lasting as long as the product — yet some upfront thinking (vision, goals, stakeholders, scope) is still essential to control risk. “Agile” does <b>not</b> mean “no documentation”: written/drawn work products remain the basis for negotiation, acceptance testing, and legal purposes — the results of conversations must still be captured in a known form. Quality requirements and constraints cannot be built in later by refactoring cheaply, so in agile they are made explicit early, tested continuously across all stories, and often anchored in the DoD (e.g. fairness, security, EU AI Act compliance checks as regression tests). Common misconceptions: “RE is only upfront analysis” (false — RE is process-agnostic), “upfront is evil” (false — preparation is essential), “agile means no documentation” (false — balance documentation, communication, and prototyping).</p>
+
+  <h2>7&nbsp;&nbsp;AI-assisted documentation (AI4RE)</h2>
+
+  <h3>7.1&nbsp;&nbsp;Formulation — from raw input to structured requirements</h3>
+  <p>AI assistants support the <b>formulation</b> of requirements by turning raw stakeholder input into clear, structured statements:</p>
+  <ul>
+    <li>applying standardized templates (ISO/IEC/IEEE 29148 phrase templates, user-story format) to informal input;</li>
+    <li>creating user stories and suggesting <b>acceptance criteria</b>, flagging missing story elements;</li>
+    <li>improving language and eliminating common pitfalls (passive voice, universal quantifiers, incomplete comparisons, vague terms);</li>
+    <li>building <b>glossaries and synonym tables</b> for terminological consistency;</li>
+    <li><b>decomposing</b> complex requirements into sub-requirements and acceptance criteria.</li>
+  </ul>
+  <div class="warn"><b>Human validation remains essential.</b> AI supports the requirements engineer — it does not replace them. Every AI-generated requirement is a draft that must be checked against the quality criteria in §3.</div>
+
+  <h3>7.2&nbsp;&nbsp;Transformation — one requirement, many representations</h3>
+  <figure>
+    <img src="../assets/block2/pres-20.png" alt="One requirement transformed into many representations by AI">
+    <figcaption>AI can transform a single requirement into many representations — visual models (UML/BPMN), prototypes and wireframes, personas, test cases, audience-specific summaries, plain language, or code comparisons — improving communication, validation and traceability.</figcaption>
+  </figure>
+  <p>Concretely, AI can convert natural-language requirements into UML/BPMN models (and describe models as structured text for non-technical stakeholders), generate wireframes/mock-ups/prototypes at different fidelity, create user personas from stakeholder input, derive test cases from requirements, compare specifications with source code (and extract requirements from existing code), and produce audience-specific summaries or explainer content.</p>
+
+  <h3>7.3&nbsp;&nbsp;Prompting pattern: Role – Context – Task – Constraint (RCTC)</h3>
+  <p>Effective RE prompts follow the <b>Role–Context–Task–Constraint</b> pattern:</p>
+  <ul>
+    <li><b>Role</b> — who the AI should act as: “Act as a senior requirements engineer specializing in high-risk AI systems under the EU AI Act.”</li>
+    <li><b>Context</b> — the project background: system, domain, stakeholders, regulatory environment (e.g. “SkillMatch AI, automated candidate screening, EU AI Act high-risk obligations, GDPR”).</li>
+    <li><b>Task</b> — what to do: “Draft 3 functional requirements as user stories for two different roles…”</li>
+    <li><b>Constraints</b> — rules the answer must obey: “adhere to the EU AI Act Art. 14 human-oversight requirement; use the ISO 29148 phrase template with ‘shall’; make every quality claim measurable; output format: …”</li>
+  </ul>
+
+  <h3>7.4&nbsp;&nbsp;Validating AI-generated requirements (human-in-the-loop)</h3>
+  <p>AI-generated requirements must <b>never be accepted without verification</b>. Critically evaluate every draft for:</p>
+  <ul>
+    <li><b>Hallucinations</b> — invented facts, non-existent regulations, or plausible-sounding but wrong claims (e.g. wrong article numbers);</li>
+    <li><b>Omissions</b> — missing exceptional cases, missing requirement kinds (especially quality requirements and constraints);</li>
+    <li><b>Ambiguities</b> — vague adjectives (“user-friendly”, “highly accurate”) without measurable meaning;</li>
+    <li><b>Untestable quality claims</b> — rewrite “the AI must be fair” into a statistically measurable bias threshold (e.g. demographic-parity difference ≤ 0.05).</li>
+  </ul>
+  <p>Then manually rewrite and refine each requirement following the RE quality guidelines: apply the standard sentence/phrase templates, ensure strict testability, and check the nine quality criteria (§3).</p>
+
+  <h3>7.5&nbsp;&nbsp;Traceability protocol — documenting the AI interaction</h3>
+  <figure>
+    <img src="../assets/block2/assign-7.png" alt="Traceability protocol record for an AI-generated requirement">
+    <figcaption>A traceability-protocol record for one AI-generated requirement: ID and category, target component, the exact prompt used (RCTC), the raw unedited AI output, the human critique (weaknesses/errors found), and the corrections applied per RE rules.</figcaption>
+  </figure>
+  <p>For every requirement (or cluster) created with AI, log the whole creation and validation process: the <b>prompt used</b> (with Role, Context, Task, Constraints), the <b>raw AI output verbatim</b>, the <b>human-in-the-loop reflection</b> (weaknesses and errors identified), and the <b>corrections</b> (e.g. applied shall-template, replaced subjective metrics with verifiable thresholds). This makes the AI contribution transparent, reviewable, and traceable — which matters especially for regulated, high-risk AI systems like SkillMatch AI.</p>
+
+  <h2>8&nbsp;&nbsp;Quiz — check yourself</h2>
+  <div id="scorebar"><span class="pill hot" id="score">Score: 0 / 0</span> <span class="pill">answered: <span id="answered">0</span> / <span id="total">0</span></span> <span id="finalmsg" style="color:var(--acc2); font-weight:700;"></span></div>
+  <p style="color:var(--mut); font-size:.9rem;">Click an answer — you get instant feedback and an explanation for every option set. Exam-style: definitions, template application, agile concepts, and AI-assistance pitfalls.</p>
+  <div id="quizbox"></div>
+
+  <footer>AIREQ WS2026 · Block 2 study page · <a href="../index.html">← back to the hub</a></footer>
+</main>
+
+<script>
+const QUESTIONS = [
+  { t:"mc", q:"Which statement is the (verbatim) definition of a work product in requirements engineering?",
+    o:["A recorded intermediate or final result generated in a work process.",
+       "A formal model of the system context drawn in UML.",
+       "A stakeholder wish expressed in an interview.",
+       "A test case executed against the finished system."],
+    a:0,
+    why:"A work product is any recorded result of an RE work process — from one requirement sentence to a full specification or a glossary; ‘artifact’ is a synonym. See §1." },
+  { t:"mc", q:"In the ISO/IEC/IEEE 29148 conventions, which auxiliary verb denotes a mandatory requirement?",
+    o:["May","Should","Shall","Will"],
+    a:2,
+    why:"Shall = mandatory; should = strongly desired but not mandatory; may = a suggestion; will (or plain present tense) = a factual statement, not a requirement. See §4.1." },
+  { t:"tf", q:"“Will” (or a verb in the present tense without shall/should/may) denotes a mandatory requirement.",
+    o:["True","False"], a:1,
+    why:"False. ‘Will’ denotes a factual statement that is NOT considered a requirement — only shall/should/may express requirement force. See §4.1." },
+  { t:"mc", q:"What is the uniform ISO/IEC/IEEE 29148 phrase template for an individual requirement?",
+    o:["[<Condition>] <Subject> <Action> <Objects> [<Restriction>].",
+       "As a <role> I want <goal> so that <benefit>.",
+       "IF <trigger>, THEN <system> shall <response>.",
+       "WHEN <state> WHILE <feature> the system shall respond."],
+    a:0,
+    why:"The 29148 template is [Condition] Subject Action Objects [Restriction] — e.g. ‘When a valid card is sensed, the system shall display … within 200 ms.’ The user-story template is the second option; the others are EARS patterns. See §4.1." },
+  { t:"mc", q:"A SkillMatch AI requirement reads: ‘IF the CV file is corrupted, THEN the system shall notify the recruiter and skip the file.’ Which EARS pattern is this?",
+    o:["Ubiquitous","Event-driven","Unwanted behavior","State-driven"],
+    a:2,
+    why:"IF … THEN … describes a situation to be avoided — the unwanted-behavior pattern (a major source of omissions in RE). WHEN = event-driven, WHILE = state-driven, WHERE = optional feature, plain ‘The system shall …’ = ubiquitous. See §4.1." },
+  { t:"mc", q:"What is the classic phrase template for a user story?",
+    o:["The <system> shall <response> in all cases.",
+       "As a <role>, I want <requirement> so that <benefit>.",
+       "Given <precondition>, when <trigger>, then <outcome>.",
+       "WHEN <event>, the <system> shall <response>."],
+    a:1,
+    why:"‘As a <role>, I want <requirement> so that <benefit>’ (Cohn). Today every story should also state the benefit and be accompanied by acceptance criteria. Gherkin-style ‘Given/When/Then’ is used for acceptance criteria, not the story itself. See §4.2." },
+  { t:"mc", q:"What makes a user story concrete and less ambiguous?",
+    o:["A set of acceptance criteria that the implementation must satisfy to be accepted.",
+       "Writing it in passive voice.",
+       "Using universal quantifiers like ‘always’.",
+       "Keeping it at epic granularity."],
+    a:0,
+    why:"Acceptance criteria define how the story will be tested and accepted, avoiding implementation errors from misunderstandings. Passive voice and universal quantifiers are pitfalls, and stories must be small enough for one sprint (INVEST). See §4.2 and §6.2." },
+  { t:"mc", q:"An AI draft says: ‘SkillMatch AI must be fair.’ What is the correct refinement?",
+    o:["Keep it — fairness is a legal term and needs no definition.",
+       "Rewrite it as a measurable claim, e.g. ‘the demographic-parity difference between gender groups shall not exceed 0.05’.",
+       "Delete it — quality requirements cannot be tested.",
+       "Turn it into a user story for one sprint."],
+    a:1,
+    why:"‘Fair’ is ambiguous and untestable. A quality requirement becomes verifiable with a measurable threshold (statistical bias metric). Quality requirements are not ordinary one-sprint stories — they are emergent attributes tested continuously. See §2 and §7.4." },
+  { t:"mc", q:"‘The system shall provide meaningful human oversight of AI ranking decisions (EU AI Act Art. 14)’ — which kind of requirement is this?",
+    o:["Functional requirement","Quality requirement","Constraint (legal)","Acceptance criterion"],
+    a:2,
+    why:"Legal restrictions on the solution space are constraints — here a legal one (EU AI Act Art. 14 for high-risk AI; GDPR Art. 22 similarly constrains solely automated decisions). Constraints are often mistakenly written as functional requirements. See §2." },
+  { t:"tf", q:"In agile development, quality requirements can simply be written as user stories and implemented within one sprint.",
+    o:["True","False"], a:1,
+    why:"False. Quality requirements are emergent attributes of the whole product, not one-iteration stories; in agile they are tested continuously for all stories and often anchored in the Definition of Done. See §6.3." },
+  { t:"mc", q:"Which representation of a quality requirement states it as functional requirements that achieve the quality (testable, but may imply premature design)?",
+    o:["Qualitative","Quantitative","Operationalized","Agile"],
+    a:2,
+    why:"Operationalized representations (e.g. ‘encrypt stored data’ for confidentiality) make quality testable but may freeze design decisions. Qualitative = vague, quantitative = measurable numbers (risk-based use). See §2." },
+  { t:"mc", q:"What is the key difference between a classic requirements specification document and an agile product backlog?",
+    o:["The backlog contains no requirements at all.",
+       "The specification is legally binding, the backlog is not.",
+       "The backlog is an ordered, dynamic, emergent list of work items refined just-in-time; the specification is a fully formulated document.",
+       "The backlog may only contain user stories, never constraints."],
+    a:2,
+    why:"The product backlog is the main requirements work product in agile: ordered and dynamic, starting as rough ideas and becoming more precise as items approach implementation (DEEP). Quality requirements and constraints also belong in the backlog/DoD. See §6.3." },
+  { t:"mc", q:"In Scrum, which are the three accountabilities (roles) and the three artifacts?",
+    o:["Roles: analyst, programmer, tester — Artifacts: vision, roadmap, glossary.",
+       "Roles: product owner, scrum master, developers — Artifacts: product backlog, sprint backlog, increment.",
+       "Roles: customer, manager, developer — Artifacts: contract, specification, test plan.",
+       "Roles: product owner, team, stakeholder — Artifacts: epic, feature, story."],
+    a:1,
+    why:"Scrum defines exactly three roles (product owner, scrum master, developers), five events (sprint, planning, daily scrum, review, retrospective) and three artifacts with commitments (product backlog, sprint backlog, increment). Epics/features/stories are backlog-item granularities, not artifacts. See §6.2." },
+  { t:"mc", q:"In the INVEST criteria for good user stories, what does ‘S’ stand for?",
+    o:["Secure","Small enough to fit into one sprint","Stable","Signed off"],
+    a:1,
+    why:"INVEST: Independent, Negotiable, Valuable, Estimable, Small enough to fit into one sprint, Testable. Related backlog quality acronym: DEEP (Detailed appropriately, Estimated, Emergent, Prioritized). See §6.2." },
+  { t:"mc", q:"According to the Agile Manifesto, which is valued MORE?",
+    o:["Processes and tools over individuals and interactions.",
+       "Comprehensive documentation over working software.",
+       "Individuals and interactions over processes and tools.",
+       "Following a plan over responding to change."],
+    a:2,
+    why:"The manifesto values individuals & interactions, working software, customer collaboration, and responding to change MORE than the right-hand items — while still acknowledging their value. See §6.1." },
+  { t:"tf", q:"‘Agile means we do not need to document requirements at all — conversation replaces writing.’",
+    o:["True","False"], a:1,
+    why:"False — a classic misconception. Working software is valued over comprehensive documentation, but the results of conversations must still be captured in a known form (backlog items, story cards); written work products remain the basis for negotiation, acceptance testing, and legal purposes. See §6.3." },
+  { t:"mc", q:"In the Role–Context–Task–Constraint (RCTC) prompting pattern, ‘Act as a senior requirements engineer specializing in high-risk AI systems under the EU AI Act’ is which element?",
+    o:["Role","Context","Task","Constraint"],
+    a:0,
+    why:"That phrase assigns the AI its Role. Context = project/system background, Task = what to produce, Constraint = rules the output must obey (e.g. EU AI Act Art. 14, shall-template, measurable quality claims). See §7.3." },
+  { t:"tf", q:"Passive voice and universal quantifiers (‘all’, ‘always’, ‘never’) are recommended constructs in requirement sentences.",
+    o:["True","False"], a:1,
+    why:"False — both are well-known pitfalls: passive voice hides the responsible actor, and universal quantifiers are rarely truly universal in technical systems (specify exceptions). See §3." },
+  { t:"mc", q:"AI-generated requirements must never be accepted without verification. Which set of problems should a human-in-the-loop review specifically check?",
+    o:["Only the font and layout of the document.",
+       "Hallucinations, omissions, ambiguities, and untestable quality claims.",
+       "Whether the AI used British or American spelling.",
+       "Whether the prompt was longer than 50 words."],
+    a:1,
+    why:"Hallucinations (invented facts/regulations), omissions (missing exceptions or requirement kinds), ambiguities (vague terms) and untestable claims (‘must be fair’) are the classic AI-output defects; refine with templates and measurable thresholds, then check the nine quality criteria. See §7.4 and §3." },
+  { t:"mc", q:"When documenting AI-assisted requirement creation in a traceability protocol, what should be recorded for each requirement?",
+    o:["Only the final requirement text.",
+       "The prompt used (RCTC), the raw unedited AI output, the human critique of weaknesses/errors, and the corrections applied.",
+       "The name of the AI vendor’s CEO.",
+       "Nothing — AI output must not be documented for legal reasons."],
+    a:1,
+    why:"Transparency and traceability: log the exact prompt (Role/Context/Task/Constraints), the verbatim raw output, the human-in-the-loop reflection (e.g. vague adjectives, missing EU AI Act details), and the IREB-rule corrections (shall-template, verifiable thresholds). Especially important for regulated high-risk AI like SkillMatch AI. See §7.5." }
+];
+
+let answered = 0, correct = 0;
+const box = document.getElementById('quizbox');
+document.getElementById('total').textContent = QUESTIONS.length;
+
+QUESTIONS.forEach((q, qi) => {
+  const div = document.createElement('div');
+  div.className = 'q';
+  const h = document.createElement('h4');
+  h.textContent = (qi+1) + '. ' + q.q + (q.t === 'tf' ? '  (True/False)' : '');
+  div.appendChild(h);
+  const opts = document.createElement('div');
+  opts.className = 'opts';
+  q.o.forEach((opt, oi) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = String.fromCharCode(65+oi) + ') ' + opt;
+    b.addEventListener('click', () => {
+      if (div.dataset.done) return;
+      div.dataset.done = '1';
+      answered++;
+      const ok = (oi === q.a);
+      if (ok) correct++;
+      q.o.forEach((o2, o2i) => {
+        const btn = opts.children[o2i];
+        btn.disabled = true;
+        if (o2i === q.a) btn.classList.add('correct');
+      });
+      if (!ok) b.classList.add('wrong');
+      const why = document.createElement('div');
+      why.className = 'why show';
+      why.innerHTML = '<b>' + (ok ? 'Correct.' : 'Not quite — the correct answer is ' + String.fromCharCode(65+q.a) + '.') + '</b> ' + q.why;
+      div.appendChild(why);
+      document.getElementById('score').textContent = 'Score: ' + correct + ' / ' + QUESTIONS.length;
+      document.getElementById('answered').textContent = answered;
+      if (answered === QUESTIONS.length) {
+        const pct = Math.round(100*correct/QUESTIONS.length);
+        document.getElementById('finalmsg').textContent = 'Finished — ' + pct + '% correct. ' +
+          (pct >= 80 ? 'Exam-ready on block 2.' : 'Re-read the sections referenced in the explanations and retry.');
+      }
+    });
+    opts.appendChild(b);
+  });
+  div.appendChild(opts);
+  box.appendChild(div);
+});
+</script>
+</body>
+</html>

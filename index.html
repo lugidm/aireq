@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIREQ WS2026 — Exam Prep Hub</title>
+<style>
+  :root { --bg:#0f1420; --card:#182136; --card2:#1f2b47; --ink:#e8edf7; --mut:#9aa7c4;
+          --acc:#5b8cff; --acc2:#38c98e; --warn:#e8b23c; --line:#2c3a5c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         background:var(--bg); color:var(--ink); }
+  main { max-width:980px; margin:0 auto; padding:32px 20px 64px; }
+  header.hero { background:linear-gradient(135deg,#1c2a4d,#142036); border:1px solid var(--line);
+                border-radius:14px; padding:28px 28px 22px; margin-bottom:26px; }
+  h1 { margin:0 0 6px; font-size:1.7rem; }
+  h2 { margin:34px 0 12px; font-size:1.25rem; border-bottom:2px solid var(--line); padding-bottom:6px; }
+  .sub { color:var(--mut); margin:0; }
+  .pills { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .pill { font-size:.8rem; padding:4px 12px; border-radius:999px; border:1px solid var(--line);
+          background:var(--card); color:var(--mut); }
+  .pill.hot { border-color:var(--warn); color:var(--warn); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; }
+  a.card { display:block; text-decoration:none; color:var(--ink); background:var(--card);
+           border:1px solid var(--line); border-radius:12px; padding:18px; transition:.15s; }
+  a.card:hover { border-color:var(--acc); background:var(--card2); transform:translateY(-2px); }
+  a.card h3 { margin:0 0 4px; font-size:1.05rem; }
+  a.card .tag { font-size:.75rem; color:var(--acc2); font-weight:600; }
+  a.card .tag.not { color:var(--mut); }
+  a.card p { margin:8px 0 0; color:var(--mut); font-size:.88rem; }
+  .note { background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding:16px 18px; color:var(--mut); font-size:.92rem; }
+  .note b { color:var(--ink); }
+  table { border-collapse:collapse; width:100%; font-size:.9rem; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--mut); font-weight:600; }
+  code { background:#0b1120; padding:1px 6px; border-radius:6px; font-size:.85em; }
+  footer { margin-top:40px; color:var(--mut); font-size:.82rem; text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>AIREQ — Requirements Engineering 4 AI (WS2026)</h1>
+    <p class="sub">One clean summary page per block: short textbook-style knowledge first, quiz with explanations last. Built from the assignment topics (the core), deepened with the class content and the learning-path chapters.</p>
+    <div class="pills">
+      <span class="pill hot">Interim exam: blocks 2, 3, 4</span>
+      <span class="pill">Final exam: all blocks (1–5)</span>
+      <span class="pill">Block 5 not held yet → page added later</span>
+    </div>
+  </header>
+
+  <h2>Block summaries</h2>
+  <div class="grid">
+    <a class="card" href="blocks/block2.html">
+      <span class="tag">INTERIM EXAM · 20 quiz questions</span>
+      <h3>Block 2 — Documenting Requirements &amp; Agile</h3>
+      <p>Work products, the three kinds of requirements, phrase templates (shall/should/may), user stories, acceptance criteria, agile vs. classic, Scrum, and AI-assisted documentation with human validation and traceability.</p>
+    </a>
+    <a class="card" href="blocks/block3.html">
+      <span class="tag">INTERIM EXAM · 16 quiz questions</span>
+      <h3>Block 3 — Model-Based Documentation</h3>
+      <p>Use case diagrams + specifications, activity diagrams with swimlanes, class diagrams, and data-flow diagrams (Level 0/1, interface balancing) — with SkillMatch AI examples.</p>
+    </a>
+    <a class="card" href="blocks/block4.html">
+      <span class="tag">INTERIM EXAM · 16 quiz questions</span>
+      <h3>Block 4 — Elicitation &amp; Stakeholders</h3>
+      <p>Onion Model stakeholder classification, EU AI Act roles, sources of requirements, elicitation techniques (Kano, interviews, workshops), glossaries, prototypes, quality criteria, AI support.</p>
+    </a>
+    <a class="card" href="blocks/block1.html">
+      <span class="tag not">FINAL EXAM ONLY · 20 quiz questions</span>
+      <h3>Block 1 — RE Fundamentals + AI Basics</h3>
+      <p>Requirement types, the nine principles, glossaries, AI technologies, how LLMs work (RAG vs. fine-tuning), prompt engineering patterns and techniques.</p>
+    </a>
+    <a class="card" href="#" style="opacity:.45; pointer-events:none;">
+      <span class="tag not">COMING SOON</span>
+      <h3>Block 5 — Validation, Risks &amp; Traceability</h3>
+      <p>Conflict resolution, validation techniques, traceability, change &amp; prioritization, AI risks and responsibilities. Class not held yet — page added after the block.</p>
+    </a>
+  </div>
+
+  <h2>How to use a block page</h2>
+  <div class="note">
+    Read the <b>knowledge sections top to bottom</b> (~10–15 min per block) — they are a
+    streamlined summary of the topic, with exam-critical definitions marked. Then do the
+    <b>quiz at the end</b>: every answer gets an instant explanation, so the quiz doubles as
+    a repetition of the background. Interim-exam priority: <b>blocks 2 → 3 → 4</b>.
+  </div>
+
+  <h2>Course map</h2>
+  <table>
+    <tr><th>Block</th><th>Self-study chapters (only these)</th><th>Core practical topic</th></tr>
+    <tr><td>1</td><td>IREB FL ch 1, 2, 3.5 · AI4RE ch 1–3</td><td>Project glossary for an AI system</td></tr>
+    <tr><td>2</td><td>IREB FL ch 3.1–3.3 · Agile Primer ch 1–2 · AI4RE ch 5.2</td><td>Requirements specification (SkillMatch AI)</td></tr>
+    <tr><td>3</td><td>IREB FL ch 3.4 · Modeling handbook ch 4.2, 4.3</td><td>Use case / activity / data-flow diagrams</td></tr>
+    <tr><td>4</td><td>IREB FL ch 3.5–3.8, 4.1, 4.2 · AI4RE ch 5.1</td><td>Onion Model + EU AI Act roles</td></tr>
+    <tr><td>5</td><td>IREB FL ch 4.3, 4.4, 6.6–6.8 · AI4RE ch 5.3, ch 4</td><td>Validation, traceability, risks (interim online test in block-5 class)</td></tr>
+  </table>
+
+  <footer>AIREQ WS2026 study hub · conventions for extending this live in <code>../vibe.md</code></footer>
+</main>
+</body>
+</html>

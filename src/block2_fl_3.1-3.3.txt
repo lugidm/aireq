@@ -1,0 +1,758 @@
+3 Work Products and Documentation Practices
+
+Traditional Requirements Engineering (RE) calls for the writing of a comprehensive,
+complete, and unambiguous requirements specification [IEEE830], [Glin2016]. While it is still
+appropriate to create fully-fledged requirements specifications in many cases, there are
+also many other cases where the cost of writing such specifications exceeds their benefit.
+For example, fully-fledged requirements specifications are useful or even necessary when
+tendering or outsourcing the design and implementation of a system or when a system is
+safety-critical and regulatory compliance is required. On the other hand, where stakeholders
+and developers join forces to define and develop a system iteratively, writing a
+comprehensive requirements specification does not make sense. It is therefore vital in RE to
+adapt the documentation to the project context and to select work products for
+documenting requirements and requirements-related information that yield optimal value
+for the project.
+In this chapter, you will learn about the typical RE work products and how to create them.
+
+3.1 Work Products in Requirements Engineering
+
+There are a variety of work products that are used in RE.
+
+   Definition 3.1. Work product:
+   A recorded intermediate or final result generated in a work
+   process.
+
+We consider the term artifact as a synonym for work product. We prefer the term work
+product over artifact to express the connotation that a work product is the result of work
+performed in a work process.
+According to this definition, an RE work product can be anything that expresses
+requirements, from a single sentence or diagram to a system requirements specification
+that covers hundreds of pages, or requirements-related information such as a glossary. It is
+also important to note that a work product may contain other work products.
+
+3.1.1 Characteristics of Work Products
+
+Work products can be characterized by the following facets: purpose, size, representation,
+lifespan, and storage.
+Table 3.1 gives an overview of typical work products used in RE along with their respective
+purpose (that is, what the work product specifies or provides) and typical size. The table is
+structured into four groups: work products for single requirements, coherent sets of
+requirements, documents or documentation structures, and other work products.
+
+Foundation Level | Handbook | © IREB  31 | 160
+There are many different ways to represent a work product. In RE, representations based on
+natural language, templates, and models are of particular importance. These are discussed in
+Sections 3.2, 3.3, and 3.4, respectively. There are further representations, such as drawings
+or prototypes, which are covered in Section3.7.
+
+Every work product has a lifespan. This is the period of time from the creation of the work
+product until the point where the work product is discarded or becomes irrelevant. We
+distinguish between three categories of work products with respect to lifespan: temporary,
+evolving, and durable work products.
+
+Temporary work products are created to support communication and create shared
+understanding (for example, a sketch of a user-system interaction created in a workshop).
+Temporary work products are discarded after use; no metadata is kept about these work
+products.
+
+Evolving work products emerge in several iterations over time (for example, a collection of
+user stories that grows in both the number of stories and the story content). Some metadata
+(at least the owner, status, and revision history) should be kept for every evolving work
+product. Depending on the importance and status of a work product, change control
+procedures need to be applied when modifying an evolving work product.
+
+Durable work products have been baselined or released (for example, a requirements
+specification that is part of a contract or a sprint backlog that is implemented in a given
+iteration). A full set of metadata must be kept to manage the work product properly and an
+elaborate change process must be followed to change a durable work product (Chapter 6).
+
+A temporary work product may become an evolving one when Requirements Engineers
+decide to keep a work product and develop it further. In this case, some metadata should be
+added in order to keep the evolution of the work product under control. When an evolving
+work product is baselined or released, it changes its lifespan status from evolving to durable.
+
+Foundation Level | Handbook | © IREB  32 | 160
+Table 3.1 Overview of RE work products
+
+Work product                   Purpose: The work product specifies /provides      Size*
+
+Single requirements
+
+Individual requirement         A single requirement, typically in textual form    S
+
+User story                     A function or behavior from a stakeholder's perspective S
+
+Coherent sets of requirements
+
+Use case                       A system function from an actor's or user's perspective S-M
+
+Graphic model                  Various aspects, for example, context, function, behavior M
+Task description               (see Section 3.4)
+
+                               A task that a system shall perform                 S-M
+
+External interface             The information exchanged between a system and an  M
+description
+                               actor in the system context
+Epic
+                               A high-level view of a stakeholder need            M
+
+Feature                        A distinguishing characteristic of a system        S-M
+
+Documents or documentation structures
+
+System requirements            A comprehensive requirements document              L-XL
+specification**                A list of work items, including requirements       M-L
+                               A visual arrangement of user stories               M
+Product and sprint
+backlog
+
+Story map
+
+Vision                         A conceptual imagination of a future system        M
+
+Other work products
+
+Glossary                       Unambiguous and agreed common terminology          M
+
+Textual note or graphic        A memo for communication and understanding         S
+
+sketch
+
+Prototype                      A specification by example, particularly for       S-L
+
+                               understanding, validating, and negotiating about
+
+                               requirements
+
+         Foundation Level | Handbook | © IREB                                     33 | 160
+    *: S: Small, M: Medium, L: Large, XL: Very large
+    **: Other examples are: business requirements specification, domain requirements
+    specification, stakeholder/user requirements specification or software requirements
+    specification
+
+Nowadays, most work products are stored electronically as files, in databases, or in RE tools.
+Informal, temporary work products may also be stored on other media--for example, paper
+or sticky notes on a Kanban board.
+
+3.1.2 Abstraction Levels
+
+Requirements and their corresponding work products occur at various abstraction levels--
+from, for example, high-level requirements for a new business process, down to
+requirements at a very detailed level, such as the reaction of a specific software component
+to an exceptional event.
+
+Business requirements, domain requirements, and stakeholder/user requirements typically
+occur at a higher level of abstraction than system requirements. When a system consists of
+a hierarchy of subsystems and components, we have system requirements at the
+corresponding abstraction levels for subsystems and components.
+
+When business requirements and stakeholder requirements are expressed in durable work
+products--such as business requirements specifications, stakeholder requirements
+specifications, or vision documents--they precede the specification of system requirements.
+For example, in contractual situations, where a customer orders the development of a
+system from a supplier, the customer frequently creates and releases a stakeholder
+requirements specification. The supplier then uses this as the basis for producing a system
+requirements specification. In other projects, business requirements, stakeholder
+requirements, and system requirements may co-evolve.
+
+Some work products, such as individual requirements, sketches, or process models, occur at
+all levels. Other work products are specifically associated with certain levels. For example, a
+system requirements specification is associated with the system level. Note that an
+individual requirement at a high abstraction level may be refined into several detailed
+requirements at more concrete levels.
+
+The choice of the proper abstraction level particularly depends on the subject to be
+specified and the purpose of the specification. For example, if the subject to be specified is a
+low-level part of the problem to be solved, it will be specified at a rather low abstraction
+level. It is important, however, not to mix requirements that are at different abstraction
+levels. For example, in the specification of a healthcare information system, when writing a
+detailed requirement about photos on client ID cards, the subsequent paragraph should not
+state a general system goal such as reducing healthcare cost while maintaining the current
+service level for clients. In small and medium-sized work products (for example, user stories
+or use cases), requirements should be at more or less the same abstraction level. In large
+
+Foundation Level | Handbook | © IREB  34 | 160
+work products such as a system requirements specification, requirements at different levels
+of abstraction should be kept separate by structuring the specification accordingly
+(Section 3.6).
+
+    Requirements naturally occur at different levels of abstraction. Selecting work products that
+    are adequate for a given level of abstraction and properly structuring work products that
+    contain requirements at multiple abstraction levels is helpful.
+
+3.1.3 Level of Detail
+
+When specifying requirements, Requirements Engineers have to decide on the level of detail
+in which the requirements shall be specified. However, deciding which level of detail is
+appropriate or even optimal for a given requirement is a challenging task.
+
+For example, in a situation where the customer and the supplier of a system collaborate
+closely, it might be sufficient to state a requirement about a data entry form as follows: "The
+system shall provide a form for entering the personal data of the customer." In contrast, in a
+situation where the design and implementation of the system are outsourced to a supplier
+with little or no domain knowledge, a detailed specification of the customer entry form will be
+necessary.
+
+The level of detail to which requirements should be specified depends on several factors, in
+particular:
+
+     The problem and project context: the harder the problem and the less familiar the
+         Requirements Engineers and developers are with the project context, the more detail
+         is necessary.
+
+     The degree of shared understanding of the problem: when there is low implicit shared
+         understanding (see Principle 3 in Chapter 2), explicit, detailed specifications are
+         required to create the necessary degree of shared understanding.
+
+     The degree of freedom left to designers and programmers: less detailed
+         requirements give the developers more freedom.
+
+     Availability of rapid stakeholder feedback during design and implementation: when
+         rapid feedback is available, less detailed specifications suffice to control the risk of
+         developing the wrong system.
+
+     Cost vs. value of a detailed specification: the higher the benefit of a requirement, the
+         more we can afford to specify it in detail.
+
+     Standards and regulations: Standards imposed and regulatory constraints may mean
+         that requirements have to be specified in more detail than would otherwise be
+         necessary.
+
+Foundation Level | Handbook | © IREB  35 | 160
+    There is no universally "right" level of detail for requirements. For every requirement, the
+    adequate level of detail depends on many factors. The greater the level of detail in the
+    requirements specified, the lower the risk of eventually getting something that has unexpected
+    or missing features or properties. However, the cost for the specification increases as the level
+    of detail increases.
+
+3.1.4 Aspects to be Considered
+
+Regardless of the RE work products being used, several aspects need to be considered
+when specifying requirements [Glin2019].
+
+First, as there are functional requirements, quality requirements, and constraints (see
+Section 1.1), Requirements Engineers have to make sure that they cover all three kinds of
+requirements when documenting requirements. In practice, stakeholders tend to omit quality
+requirements because they take them for granted.
+
+They also tend to specify constraints as functional requirements. It is therefore important
+that the Requirements Engineers get this right.
+
+When looking at functional requirements, we observe that they pertain to different aspects,
+as, for example, a required data structure, a required order of actions, or the required
+reaction to some external event. We distinguish between three major aspects: structure and
+data, function and flow, and state and behavior.
+
+The structure and data aspect focuses on requirements concerning the static structure of a
+system and the (persistent) data that a system must know in order to perform the required
+functions and deliver the required results.
+
+The function and flow aspect deals with the functions that a system shall provide and the
+flow of control and data within and between functions for creating the required results from
+given inputs.
+
+The state and behavior aspect concentrates on specifying the state-dependent behavior of
+a system--in particular, how a system shall react to which external event depending on the
+system's current state.
+
+When dealing with quality requirements, such as usability, reliability, or availability, a quality
+model--for example, the model provided by ISO/IEC 25010 [ISO25010]--can be used as a
+checklist.
+
+Within the quality requirements, performance requirements are of particular importance.
+Performance requirements deal with:
+
+     Time (e.g., for performing a task or reacting to external events)
+     Volume (e.g., required database size)
+     Frequency (e.g., of computing a function or receiving stimuli from sensors)
+     Throughput (e.g., data transmission or transaction rates)
+     Resource consumption (e.g., CPU, storage, bandwidth, battery)
+
+Foundation Level | Handbook | © IREB  36 | 160
+Some people also consider the required accuracy of a computation as a performance
+requirement.
+
+Whenever possible, measurable values should be specified. When values follow a probability
+distribution, specifying just the average does not suffice. If the distribution function and its
+parameters cannot be specified, Requirements Engineers should strive to specify minimum
+and maximum values or 95 percent values in addition to the averages.
+
+Documenting quality requirements beyond performance requirements is notoriously
+difficult.
+
+Qualitative representations, such as "The system shall be secure and easy to use," are
+ambiguous and thus difficult to achieve and validate.
+
+Quantitative representations are measurable, which is a big asset in terms of systematically
+achieving and validating a quality requirement. However, they raise principal difficulties (for
+example, how can we state security in quantitative terms?) and can be quite expensive to
+specify.
+
+Operationalized representations state a quality requirement in terms of functional
+requirements for achieving the desired quality. For example, a data security requirement
+may be expressed in terms of a login function that restricts the access to the data and a
+function that encrypts the stored data. Operationalized representations make quality
+requirements testable but may also imply premature design decisions.
+
+The often-heard rule "Only a quantified quality requirement is a good quality requirement" is
+outdated and may lead to quality requirements having low or even negative value due to the
+high effort involved in the quantification. Instead, a risk-based approach should be used
+[Glin2008].
+
+Qualitative representations of quality requirements suffice in the following situations:
+
+     There is sufficient implicit shared understanding between stakeholders,
+         Requirements Engineers, and developers.
+
+     Stakeholders, Requirements Engineers, and developers agree on a known solution
+         that satisfies the requirements.
+
+     Stakeholders only want to give general quality directions and trust the developers to
+         get the details right.
+
+     Short feedback loops are in place such that problems can be detected early.
+
+When developers are able to generalize from examples, specifying quality requirements in
+terms of quantified examples or comparisons to an existing system is a cheap and effective
+way of documenting quality requirements.
+
+Only in cases where there is a high risk of not meeting the stakeholders' needs, particularly
+when quality requirements are safety-critical, should a fully quantified representation or an
+operationalization in terms of functional requirements be considered.
+
+Foundation Level | Handbook | © IREB  37 | 160
+When specifying constraints, the following categories of constraints should be considered:
+
+     Technical: given interfaces or protocols, components, or frameworks that have to be
+         used, etc.
+
+     Legal: restrictions imposed by laws, contracts, standards, or regulations
+     Organizational: there may be constraints in terms of organizational structures,
+
+         processes, or policies that must not be changed by the system.
+     Cultural: user habits and expectations are to some extent shaped by the culture the
+
+         users live in. This is a particularly important aspect to consider when the users of a
+         system come from different cultures or when Requirements Engineers and
+         developers are rooted in a different culture to the system's users.
+     Environmental: when specifying cyber-physical systems, environmental conditions
+         such as temperature, humidity, radiation, or vibration may have to be considered as
+         constraints; energy consumption and heat dissipation may constitute further
+         constraints.
+     Physical: when a system comprises physical components or interacts with them, the
+         system becomes constrained by the laws of physics and the properties of materials
+         used for the physical components.
+     Furthermore, particular solutions or restrictions demanded by important stakeholders
+         also constitute constraints.
+
+Finally, requirements can only be understood in context (see Principle 4 in Chapter 2).
+Consequently, a further aspect has to be considered, which we call context and boundary.
+
+The context and boundary aspect covers domain requirements and domain assumptions in
+the context of the system, as well as the external actors that the system interacts with and
+the external interfaces between the system and its environment at the system boundary.
+
+There are many interrelationships and dependencies between the aspects mentioned above.
+For example, a request issued by a user (context) may be received by the system via an
+external interface (boundary), trigger a state transition of the system (state and behavior),
+which initiates an action (function) followed by another action (flow) that requires data with
+some given structure (structure and data) to provide a result to the user (context) within a
+given time interval (quality).
+
+Some work products focus on a specific aspect and abstract from the other aspects. This is
+particularly the case for requirements models (Section 3.4). Other work products, such as a
+system requirements specification, cover all these aspects. When different aspects are
+documented in separate work products or in separate chapters of the same work product,
+these work products or chapters must be kept consistent with each other.
+
+    Many different aspects need to be considered when documenting requirements, in particular,
+    functionality (structure and data, function and flow, state and behavior), quality, constraints,
+    and surrounding context (context and boundary).
+
+Foundation Level | Handbook | © IREB  38 | 160
+3.1.5 General Documentation Guidelines
+
+Independently of the techniques used, there are some general guidelines that should be
+followed when creating RE work products:
+
+     Select a work product type that fits the intended purpose.
+     Avoid redundancy by referencing content instead of repeating the same content
+
+         again.
+     Avoid inconsistencies between work products, particularly when they cover different
+
+         aspects.
+     Use terms consistently, as defined in the glossary.
+     Structure work products appropriately--for example, by using standard structures.
+
+3.1.6 Work Product Planning
+
+Each project setting and each domain is different, so the set of resulting work products must
+be defined for each endeavor. The parties involved, particularly the Requirements Engineers,
+stakeholders, and project/product owners or managers need to agree upon the following
+issues:
+
+     In which work products shall the requirements be recorded and for what purpose (see
+         Table 3.1)?
+
+     Which abstraction levels need to be considered (Section 3.1.2)?
+     Up to which level of detail must requirements be documented at each abstraction
+
+         level (Section 03.1.3)?
+     How shall the requirements be represented in these work products (for example,
+
+         natural-language-based or model-based, see below) and which notation(s) shall be
+         used?
+
+Requirements Engineers should define the RE work products to be used at an early stage in a
+project. Such early definition:
+
+     Helps in the planning of efforts and resources
+     Ensures that appropriate notations are used
+     Ensures that all results are recorded in the right work products
+     Ensures that no major reshuffling of information and "final editing" is needed
+     Helps to avoid redundancy, resulting in less work and easier maintainability
+
+3.2 Natural-Language-Based Work Products
+
+Natural language, in both spoken and written form, has always been a core means for
+communicating requirements for systems. Using natural language to write RE work products
+has many advantages. In particular, natural language is extremely expressive and flexible,
+which means that almost any conceivable requirement in any aspect can be expressed in
+natural language. Furthermore, natural language is used in everyday life and is taught at
+
+Foundation Level | Handbook | © IREB  39 | 160
+school, so no specific training is required to read and understand requirements written in
+natural language.
+
+Human evolution has shaped natural language as a means for spoken communication
+between directly interacting people, where misunderstandings and missing information can
+be detected and corrected rapidly. Hence, natural language is not optimized for precise,
+unambiguous, and comprehensive communication by means of written documents. This
+constitutes a major problem when writing technical documentation (such as requirements) in
+natural language. In contrast to communication in spoken natural language, where the
+communication is contextualized and interactive with immediate feedback, there is no
+natural means for rapidly detecting and correcting ambiguities, omissions, and
+inconsistencies in texts written in natural language. On the contrary, finding such
+ambiguities, omissions, and inconsistencies in written texts is difficult and expensive,
+particularly for work products that contain a large amount of natural language text.
+
+The problem can be mitigated to some extent by writing technical documentation
+consciously, following proven rules and avoiding known pitfalls.
+
+When writing requirements in natural language, Requirements Engineers can avoid many
+potential misunderstandings by applying some simple rules:
+
+     Write short and well-structured sentences. The rule of thumb is to express a single
+         requirement in one sentence in natural language. To achieve a good structure,
+         Requirements Engineers should use phrase templates (Section 3.3).
+
+     Create well-structured work products. Besides writing well-structured sentences (see
+         above), work products written in natural language should also be well-structured as a
+         whole. A proven way to do this is by using a hierarchical structure of parts, chapters,
+         sections, and subsections, as is usually done in technical books. Document templates
+         (Section 3.3) help you to achieve a good structure.
+
+     Define and consistently use a uniform terminology. Creating and using a glossary
+         (Section 3.5) is the core means for avoiding misunderstandings and inconsistencies
+         about terminology.
+
+     Avoid using vague or ambiguous terms and phrases.
+     Know and avoid the pitfalls of technical writing (see below).
+
+When writing technical documents in natural language, there are some well-known pitfalls
+that should be avoided or things that need to be used with care (see, for example,
+[GoRu2003]).
+
+Requirements Engineers should avoid writing requirements that contain the following:
+
+     Incomplete descriptions: Verbs in natural language typically come with a set of
+         placeholders for nouns or pronouns. For example, the verb "give" has three
+         placeholders for who gives what to whom. When writing a requirement in natural
+         language, all placeholders of the verb used should be filled.
+
+     Unspecific nouns: Using nouns such as "the data" or "the user" leaves too much room
+         for different interpretations by different stakeholders or developers. They should be
+
+Foundation Level | Handbook | © IREB  40 | 160
+         replaced by more specific nouns or be made more specific by adding adjectives or
+         assigning them a well-defined type.
+     Incomplete conditions: When describing what shall be done, many people focus on
+         the normal case, omitting exceptional cases. In technical writing, this is a trap to
+         avoid: when something happens only if certain conditions are true, such conditions
+         shall be stated, providing both then and else clauses.
+     Incomplete comparisons: In spoken communication, people tend to use
+         comparatives (for example, "the new video app is much better") without saying what
+         they are comparing to, typically assuming that this is clear from the context. In
+         technical writing, comparisons should include a reference object, for example, "faster
+         than 0.1 ms".
+
+There are some further things that Requirements Engineers need to use with care, as they
+constitute potential pitfalls:
+
+     Passive voice: Sentences in passive voice have no acting subject. If a requirement is
+         stated in the passive voice, this may hide who is responsible for the action described
+         in the requirement, leading to an incomplete description.
+
+     Universal quantifiers: Universal quantifiers are words such as all, always, or never,
+         which are used to make statements that are universally true. In technical systems,
+         however, such universal properties are rare. Whenever Requirements Engineers use a
+         universal quantifier, they need to reflect on whether they are stating a truly universal
+         property or whether they are instead specifying a general rule that has exceptions
+         (which they also need to specify). They should apply the same caution when using
+         "either-or" clauses, which, by their semantics, exclude any further exceptional cases.
+
+     Nominalizations: When a noun is derived from a verb (for example, "authentication"
+         from "to authenticate"), linguists call this a nominalization. When specifying
+         requirements, Requirements Engineers need to handle nominalizations with care
+         because a nominalization may hide unspecified requirements. For example, the
+         requirement "Only after successful authentication, the system shall provide a user
+         access to (...)" implies that a procedure for authenticating users exists. When writing
+         such a requirement, therefore, the Requirements Engineer must check whether there
+         are also requirements about the procedure for authenticating legitimate users.
+
+    Natural language is a very powerful means for writing requirements. To mitigate the inherent
+    disadvantages of using natural language for technical documentation, Requirements Engineers
+    should follow proven writing rules and avoid well-known pitfalls.
+
+3.3 Template-Based Work Products
+
+As mentioned in Section 3.2 above, using templates is a proven means for writing good, well-
+structured work products in natural language and thus mitigating some of the weaknesses of
+natural language for technical writing. A template is a kind of ready-made blueprint for the
+syntactic structure of a work product. When using natural language in RE, we distinguish
+
+Foundation Level | Handbook | © IREB  41 | 160
+between three classes of templates: phrase templates, form templates, and document
+templates.
+
+3.3.1 Phrase Templates
+
+   Definition 3.2. Phrase template:
+   A template for the syntactic structure of a phrase that expresses
+   an individual requirement or a user story in natural language.
+
+A phrase template provides a skeleton structure with placeholders, in which Requirements
+Engineers fill in the placeholders in order to get well-structured, uniform sentences that
+express the requirements.
+
+    Using phrase templates is a best practice when writing individual requirements in natural
+    language and when writing user stories.
+
+3.3.1.1 Phrase Templates for Individual Requirements
+
+Various phrase templates for writing individual requirements have been defined, for
+example, in [ISO29148], [MWHN2009], and [Rupp2020]. The standard ISO/IEC/IEEE 29148
+[ISO29148] provides a single, uniform template for individual requirements as follows:
+
+        [<Condition>] <Subject> <Action> <Objects> [<Restriction>].
+
+    Example: When a valid card is sensed, the system shall display the "Enter your PIN" message on
+    the dialog screen within 200 ms.
+
+When formulating an action with this template, the following conventions about the use of
+auxiliary verbs are frequently used in practice:
+
+     Shall denotes a mandatory requirement.
+     Should denotes a requirement that is not mandatory but strongly desired.
+     May denotes a suggestion.
+Will (or using a verb in the present tense without one of the auxiliary verbs mentioned above)
+denotes a factual statement that is not considered as a requirement.
+When there are no agreed meanings for auxiliary verbs in a project, or when in doubt,
+definitions such as the ones given above should be made part of a requirements
+specification.
+
+Foundation Level | Handbook | © IREB  42 | 160
+EARS (Easy Approach to Requirements Syntax) [MWHN2009] provides a set of phrase
+templates that are adapted to different situations as described below.
+Ubiquitous requirements (must always hold):
+
+        The <system name> shall <system response>.
+
+Event-driven requirements (triggered by an external event):
+
+        WHEN <optional preconditions> <trigger> the <system name>
+        shall <system response>.
+
+Unwanted behavior (describing situations to be avoided):
+
+        IF <optional preconditions> <trigger>, THEN the <system name>
+        shall <system response>.
+
+    Note: Although the unwanted behavior template is similar to the event-driven one, Mavin et al.
+    provide a separate template for the latter, arguing that unwanted behavior (primarily due to
+    unexpected events in the context, such as failures, attacks, or things that nobody has thought
+    of), is a major source of omissions in RE.
+
+State-driven requirements (apply only in certain states):
+
+        WHILE <in a specific state> the <system name> shall <system response>.
+
+Optional features (applicable only if some feature is included in the system):
+
+        WHERE <feature is included> the <system name> shall <system response>.
+
+In practice, sentences that combine the keywords WHEN, WHILE, and WHERE may be
+needed to express complex requirements.
+EARS has been designed primarily for the specification of cyber-physical systems. However,
+it can also be adapted for other types of systems.
+
+Foundation Level | Handbook | © IREB  43 | 160
+3.3.1.2 Phrase Templates for User Stories
+
+The classic phrase template for writing user stories was introduced by Cohn [Cohn2004]:
+
+        As a <role> I want <requirement> so that <benefit>.
+
+    Example: "As a line manager, I want to make ad hoc inquiries to the accounting system so that I
+    can do financial planning for my department."
+
+While Cohn has designated the <benefit> part of the template as optional, it is standard
+practice nowadays to specify a benefit for every user story.
+Every user story should be accompanied by a set of acceptance criteria--that is, criteria that
+the implementation of the user story must satisfy in order to be accepted by the
+stakeholders. Acceptance criteria make a user story more concrete and less ambiguous.
+This helps to avoid implementation errors due to misunderstandings.
+
+3.3.2 Form Templates
+
+   Definition 3.3. Form template:
+   A template providing a form with predefined fields to be filled in.
+
+Form templates are used to structure work products of medium size such as use cases.
+Cockburn [Cock2001] introduced a popular form template for use cases. [Laue2002]
+proposed a template for task descriptions.
+
+Table 3.2 shows a simple form template for use cases. Each flow step may be subdivided
+into an action by an actor and the response by the system.
+
+Foundation Level | Handbook | © IREB  44 | 160
+Table 3.2 A simple form template for writing use cases
+
+Name                   < A short active verb phrase>
+
+Precondition           <Condition(s) that must hold when the execution of the use case is
+                       triggered>
+
+Success end condition  <State upon successful completion of use case>
+
+Failed end condition   <State upon failed execution of use case>
+
+Primary actor          <Actor name>
+
+Other actors           <List of other actors involved, if any>
+
+Trigger                <Event that initiates the execution of the use case>
+
+Normal flow            <Description of the main success scenario in a sequence of steps:
+                               <step 1> <action 1>
+                               <step 2> <action 2>
+                               ...
+                               <step n> <action n> ... >
+
+Alternate flows        <Description of alternative or exceptional steps, with references to
+                       the corresponding steps in the normal flow>
+
+Extensions             <Extensions to the normal flow (if there are any), with references to
+                       the extended steps in the normal flow>
+
+Related information    <Optional field for further information, such as performance,
+                       frequency, relationship to other use cases, etc.>
+
+Form templates are also useful for writing quality requirements in a measurable form
+[Gilb1988].Table 3.3 provides a simple form template for measurable quality requirements,
+along with an example.
+
+            Foundation Level | Handbook | © IREB                             45 | 160
+Table 3.3 A form template for specifying measurable quality requirements
+
+Template                            Example
+
+ID        <Number of requirement> R137.2
+
+Goal      <Qualitatively stated goal> Confirm room reservations immediately
+
+Scale     <Scale for measuring the  Elapsed time in seconds (ratio scale)
+Meter     requirement>
+
+Minimum   <Procedure for measuring  Timestamping the moments when the user hits
+OK range  the requirement>          the "Reserve" button and when the app has
+Desired                             displayed the confirmation. Measuring the time
+                                    difference.
+
+          <Minimum acceptable       Less than 5 s in at least 95% of all cases
+          quality to be achieved>
+
+          <Value range that is OK and Between 0.5 and 3 s in more than 98% of all
+
+          is aimed at>              cases
+
+          <Quality achieved in the  Less than 0.5 s in 100% of all cases
+          best possible case>
+
+3.3.3 Document Templates
+
+   Definition 3.4. Document template:
+   A template providing a predefined skeleton structure for a
+   document.
+
+Document templates help to systematically structure requirements documents--for
+example, a system requirements specification. RE document templates may be found in
+standards, for example in [ISO29148]. The Volere template by Robertson and Robertson
+[RoRo2012], [Vole2026] is also popular in practice. When a requirements specification is
+included in the set of work products that a customer has ordered and will pay for, that
+customer may prescribe the use of document templates supplied by the customer. In Figure
+3.1, we show an example of a simple document template for a system requirements
+specification.
+
+          Foundation Level | Handbook | © IREB                                     46 | 160
+3.3.4 Advantages and Disadvantages
+
+Using templates when writing RE work products in natural language has major advantages.
+Templates provide a clear, re-usable structure for work products, make them look uniform,
+and thus improve the readability of the work products. Templates also help you to capture
+the most relevant information and make fewer errors of omission. On the other hand, there is
+a potential pitfall when Requirements Engineers use templates mechanically, focusing on the
+syntactic structure rather than on content, neglecting everything that does not fit the
+template.
+
+Part  Sections
+
+Part I: Introduction
+
+      System purpose
+      Scope of system development
+      Stakeholders
+
+Part II: System overview
+
+      System vision and goals
+      System context and boundary
+      Overall system structure
+      User characteristics
+
+Part III: System requirements
+
+                      Organized hierarchically according to system structure, using a hierarchical
+                      numbering scheme for requirements.
+                      Per subsystem/component:
+                       Functional requirements (structure and data, function and flow, state and
+
+                            behavior)
+                       Quality requirements
+                       Constraints
+                       Interfaces
+
+References
+
+                      Glossary (if not managed as a work product of its own)
+
+Appendices
+
+                      Assumptions and dependencies
+
+                          Figure 3.1 A simple system requirements specification template
+
+      Foundation Level | Handbook | © IREB  47 | 160
+

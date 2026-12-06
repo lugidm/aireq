@@ -1,0 +1,193 @@
+5 Use Cases for AI in RE
+
+Level:     L2
+Duration:
+Goal:      2.5 hours
+
+Terms:     Candidates can explain how AI tools can support RE activities, describe their
+           limitations, and clarify the need to validate AI-generated outputs.
+
+           Elicitation, documentation, validation, management, exploration, transcription,
+           extraction, system context, formulation, transformation, semantic accuracy,
+           quality criteria
+
+Educational objectives
+
+EO 5.1     Name typical use cases for AI in eliciting, documenting, validating, and managing
+EO 5.2     requirements. (L1)
+           Explain the importance of human curation of AI outputs in RE and describe the
+           Requirements Engineer's role in ensuring valid results. (L2)
+
+The advent of AI technologies presents new opportunities to support Requirements
+Engineers in their core activities. However, it is crucial to understand that AI serves as a
+supportive tool rather than as a replacement for human expertise and judgment in RE work.
+
+AI technologies can assist Requirements Engineers across the four core RE activities:
+elicitation, documentation, validation, and requirements management [IREB2024]. They
+offer the potential to accelerate tasks, broaden perspectives, and enhance consistency
+checks. This chapter explores illustrative use cases for each activity, while also underscoring
+that AI-generated outputs must undergo careful human review. Ultimately, the
+Requirements Engineer remains accountable for ensuring that such outputs are purposeful,
+methodologically sound, and aligned with project goals and quality standards.
+
+The proper application of AI in RE demands a thorough understanding of both the
+capabilities and limitations of these technologies. Requirements Engineers must develop the
+competence to critically assess AI outputs, recognizing where they add value but also where
+they may introduce risks or inaccuracies. When working practically with AI tools, all
+principles, practices, and quality criteria established in the preceding chapters of this
+document remain fully applicable and must be carefully considered. For comprehensive
+information on fundamental RE concepts and practices, consult the CPRE Foundation Level
+syllabus [IREB2024] and the accompanying handbook [GleA2024].
+
+Note that you may find additional practical examples on implementing AI support in RE
+practices in the #AIREB Special Interest Group booklet [IREB2025] and the AI4RE Prompt
+Guide [IREB2026].
+
+5.1 Elicitation
+
+Elicitation is at the heart of RE. It involves gathering, interpreting, and structuring information
+from sources like stakeholders, documents, and systems to understand what a system must
+achieve. This process is not limited to asking questions: it requires active listening, contextual
+understanding, and the ability to translate informal input into formal, actionable
+requirements.
+
+           AI4RE | Syllabus and study guide | ©IREB  25 | 42
+There are three areas within elicitation where AI can provide effective support:
+
+     Exploration: Before requirements can be elicited, Requirements Engineers must first
+         understand the domain, goals, stakeholders, and constraints. AI tools can support this
+         by summarizing domain knowledge, identifying stakeholder groups, and helping
+         prepare structured interview guides and workshops. This initial exploration ensures
+         that elicitation efforts are well-informed and focused.
+
+     Transcription: Stakeholder interviews and workshops generate rich, qualitative data
+         that must be captured accurately. AI-assisted transcription converts spoken
+         dialogue and visual artifacts into structured, searchable formats while reducing
+         manual effort and improving traceability. This helps to ensure that valuable insights
+         are recorded and accessible for further analysis.
+
+     Extraction: Once stakeholder input is documented, the next step is to extract clear
+         and actionable requirements. AI can assist by identifying and categorizing functional
+         requirements, quality attributes, and constraints from raw input such as meeting
+         notes, emails, or transcripts. Grouping these requirements by topic or feature area
+         further helps in clarifying priorities and dependencies.
+
+Together, these activities constitute a comprehensive approach to elicitation, combining
+human expertise with AI support to enhance efficiency, coverage, and quality.
+
+5.1.1 Exploring new domains
+
+The exploratory phase of RE establishes the foundation for all subsequent RE activities by
+developing a comprehensive understanding of the domain, stakeholders, and operational
+context before formal requirements elicitation begins. AI can accelerate this critical phase
+by supporting research activities, broadening analytical perspectives, and structuring
+stakeholder engagement approaches, though their outputs serve only as starting points and
+require validation through human expertise and direct stakeholder interaction.
+
+AI can summarize internal documentation and publicly available sources to provide domain
+overviews encompassing goals, terminology, challenges, and regulatory contexts, while also
+analyzing organizational structures for potential stakeholder groups that might otherwise be
+overlooked. It can generate structured interview guides with open-ended questions tailored
+for exploratory conversations and assist in organizing requirements workshops by
+identifying key topics, stakeholder roles, and potential areas of conflict or alignment. These
+capabilities demonstrate how AI can enhance Requirements Engineers' exploratory work by
+improving research efficiency and stakeholder coverage. Yet the true value depends on
+using these tools as catalysts for deeper inquiry, rather than as substitutes for the critical
+thinking and stakeholder engagement that are essential to establishing a shared
+understanding (CPRE Principle 3, [IREB2024]).
+
+AI4RE | Syllabus and study guide | ©IREB  26 | 42
+Identification of system context
+AI can significantly improve the identification of the system context elements described in
+the CPRE Foundation Level Syllabus (CPRE Principle 4, [IREB2024] and [GleA2024]). Where
+artifacts like stakeholder lists, system landscape diagrams, process descriptions, or org
+charts are available, AI can extract the relevant information and classify this according to
+the five core aspects (stakeholders, documents, systems, processes, and events), as well as
+revealing relationships and dependencies across sources. This supports Requirements
+Engineers in forming a comprehensive view of system and context boundaries and reduces
+the risk of missing critical elements.
+
+Alternatively, AI can generate structured question lists and checklists specifically designed
+to elicit information from stakeholders about each of the five system context aspects. These
+AI-generated instruments can serve as comprehensive elicitation tools during stakeholder
+interviews or workshops, ensuring systematic coverage of all context dimensions. The AI can
+tailor questions for specific domains or system types, incorporating best practices from
+requirements elicitation techniques (see chapter 4.2 in [GleA2024]) while maintaining
+consistency with established quality criteria for work products (see chapter 3.8 in
+[GleA2024]).
+
+Establishing a shared understanding
+The establishment of a shared understanding (CPRE Principle 3, [IREB2024]) fundamentally
+depends on the consistent use of terminology among all project participants. Glossaries (see
+chapter 3.5 in [GleA2024]) serve as central collections of definitions that mitigate the risk of
+misinterpretation and ensure that stakeholders, Requirements Engineers, and developers
+operate with the same conceptual foundation. AI can significantly accelerate the creation
+and maintenance of comprehensive glossaries by analyzing existing project documentation,
+stakeholder communications, and domain-specific materials to identify terms that require
+definition. AI can detect inconsistent usage of terminology across different documents, flag
+potential homonyms (same terms used for different concepts), and suggest synonyms that
+should be standardized. Additionally, AI can propose initial definitions based on contextual
+analysis of how terms are used within the project environment, providing Requirements
+Engineers with a solid starting point for glossary development.
+
+5.1.2 Transcribing communication with stakeholders
+
+Effective stakeholder communication forms the foundation of successful RE. Yet capturing
+and preserving insights from interviews and workshops can be a challenge if valuable
+information emerges in informal, unstructured formats. The conversion of spoken dialogue
+and visual artifacts into structured, editable documentation helps ensure that critical insights
+are retained and available for analysis, validation, and integration into formal RE processes.
+This supports traceability and team alignment, which are essential for a project's success.
+
+AI-based transcription tools can significantly enhance this conversion process by generating
+transcripts from stakeholder interview recordings, cleaning raw text, and summarizing key
+discussion points.
+
+AI4RE | Syllabus and study guide | ©IREB  27 | 42
+This can accelerate the transition from conversation to formal requirements documentation.
+For collaborative workshops, AI can transcribe whiteboard content, sticky notes, and
+sketches into structured formats that facilitate sharing and collaborative refinement,
+particularly valuable in agile or distributed development environments. These capabilities
+support the creation of transparent and traceable requirements and reduce manual
+documentation effort. At the same time, AI-generated outputs must be carefully reviewed
+and refined by Requirements Engineers to ensure accuracy, completeness, and alignment
+with stakeholder intentions and project objectives.
+
+Processing stakeholder interviews and audio recordings
+Generative AI [FHJZ2024] can substantially enhance the efficiency of requirements
+elicitation through automated transcription of stakeholder interviews, transforming audio
+recordings into structured text that facilitates systematic analysis and documentation. This
+capability enables Requirements Engineers to focus entirely on the interview dynamics and
+stakeholder engagement during elicitation sessions (see chapter 4.2 in [GleA2024]), rather
+than dividing attention between active listening and note-taking. AI transcription services
+can identify different speakers, timestamp conversations, and even highlight potential
+requirements statements or key terminology that may warrant inclusion in project glossaries
+(see chapter 3.5 in [GleA2024]).
+
+Analyzing transcribed interviews
+Furthermore, AI can analyze transcribed interviews to extract preliminary requirements,
+identify stakeholder concerns, and suggest follow-up questions that align with systematic
+elicitation techniques, such as the questioning methods or collaboration techniques outlined
+in [GleA2024] and chapter 4.2.
+
+5.1.3 Extracting requirements across sources
+
+Analyzing emails, chats, meeting minutes, and collaboration threads
+AI can systematically analyze emails, chats, meeting minutes, and collaboration threads to
+surface requirements-relevant content often missed in such informal channels. This
+automated extraction strengthens requirement source identification (see chapter 4.1 in
+[GleA2024]) by capturing implicit requirements, stakeholder concerns, and contextual cues
+from ongoing communications. AI can classify items by type (functional requirements,
+quality requirements, and constraints), detect conflicts between formal and informal
+statements, and flag inconsistencies with official documents. This is especially valuable in
+agile settings, where requirements evolve through continuous stakeholder interaction and
+informal feedback.
+
+Analyzing existing documents and cross-referencing requirements
+Furthermore, generative AI [FHJZ2024] can systematically analyze existing documents
+from various sources (see chapter 4.1 in [GleA2024]), including business process
+documentation, regulatory documents, legacy system specifications, and market analysis
+reports.
+
+AI4RE | Syllabus and study guide | ©IREB  28 | 42
+

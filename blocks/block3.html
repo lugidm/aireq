@@ -60,30 +60,46 @@
   .ex { background:var(--card2); border:1px dashed var(--line); border-radius:10px;
         padding:10px 14px; margin:12px 0; font-size:.92rem; }
   .ex b { color:var(--acc2); }
-  /* quiz */
-  #scorebar { position:sticky; top:0; z-index:5; background:var(--card2); border:1px solid var(--line);
-              border-radius:10px; padding:10px 16px; margin-bottom:14px; font-weight:600; }
+  /* quiz (standard across all block pages) */
+  #quiz { margin-top:10px; }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--card2); border:1px solid var(--line);
+              border-radius:10px; padding:8px 14px; margin:10px 0 18px; font-weight:700; }
   .q { background:var(--card); border:1px solid var(--line); border-radius:12px;
-       padding:16px 18px; margin-bottom:14px; }
-  .q h4 { margin:0 0 10px; font-size:.98rem; }
-  .q .kind { font-size:.7rem; color:var(--mut); text-transform:uppercase; letter-spacing:.08em;
-             border:1px solid var(--line); border-radius:999px; padding:1px 8px; margin-right:8px; }
-  .opt { display:block; width:100%; text-align:left; margin:6px 0; padding:9px 12px;
+       padding:16px 18px; margin:0 0 16px; }
+  .q .qtext { font-weight:600; margin:0 0 10px; }
+  .q .qtext .qn { color:var(--acc); margin-right:8px; }
+  .opt { display:block; width:100%; text-align:left; margin:6px 0; padding:9px 12px; cursor:pointer;
          background:var(--card2); color:var(--ink); border:1px solid var(--line); border-radius:8px;
-         cursor:pointer; font-size:.92rem; }
+         font-size:.92rem; }
   .opt:hover:not(:disabled) { border-color:var(--acc); }
   .opt:disabled { cursor:default; opacity:.85; }
-  .opt.correct { border-color:var(--acc2); background:rgba(56,201,142,.14); }
-  .opt.wrong   { border-color:var(--bad);  background:rgba(232,106,106,.14); }
-  .explain { display:none; margin-top:10px; background:#0b1120; border-radius:8px;
-             padding:10px 12px; font-size:.88rem; color:var(--mut); }
-  .explain.show { display:block; }
-  .explain b { color:var(--ink); }
+  .opt.correct { border-color:var(--acc2); background:rgba(56,201,142,.15); color:var(--acc2); font-weight:600; }
+  .opt.wrong { border-color:var(--bad); background:rgba(224,95,106,.15); color:var(--bad); }
+  .why { display:none; margin-top:10px; padding:10px 12px; border-radius:8px; font-size:.88rem;
+         background:#0b1120; border:1px solid var(--line); color:var(--mut); }
+  .why.show { display:block; }
+  .why b { color:var(--ink); }
   footer { margin-top:40px; color:var(--mut); font-size:.82rem; text-align:center; }
+  /* page navigation (standard across all block pages) */
+  .pagenav { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 18px; }
+  .pagenav .pn-spacer { flex:1; }
+  .pagenav .pn { font-size:.82rem; padding:5px 14px; border-radius:999px; border:1px solid var(--line);
+                  background:var(--card); color:var(--mut); text-decoration:none; white-space:nowrap; }
+  a.pn:hover { border-color:var(--acc); color:var(--ink); }
+  .pn.here { border-color:var(--acc); color:var(--acc); font-weight:600; }
+  .pn.disabled { opacity:.45; }
+  footer .pagenav { justify-content:center; margin:0 0 10px; }
 </style>
 </head>
 <body>
 <main>
+  <nav class="pagenav">
+    <a class="pn" href="../index.html">← Index</a>
+    <span class="pn-spacer"></span>
+    <a class="pn" href="block2.html">← Block 2</a>
+    <span class="pn here">Block 3</span>
+    <a class="pn" href="block4.html">Block 4 →</a>
+  </nav>
   <header class="hero">
     <h1>Block 3 — Model-Based Documentation of Requirements</h1>
     <p class="sub">UML use case diagrams &amp; use case specifications · UML activity diagrams (swimlanes, decisions, fork/join) · UML class diagrams · data-flow diagrams (Level&nbsp;0/1, interface balancing) — illustrated with the SkillMatch AI candidate-screening platform.</p>
@@ -224,23 +240,24 @@ flowchart TB
     <figure>
       <div class="mermaid">
 %%{init: {'themeVariables': {'fontSize': '12px'}}}%%
-useCaseDiagram
-  actor "Candidate" as CAND
-  actor "HR Specialist" as HR
-  actor "ATS" as ATS
-  rectangle "SkillMatch AI" {
-    usecase "Submit CV" as UC1
-    usecase "Screen Candidate" as UC2
-    usecase "Rank Candidates" as UC3
-    usecase "Generate Screening Report" as UC4
-  }
+flowchart LR
+  CAND["Candidate (actor)"]
+  HR["HR Specialist (actor)"]
+  ATS["ATS (actor)"]
+  subgraph SYS["SkillMatch AI — system boundary"]
+    direction TB
+    UC1(("Submit CV"))
+    UC2(("Screen Candidate"))
+    UC3(("Rank Candidates"))
+    UC4(("Generate Screening Report"))
+  end
   CAND --> UC1
   HR --> UC2
   HR --> UC3
   HR --> UC4
   ATS --> UC4
       </div>
-      <figcaption>Context view with a use case diagram for SkillMatch AI: actors outside the system boundary, use cases inside, plain associations connecting them (associations show no direction and no data flow).</figcaption>
+      <figcaption>Context view with a use case diagram for SkillMatch AI: actors (rectangles) outside the system boundary, use cases (circles) inside it, plain associations connecting them (associations show no direction and no data flow).</figcaption>
     </figure>
 
     <h3>Finding and sizing use cases</h3>
@@ -282,21 +299,22 @@ useCaseDiagram
     <figure>
       <div class="mermaid">
 %%{init: {'themeVariables': {'fontSize': '12px'}}}%%
-useCaseDiagram
-  actor "HR Specialist" as HR
-  actor "E-mail Service" as MAIL
-  rectangle "SkillMatch AI" {
-    usecase "Screen Candidate (UC-03)" as SCR
-    usecase "Write Audit Log" as AUD
-    usecase "Send Error Report" as ERR
-    usecase "Send Shortlist" as SL
-  }
+flowchart LR
+  HR["HR Specialist (actor)"]
+  MAIL["E-mail Service (actor)"]
+  subgraph SYS["SkillMatch AI — system boundary"]
+    direction TB
+    SCR(("Screen Candidate (UC-03)"))
+    AUD(("Write Audit Log"))
+    ERR(("Send Error Report"))
+    SL(("Send Shortlist"))
+  end
   HR --> SCR
   MAIL --> SL
-  SCR ..> AUD : «include»
-  ERR ..> SCR : «extend» [scoring service unavailable]
+  SCR -. "«include»" .-> AUD
+  ERR -. "«extend» [scoring service unavailable]" .-> SCR
       </div>
-      <figcaption>The UC-03 specification as a use case diagram: the HR Specialist runs <i>Screen Candidate</i>, which always «include»s <i>Write Audit Log</i> (dashed arrow base → included); <i>Send Error Report</i> «extend»s it only [scoring service unavailable] (dashed arrow extension → base); the shortlist alternative goes out via the E-mail Service (<i>Send Shortlist</i>).</figcaption>
+      <figcaption>The UC-03 specification as a use case diagram: the HR Specialist runs <i>Screen Candidate</i>, which always «include»s <i>Write Audit Log</i> (dashed arrow base → included); <i>Send Error Report</i> «extend»s it only [scoring service unavailable] (dashed arrow extension → base, with the condition at the extension point); the shortlist alternative goes out via the E-mail Service (<i>Send Shortlist</i>).</figcaption>
     </figure>
   </section>
 
@@ -453,144 +471,169 @@ flowchart TB
     </ul>
   </section>
 
-  <section id="quiz-section">
-    <h2>Quiz — check yourself (16 questions)</h2>
-    <div id="scorebar">Score: 0 / 16 · answered 0 / 16</div>
-    <div id="quiz"></div>
-  </section>
+  <h2 id="quizhead">Quiz — check yourself</h2>
+  <p class="sub">Click an answer: you get instant feedback and an explanation. Score is shown above the questions.</p>
+  <div class="scorebar" id="scorebar">Score: 0 / 0</div>
+  <div id="quiz"></div>
 
-  <footer>AIREQ WS2026 · Block 3 exam-prep page · self-contained, no external resources</footer>
+  <footer>
+  <nav class="pagenav">
+    <a class="pn" href="../index.html">← Index</a>
+    <span class="pn-spacer"></span>
+    <a class="pn" href="block2.html">← Block 2</a>
+    <span class="pn here">Block 3</span>
+    <a class="pn" href="block4.html">Block 4 →</a>
+  </nav>
+    <p>AIREQ WS2026 · Block 3 study page · knowledge first, quiz last</p>
+  </footer>
 </main>
 
 <div id="lightbox"><img id="lightbox-img" src="" alt=""></div>
 
 <script src="../assets/vendor/mermaid.min.js"></script>
-<script>mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });</script>
+<script>
+mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'loose' });
+// Render each diagram individually: one broken block must not prevent the others from rendering.
+document.querySelectorAll('.mermaid').forEach(function (el, i) {
+  mermaid.render('mmd-' + i, el.textContent).then(function (out) {
+    el.innerHTML = out.svg;
+  }).catch(function (err) {
+    el.innerHTML = '<pre style="color:#e86a6a;white-space:pre-wrap">Diagram could not be rendered: ' +
+      String(err && err.message || err).replace(/</g, '&lt;') + '</pre>';
+  });
+});
+</script>
 
 <script>
 const QUESTIONS = [
-  { type:"mc", q:"Which sentence is the exact definition of a model in requirements engineering?",
+  { type:'mc', q:"Which sentence is the exact definition of a model in requirements engineering?",
     options:["A model is an abstract representation of an existing part of reality or a part of reality to be created.",
              "A model is a diagram that replaces all textual requirements.",
              "A model is a formal proof that the system behaves correctly.",
              "A model is an executable prototype of the user interface."],
-    answer:0,
-    explain:"Verbatim definition (see “Why model requirements at all?”). A diagram is only the diagrammatic representation of a model; models reduce reality to its essence for a specific purpose — they do not replace text or prove correctness." },
-  { type:"tf", q:"A well-made diagram is always self-explanatory and never needs a legend, examples, or accompanying natural language.",
-    answer:false,
-    explain:"False. A model is not self-explanatory — it needs extra information (legend, examples, scenarios), and requirements models should always be accompanied by natural language, especially for quality requirements and constraints, which models can barely express (see “Advantages and limitations”)." },
-  { type:"mc", q:"In a modeling language, what is the difference between syntax and semantics?",
+    a:0,
+    why:"Verbatim definition (see “Why model requirements at all?”). A diagram is only the diagrammatic representation of a model; models reduce reality to its essence for a specific purpose — they do not replace text or prove correctness." },
+  { type:'tf', q:"A well-made diagram is always self-explanatory and never needs a legend, examples, or accompanying natural language.",
+    a:false,
+    why:"False. A model is not self-explanatory — it needs extra information (legend, examples, scenarios), and requirements models should always be accompanied by natural language, especially for quality requirements and constraints, which models can barely express (see “Advantages and limitations”)." },
+  { type:'mc', q:"In a modeling language, what is the difference between syntax and semantics?",
     options:["Syntax defines the meaning of the symbols; semantics defines how they may be combined.",
              "Syntax describes which notation elements (symbols) are used and how they can be combined; semantics defines the meaning of the elements and of their combinations.",
              "Syntax and semantics are two words for the same thing.",
              "Syntax exists only in UML; other modeling languages have only semantics."],
-    answer:1,
-    explain:"See “Syntax vs. semantics”. Syntax = the grammar of notation elements; semantics = their meaning. Misunderstood semantics is the main risk of model misinterpretation." },
-  { type:"tf", q:"Models focus primarily on functional requirements; quality requirements and constraints are usually documented in natural language alongside the model.",
-    answer:true,
-    explain:"True. That is one of the known limitations of models (see the limitations column in “Advantages and limitations”). Quality requirements (performance, security, …) and constraints are typically attached as text to the model or kept in a separate work product." },
-  { type:"mc", q:"Which diagram type belongs to the structure-and-data perspective of functional requirements?",
+    a:1,
+    why:"See “Syntax vs. semantics”. Syntax = the grammar of notation elements; semantics = their meaning. Misunderstood semantics is the main risk of model misinterpretation." },
+  { type:'tf', q:"Models focus primarily on functional requirements; quality requirements and constraints are usually documented in natural language alongside the model.",
+    a:true,
+    why:"True. That is one of the known limitations of models (see the limitations column in “Advantages and limitations”). Quality requirements (performance, security, …) and constraints are typically attached as text to the model or kept in a separate work product." },
+  { type:'mc', q:"Which diagram type belongs to the structure-and-data perspective of functional requirements?",
     options:["UML activity diagram", "Data-flow diagram", "UML class diagram", "UML state machine diagram"],
-    answer:2,
-    explain:"See “The three perspectives”. Class diagrams (and ERDs) model structure and data; activity/DFD/use case diagrams model function and flow; state diagrams model state and behavior." },
-  { type:"tf", q:"In a UML use case diagram, the association line between an actor and a use case shows the direction of the data flow between them.",
-    answer:false,
-    explain:"False. The association only expresses that the actor interacts with the use case and receives its benefit — it documents no direction and no data flow. Labelled, directed data flows are the job of DFDs (see “Model elements” in the use case section)." },
-  { type:"mc", q:"Which statement about use case diagrams is correct?",
+    a:2,
+    why:"See “The three perspectives”. Class diagrams (and ERDs) model structure and data; activity/DFD/use case diagrams model function and flow; state diagrams model state and behavior." },
+  { type:'tf', q:"In a UML use case diagram, the association line between an actor and a use case shows the direction of the data flow between them.",
+    a:false,
+    why:"False. The association only expresses that the actor interacts with the use case and receives its benefit — it documents no direction and no data flow. Labelled, directed data flows are the job of DFDs (see “Model elements” in the use case section)." },
+  { type:'mc', q:"Which statement about use case diagrams is correct?",
     options:["Actors are drawn inside the system boundary so they are part of the system.",
              "A use case name should be built from a verb and a noun (e.g., “Calculate Match Score”), and actors always stay outside the system boundary.",
              "The system boundary rectangle contains the actors but not the use cases.",
              "Use cases are named after the classes of the class diagram."],
-    answer:1,
-    explain:"See “Model elements”: the boundary rectangle holds the use cases; actors are always outside. Use case names follow verb + noun so the ellipse briefly describes the offered function (e.g., in SkillMatch AI: “Screen Candidate”, “Generate Screening Report”)." },
-  { type:"mc", q:"In SkillMatch AI every screening run must write an audit log, and only if the scoring service fails an additional error report is sent. How should this be modeled in the use case diagram?",
+    a:1,
+    why:"See “Model elements”: the boundary rectangle holds the use cases; actors are always outside. Use case names follow verb + noun so the ellipse briefly describes the offered function (e.g., in SkillMatch AI: “Screen Candidate”, “Generate Screening Report”)." },
+  { type:'mc', q:"In SkillMatch AI every screening run must write an audit log, and only if the scoring service fails an additional error report is sent. How should this be modeled in the use case diagram?",
     options:["Both as «include» arrows from the main use case.",
              "Audit logging as «include» (dashed arrow from the base use case to the included sub-process); the error report as «extend» (dashed arrow from the extension to the base use case, with the condition as extension point).",
              "Both as «extend» arrows, because both are optional.",
              "With generalization arrows from both sub-processes to the main use case."],
-    answer:1,
-    explain:"See “Structuring use cases”. «include» = mandatory reused sub-process, arrow base → included. «extend» = conditional additional behavior, arrow extension → base, condition noted at the extension point. Note the arrow directions — they are opposite." },
-  { type:"mc", q:"Which set of fields must a detailed textual use case specification contain at least?",
+    a:1,
+    why:"See “Structuring use cases”. «include» = mandatory reused sub-process, arrow base → included. «extend» = conditional additional behavior, arrow extension → base, condition noted at the extension point. Note the arrow directions — they are opposite." },
+  { type:'mc', q:"Which set of fields must a detailed textual use case specification contain at least?",
     options:["Only the numbered main scenario.",
              "ID, name, trigger, preconditions and postconditions, input/output data, result, primary actor, main scenario, alternative scenarios, and exception scenarios.",
              "Only the UML class attributes of the involved objects.",
              "Only preconditions; everything else belongs into the diagram."],
-    answer:1,
-    explain:"See the specification table in the use case section. The diagram shows structure; the specification carries the detail — pre/postconditions, the step-by-step main flow, alternative flows (still successful) and exception flows (controlled error handling)." },
-  { type:"tf", q:"A Level-0 context diagram models the entire system as a single process (e.g., “0.0 SkillMatch AI System”), shows all external entities (terminators), and labels every data flow crossing the system boundary.",
-    answer:true,
-    explain:"True — see “The context diagram”. The terminators are the sources/sinks (an entity can be both); arrows are labelled with the information transferred, and irrelevant detail is omitted at this level." },
-  { type:"mc", q:"Level 0 shows the flow “CV” from the Candidate into process 0.0. What does interface balancing require at Level 1?",
+    a:1,
+    why:"See the specification table in the use case section. The diagram shows structure; the specification carries the detail — pre/postconditions, the step-by-step main flow, alternative flows (still successful) and exception flows (controlled error handling)." },
+  { type:'tf', q:"A Level-0 context diagram models the entire system as a single process (e.g., “0.0 SkillMatch AI System”), shows all external entities (terminators), and labels every data flow crossing the system boundary.",
+    a:true,
+    why:"True — see “The context diagram”. The terminators are the sources/sinks (an entity can be both); arrows are labelled with the information transferred, and irrelevant detail is omitted at this level." },
+  { type:'mc', q:"Level 0 shows the flow “CV” from the Candidate into process 0.0. What does interface balancing require at Level 1?",
     options:["Nothing — lower levels may drop boundary flows.",
              "Every external flow that crosses the boundary at Level 0 must also appear at Level 1 (names may be refined, data may be decomposed).",
              "Only outgoing flows must be balanced; incoming flows may disappear.",
              "Flows may be replaced by data stores at the lower level."],
-    answer:1,
-    explain:"Verbatim balancing rule (see the callout in the DFD section): inputs and outputs of a function at one level must be consistently present at the next lower level, starting with the context diagram. This is what keeps levels consistent — e.g., “CV” at Level 0 may become “parsed CV fields” at Level 1." },
-  { type:"mc", q:"Which Level-1 decomposition of the SkillMatch AI context diagram follows the DFD conventions?",
+    a:1,
+    why:"Verbatim balancing rule (see the callout in the DFD section): inputs and outputs of a function at one level must be consistently present at the next lower level, starting with the context diagram. This is what keeps levels consistent — e.g., “CV” at Level 0 may become “parsed CV fields” at Level 1." },
+  { type:'mc', q:"Which Level-1 decomposition of the SkillMatch AI context diagram follows the DFD conventions?",
     options:["Processes named with nouns only (e.g., “Profiles”, “Scores”), numbered 1, 2, 3.",
              "Processes numbered 1.0, 2.0, 3.0, … and named verb + noun (e.g., “1.0 Receive & Validate CV”, “3.0 Calculate Match Score”), data stores D1 Candidate Profiles, D2 Job Descriptions, D3 Audit Logs, and all Level-0 boundary flows preserved.",
              "Data stores may only appear at Level 0, never at Level 1.",
              "Processes are numbered 0.1, 0.2, 0.3 inside the context process."],
-    answer:1,
-    explain:"See “Levels of decomposition”. Level-1 processes get decimal numbers under their parent (1.0, 2.0, …) and verb + noun names; data stores are labelled D1, D2, …; and the balancing rule from the previous question applies." },
-  { type:"mc", q:"In an activity diagram, after “Calculate Match Score” a fork splits the flow into “Check Compliance Rules” and “Check Bias Metrics”, which later meet at a join. What does the join mean?",
+    a:1,
+    why:"See “Levels of decomposition”. Level-1 processes get decimal numbers under their parent (1.0, 2.0, …) and verb + noun names; data stores are labelled D1, D2, …; and the balancing rule from the previous question applies." },
+  { type:'mc', q:"In an activity diagram, after “Calculate Match Score” a fork splits the flow into “Check Compliance Rules” and “Check Bias Metrics”, which later meet at a join. What does the join mean?",
     options:["The action after the join starts as soon as the first of the two parallel actions finishes.",
              "The two branches are mutually exclusive alternatives.",
              "The action after the join executes only after all parallel branches have finished.",
              "The join restarts the fork if one branch fails."],
-    answer:2,
-    explain:"See “Notation elements” in the activity diagram section: a fork splits one flow into concurrent flows; a join synchronizes them — the outgoing action waits for ALL incoming parallel flows. Alternatives are handled by decision/merge diamonds, not by fork/join." },
-  { type:"tf", q:"In a data-flow diagram, the arrows between processes represent the sequence in which the processes are executed (control flow).",
-    answer:false,
-    explain:"False. DFD arrows are data flows: they express only causal dependency — a process can run when its inputs are available. No explicit sequence is modeled; if a sequence must be expressed, state transition diagrams supplement the DFD (see “DFD vs. activity diagram”)." },
-  { type:"mc", q:"When may a data store (e.g., D3 Audit Logs) be shown in a DFD?",
+    a:2,
+    why:"See “Notation elements” in the activity diagram section: a fork splits one flow into concurrent flows; a join synchronizes them — the outgoing action waits for ALL incoming parallel flows. Alternatives are handled by decision/merge diamonds, not by fork/join." },
+  { type:'tf', q:"In a data-flow diagram, the arrows between processes represent the sequence in which the processes are executed (control flow).",
+    a:false,
+    why:"False. DFD arrows are data flows: they express only causal dependency — a process can run when its inputs are available. No explicit sequence is modeled; if a sequence must be expressed, state transition diagrams supplement the DFD (see “DFD vs. activity diagram”)." },
+  { type:'mc', q:"When may a data store (e.g., D3 Audit Logs) be shown in a DFD?",
     options:["Only in the Level-0 context diagram.",
              "Never — data stores exist only in class diagrams.",
              "At the level where it is the interface between at least two functions; a store written and read by the same function stays hidden inside it, and from the level where it first appears every access must be repeated at all lower levels.",
              "Whenever a function needs to remember something, even if only that one function uses it."],
-    answer:2,
-    explain:"This is the data-store balancing rule (see the DFD section). It keeps diagrams clean: stores appear exactly where they mediate between functions, and their accesses are balanced across levels just like data flows." },
-  { type:"tf", q:"Swimlanes (partitions) in a UML activity diagram show which actor or system is responsible for each action.",
-    answer:true,
-    explain:"True. Swimlanes partition the diagram into lanes per responsible party — e.g., in the SkillMatch AI workflow the lanes Candidate / SkillMatch AI / HR Specialist assign “Submit CV” to the candidate and “Calculate Match Score” to the system (see the activity diagram section)." }
+    a:2,
+    why:"This is the data-store balancing rule (see the DFD section). It keeps diagrams clean: stores appear exactly where they mediate between functions, and their accesses are balanced across levels just like data flows." },
+  { type:'tf', q:"Swimlanes (partitions) in a UML activity diagram show which actor or system is responsible for each action.",
+    a:true,
+    why:"True. Swimlanes partition the diagram into lanes per responsible party — e.g., in the SkillMatch AI workflow the lanes Candidate / SkillMatch AI / HR Specialist assign “Submit CV” to the candidate and “Calculate Match Score” to the system (see the activity diagram section)." }
 ];
 
-(function renderQuiz(){
-  const quiz = document.getElementById("quiz");
-  const scorebar = document.getElementById("scorebar");
-  let answered = 0, score = 0;
-  QUESTIONS.forEach(function(item, qi){
-    const box = document.createElement("div");
-    box.className = "q";
-    const h = document.createElement("h4");
-    const kind = document.createElement("span");
-    kind.className = "kind";
-    kind.textContent = (item.type === "mc" ? "MC" : "True/False") + " · Q" + (qi+1);
-    h.appendChild(kind);
-    h.appendChild(document.createTextNode(item.q));
-    box.appendChild(h);
-    const opts = (item.type === "mc") ? item.options : ["True", "False"];
-    const correctIdx = (item.type === "mc") ? item.answer : (item.answer ? 0 : 1);
-    const btns = opts.map(function(text, oi){
-      const b = document.createElement("button");
-      b.className = "opt";
-      b.textContent = (item.type === "mc" ? String.fromCharCode(97+oi) + ") " : "") + text;
-      b.addEventListener("click", function(){
-        btns.forEach(function(x){ x.disabled = true; });
-        if (oi === correctIdx) { b.classList.add("correct"); score++; }
-        else { b.classList.add("wrong"); btns[correctIdx].classList.add("correct"); }
+(function(){
+  const quiz = document.getElementById('quiz');
+  const scorebar = document.getElementById('scorebar');
+  let answered = 0, correct = 0;
+  const total = QUESTIONS.length;
+  scorebar.textContent = 'Score: 0 / ' + total + ' (answered 0)';
+  QUESTIONS.forEach(function(Q, qi){
+    const box = document.createElement('div');
+    box.className = 'q';
+    const t = document.createElement('p');
+    t.className = 'qtext';
+    t.innerHTML = '<span class="qn">Q' + (qi+1) + '</span>' + Q.q;
+    box.appendChild(t);
+
+    const opts = Q.type === 'tf' ? ['True','False'] : Q.options;
+    const correctIdx = Q.type === 'tf' ? (Q.a ? 0 : 1) : Q.a;
+
+    opts.forEach(function(label, oi){
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.type = 'button';
+      b.textContent = label;
+      b.addEventListener('click', function(){
+        if (box.dataset.done) return;
+        box.dataset.done = '1';
         answered++;
-        scorebar.textContent = "Score: " + score + " / " + QUESTIONS.length + " · answered " + answered + " / " + QUESTIONS.length;
-        exp.classList.add("show");
+        const buttons = box.querySelectorAll('.opt');
+        buttons.forEach(function(x){ x.disabled = true; });
+        if (oi === correctIdx) { b.classList.add('correct'); correct++; }
+        else { b.classList.add('wrong'); buttons[correctIdx].classList.add('correct'); }
+        const why = document.createElement('div');
+        why.className = 'why show';
+        why.innerHTML = (oi === correctIdx ? '<b>Correct.</b> ' : '<b>Not quite.</b> ') + Q.why;
+        box.appendChild(why);
+        scorebar.textContent = 'Score: ' + correct + ' / ' + total + ' (answered ' + answered + ')';
+        if (answered === total) {
+          scorebar.textContent += correct === total ? ' — perfect! 🎉' : (correct >= total*0.7 ? ' — solid, review the red ones.' : ' — worth re-reading the sections above.');
+        }
       });
       box.appendChild(b);
-      return b;
     });
-    const exp = document.createElement("div");
-    exp.className = "explain";
-    exp.innerHTML = "<b>Why:</b> " + item.explain;
-    box.appendChild(exp);
     quiz.appendChild(box);
   });
 })();

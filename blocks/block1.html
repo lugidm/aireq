@@ -43,33 +43,46 @@
   figcaption { color:var(--mut); font-size:.85rem; margin-top:10px; text-align:center; }
   .ex { color:var(--mut); font-size:.9rem; }
   .ex b { color:var(--ink); }
-  /* quiz */
+  /* quiz (standard across all block pages) */
   #quiz { margin-top:10px; }
   .scorebar { position:sticky; top:0; z-index:5; background:var(--card2); border:1px solid var(--line);
-              border-radius:10px; padding:10px 16px; margin:14px 0; font-weight:600; }
+              border-radius:10px; padding:8px 14px; margin:10px 0 18px; font-weight:700; }
   .q { background:var(--card); border:1px solid var(--line); border-radius:12px;
-       padding:16px 18px; margin:14px 0; }
-  .q h4 { margin:0 0 10px; font-size:1rem; line-height:1.45; }
-  .q .kind { font-size:.72rem; color:var(--acc2); font-weight:700; letter-spacing:.05em;
-             text-transform:uppercase; margin-right:8px; }
-  .opts { display:flex; flex-direction:column; gap:8px; }
-  .opts button { text-align:left; background:var(--card2); color:var(--ink); border:1px solid var(--line);
-                 border-radius:8px; padding:9px 12px; font-size:.93rem; cursor:pointer; transition:.12s; }
-  .opts button:hover:not(:disabled) { border-color:var(--acc); }
-  .opts button:disabled { cursor:default; opacity:.85; }
-  .opts button.correct { border-color:var(--acc2); background:rgba(56,201,142,.14); opacity:1; }
-  .opts button.wrong   { border-color:var(--bad);  background:rgba(232,106,106,.14); opacity:1; }
-  .fb { display:none; margin-top:10px; border-radius:8px; padding:10px 12px; font-size:.9rem;
-        background:#0b1120; border:1px solid var(--line); }
-  .fb.show { display:block; }
-  .fb.ok { border-left:4px solid var(--acc2); }
-  .fb.no { border-left:4px solid var(--bad); }
-  .fb .why { color:var(--mut); margin-top:6px; display:block; }
+       padding:16px 18px; margin:0 0 16px; }
+  .q .qtext { font-weight:600; margin:0 0 10px; }
+  .q .qtext .qn { color:var(--acc); margin-right:8px; }
+  .opt { display:block; width:100%; text-align:left; margin:6px 0; padding:9px 12px; cursor:pointer;
+         background:var(--card2); color:var(--ink); border:1px solid var(--line); border-radius:8px;
+         font-size:.92rem; }
+  .opt:hover:not(:disabled) { border-color:var(--acc); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { border-color:var(--acc2); background:rgba(56,201,142,.15); color:var(--acc2); font-weight:600; }
+  .opt.wrong { border-color:var(--bad); background:rgba(224,95,106,.15); color:var(--bad); }
+  .why { display:none; margin-top:10px; padding:10px 12px; border-radius:8px; font-size:.88rem;
+         background:#0b1120; border:1px solid var(--line); color:var(--mut); }
+  .why.show { display:block; }
+  .why b { color:var(--ink); }
   footer { margin-top:40px; color:var(--mut); font-size:.82rem; text-align:center; }
+
+  /* page navigation (standard across all block pages) */
+  .pagenav { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 18px; }
+  .pagenav .pn-spacer { flex:1; }
+  .pagenav .pn { font-size:.82rem; padding:5px 14px; border-radius:999px; border:1px solid var(--line);
+                  background:var(--card); color:var(--mut); text-decoration:none; white-space:nowrap; }
+  a.pn:hover { border-color:var(--acc); color:var(--ink); }
+  .pn.here { border-color:var(--acc); color:var(--acc); font-weight:600; }
+  .pn.disabled { opacity:.45; }
+  footer .pagenav { justify-content:center; margin:0 0 10px; }
 </style>
 </head>
 <body>
 <main>
+  <nav class="pagenav">
+    <a class="pn" href="../index.html">← Index</a>
+    <span class="pn-spacer"></span>
+    <span class="pn here">Block 1</span>
+    <a class="pn" href="block2.html">Block 2 →</a>
+  </nav>
 
   <header class="hero">
     <h1>Block 1 — Fundamentals of Requirements Engineering + AI Basics</h1>
@@ -311,16 +324,25 @@
   </ul>
   <p class="ex">For SkillMatch AI, a few-shot prompt could convert raw stakeholder wishes into requirements: <i>"Wish: candidates should get feedback. Requirement: The system shall provide every screened candidate with an automated, explainable feedback summary."</i> — then ask for the next conversions in the same style. The model shifts its probabilities toward continuations that match your examples and templates, so always state quality criteria (testability, unambiguous phrasing, measurable criteria) explicitly.</p>
 
-  <h2>Quiz</h2>
-  <div class="scorebar" id="scorebar">Score: 0 / 0 answered — pick an answer in each question for instant feedback.</div>
+  <h2 id="quizhead">Quiz — check yourself</h2>
+  <p class="sub">Click an answer: you get instant feedback and an explanation. Score is shown above the questions.</p>
+  <div class="scorebar" id="scorebar">Score: 0 / 0</div>
   <div id="quiz"></div>
 
-  <footer>AIREQ WS2026 · Block 1 exam-prep page · knowledge first, quiz last</footer>
+  <footer>
+  <nav class="pagenav">
+    <a class="pn" href="../index.html">← Index</a>
+    <span class="pn-spacer"></span>
+    <span class="pn here">Block 1</span>
+    <a class="pn" href="block2.html">Block 2 →</a>
+  </nav>
+    <p>AIREQ WS2026 · Block 1 study page · knowledge first, quiz last</p>
+  </footer>
 
 <script>
 const QUESTIONS = [
   {
-    type: "MC",
+    type: 'mc',
     q: "Which of the following is NOT one of the three meanings of the term \u201crequirement\u201d?",
     options: [
       "A need perceived by a stakeholder",
@@ -328,18 +350,18 @@ const QUESTIONS = [
       "A documented representation of a need, capability, or property",
       "A project plan with milestones agreed between customer and supplier"
     ],
-    answer: 3,
+    a: 3,
     why: "A requirement is (1) a stakeholder need, (2) a capability/property the system shall have, or (3) a documented representation of either — see Section 1. A project plan is a different work product, not a meaning of \u201crequirement\u201d."
   },
   {
-    type: "TF",
+    type: 'tf',
     q: "Requirements only exist if they are explicitly written down in a specification.",
     options: ["True", "False"],
-    answer: 1,
+    a: false,
     why: "False. Requirements form the basis for any development and always exist — even when they are not explicitly captured and documented (Section 1). Documenting them is exactly what RE adds on top."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "According to the RE definition, the goal of Requirements Engineering is to:",
     options: [
       "Write as many requirements as possible in the shortest time",
@@ -347,32 +369,32 @@ const QUESTIONS = [
       "Replace stakeholders with a complete up-front specification",
       "Guarantee that no requirement will ever change after the first release"
     ],
-    answer: 1,
+    a: 1,
     why: "RE is the systematic and disciplined approach to specifying and managing requirements with exactly that goal (verbatim definition in Section 1). Principle 7 reminds us that changing requirements are the normal case, so \u201cnever change\u201d is wrong."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "SkillMatch AI requirement: \u201cThe system shall deliver a candidate ranking within 2 seconds of the CV upload.\u201d This is a:",
     options: ["Functional requirement", "Quality requirement", "Constraint", "Stakeholder requirement in documented form only"],
-    answer: 1,
+    a: 1,
     why: "The concern is a quality aspect (response time) not covered by any functional requirement — so it is a quality requirement (Section 2). \u201cShall rank candidates\u201d would be functional; the 2-second limit is performance."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "SkillMatch AI must use the company's existing cloud identity provider for login (SSO). This is best classified as a:",
     options: ["Functional requirement", "Quality requirement", "Constraint", "Domain assumption"],
-    answer: 2,
+    a: 2,
     why: "It restricts the solution space (no choice of login technology) and cannot be influenced by the project — a technical/organizational constraint (Section 2). It is not implemented; it limits implementation possibilities."
   },
   {
-    type: "TF",
+    type: 'tf',
     q: "The rule \u201cwhat the system shall do = functional requirement, how it shall do it = quality requirement\u201d always classifies requirements correctly.",
     options: ["True", "False"],
-    answer: 1,
+    a: false,
     why: "False — that rule frequently misclassifies (Section 2). Ask the concern instead: a detailed form-field specification is still functional; data volume or processing speed is a quality requirement."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "Which of the following is NOT one of the nine fundamental principles of RE?",
     options: [
       "Value orientation",
@@ -380,11 +402,11 @@ const QUESTIONS = [
       "Validation",
       "Permanent cost minimization"
     ],
-    answer: 3,
+    a: 3,
     why: "The nine principles are: value orientation, stakeholders, shared understanding, context, problem–requirement–solution, validation, evolution, innovation, systematic and disciplined work (Section 3). Cost minimization is not among them."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "The system boundary is:",
     options: [
       "The boundary between the relevant and irrelevant parts of the application domain",
@@ -392,11 +414,11 @@ const QUESTIONS = [
       "The range of things that can be shaped and designed during development",
       "The interface between two subsystems inside the system"
     ],
-    answer: 1,
+    a: 1,
     why: "System boundary = system vs. context (Section 3, verbatim definitions). The relevant/irrelevant split is the context boundary; the shapable range is the scope."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "In RE, validation means:",
     options: [
       "Checking that the code implements the specification correctly",
@@ -404,11 +426,11 @@ const QUESTIONS = [
       "Estimating the cost of each requirement",
       "Removing all constraints from the solution space"
     ],
-    answer: 1,
+    a: 1,
     why: "Validation confirms that an item matches its stakeholders' needs (verbatim, Section 3). Checking code against the spec is verification — a different activity. Principle 6: non-validated requirements are useless."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "In a project glossary, \u201cCV\u201d and \u201crésumé\u201d are recorded as:",
     options: [
       "Homonyms — they must be avoided",
@@ -416,11 +438,11 @@ const QUESTIONS = [
       "Abbreviations that need no entry",
       "Domain assumptions about the context"
     ],
-    answer: 1,
+    a: 1,
     why: "Synonyms = different terms for the same concept → mark them in the glossary. Homonyms = the identical term with different meanings → avoid or mark (Section 4). \u201cCV\u201d/résumé is the classic synonym pair; \u201cscreening\u201d (medical vs. candidate) is the homonym trap."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "A good glossary should also define:",
     options: [
       "Only terms that appear in the final user manual",
@@ -428,11 +450,11 @@ const QUESTIONS = [
       "Only technical terms invented by the development team",
       "Nothing — glossaries only list synonyms"
     ],
-    answer: 1,
+    a: 1,
     why: "A good glossary covers all relevant terms (context-specific and everyday-with-special-meaning) and all abbreviations/acronyms, marks synonyms, and avoids or marks homonyms (Section 4). Glossaries are a core means of establishing shared understanding — Principle 3."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "Which of the five typical AI key technologies includes LLMs?",
     options: [
       "Computer vision",
@@ -440,32 +462,32 @@ const QUESTIONS = [
       "Natural language processing (NLP)",
       "Expert systems"
     ],
-    answer: 2,
+    a: 2,
     why: "NLP covers everything that turns speech or text into meaning and vice versa — including LLMs (Section 5). The five technologies are ML/deep learning, computer vision, NLP, robotics, expert systems."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "In the chatbot pipeline, the stage where the LLM applies its learned knowledge to generate the answer is called:",
     options: ["Pre-processing", "Context assembly", "Inference (the run-time phase)", "Post-processing"],
-    answer: 2,
+    a: 2,
     why: "Inference is the run-time phase where the model generates a prediction from the input (Section 5, pipeline figure). Context assembly only merges system + session context; pre-/post-processing handle tokens and formatting."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "You add a new FAQ document to SkillMatch AI's chatbot and want it effective immediately, with the source traceable and no model re-training. You choose:",
     options: ["Fine-tuning", "RAG (Retrieval-Augmented Generation)", "Raising the temperature", "Zero-shot prompting"],
-    answer: 1,
+    a: 1,
     why: "RAG uses a separate, searchable knowledge store: new data is instantly available without re-training and the source stays traceable. Fine-tuning bakes knowledge into the model and requires re-training for updates (Section 5 comparison table)."
   },
   {
-    type: "TF",
+    type: 'tf',
     q: "An LLM computes 87 × 93 correctly because it has seen many multiplication examples during training.",
     options: ["True", "False"],
-    answer: 1,
+    a: false,
     why: "False. The LLM predicts a plausible-looking number by pattern matching — it does not calculate (Section 6). For deterministic tasks the model must call a tool (calculator, code runner); always verify numbers and edge cases."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "The core mechanism of an LLM is:",
     options: [
       "Logical reasoning over an explicit knowledge base",
@@ -473,18 +495,18 @@ const QUESTIONS = [
       "Deterministic lookup of stored answers",
       "Retrieval of a single correct document from the internet"
     ],
-    answer: 1,
+    a: 1,
     why: "The goal never changes: given the context, guess the next token, one at a time, with probabilities. Mental model: a powerful autocomplete — a drafting assistant, not a domain expert (Section 6)."
   },
   {
-    type: "TF",
+    type: 'tf',
     q: "A hallucination is factually incorrect information that the model presents as true.",
     options: ["True", "False"],
-    answer: 0,
+    a: true,
     why: "True — that is the definition (Section 6). It happens because the model succeeds at prediction in the wrong place; the remedy is verification and grounding (search, databases, tools, RAG), not trust."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "In prompt engineering, the system context is:",
     options: [
       "Dynamic and changed with every message the user sends",
@@ -492,11 +514,11 @@ const QUESTIONS = [
       "The glossary of the project",
       "The few examples given in a few-shot prompt"
     ],
-    answer: 1,
+    a: 1,
     why: "System context is fixed per session (default language, tone, knowledge cut-off); the user context is the dynamic layer that changes per message and can assign the AI a role (Section 7). Both are limited by the context window (max input+output tokens per interaction)."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "The Role–Task–Format (RTF) prompting pattern consists of:",
     options: [
       "Role, Temperature, Frequency",
@@ -504,11 +526,11 @@ const QUESTIONS = [
       "Retrieval, Answer, Glossary",
       "Context, RAG, Inference"
     ],
-    answer: 1,
+    a: 1,
     why: "RTF = Role + Task + Format — a reusable structure that steers the model away from generic answers (Section 7). Chain-of-Thought and CRISPE are other patterns; zero-shot/few-shot/template-based are techniques, not patterns."
   },
   {
-    type: "MC",
+    type: 'mc',
     q: "Few-shot prompting means:",
     options: [
       "Making a request without any examples",
@@ -516,60 +538,56 @@ const QUESTIONS = [
       "Limiting the answer to a few tokens",
       "Asking the model to reason step by step"
     ],
-    answer: 1,
+    a: 1,
     why: "Few-shot = examples + request (Section 7). Zero-shot is the no-example request; step-by-step reasoning is Chain-of-Thought; both are prompting techniques, while patterns like RTF prescribe a reusable structure."
   }
 ];
 
-const quizEl = document.getElementById("quiz");
-const scorebar = document.getElementById("scorebar");
-let answered = 0, correct = 0;
+(function(){
+  const quiz = document.getElementById('quiz');
+  const scorebar = document.getElementById('scorebar');
+  let answered = 0, correct = 0;
+  const total = QUESTIONS.length;
+  scorebar.textContent = 'Score: 0 / ' + total + ' (answered 0)';
 
-QUESTIONS.forEach((q, qi) => {
-  const box = document.createElement("div");
-  box.className = "q";
-  const h = document.createElement("h4");
-  const kind = document.createElement("span");
-  kind.className = "kind";
-  kind.textContent = q.type === "TF" ? "True / False" : "Multiple choice";
-  h.appendChild(kind);
-  h.appendChild(document.createTextNode((qi + 1) + ". " + q.q));
-  box.appendChild(h);
+  QUESTIONS.forEach(function(Q, qi){
+    const box = document.createElement('div');
+    box.className = 'q';
+    const t = document.createElement('p');
+    t.className = 'qtext';
+    t.innerHTML = '<span class="qn">Q' + (qi+1) + '</span>' + Q.q;
+    box.appendChild(t);
 
-  const opts = document.createElement("div");
-  opts.className = "opts";
-  q.options.forEach((opt, oi) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = (q.type === "TF" ? (oi === 0 ? "True — " : "False — ") : String.fromCharCode(65 + oi) + ") ") + opt;
-    b.addEventListener("click", () => {
-      if (box.dataset.done) return;
-      box.dataset.done = "1";
-      answered++;
-      const ok = oi === q.answer;
-      if (ok) correct++;
-      opts.querySelectorAll("button").forEach((btn, bi) => {
-        btn.disabled = true;
-        if (bi === q.answer) btn.classList.add("correct");
-        else if (bi === oi) btn.classList.add("wrong");
+    const opts = Q.type === 'tf' ? ['True','False'] : Q.options;
+    const correctIdx = Q.type === 'tf' ? (Q.a ? 0 : 1) : Q.a;
+
+    opts.forEach(function(label, oi){
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.type = 'button';
+      b.textContent = label;
+      b.addEventListener('click', function(){
+        if (box.dataset.done) return;
+        box.dataset.done = '1';
+        answered++;
+        const buttons = box.querySelectorAll('.opt');
+        buttons.forEach(function(x){ x.disabled = true; });
+        if (oi === correctIdx) { b.classList.add('correct'); correct++; }
+        else { b.classList.add('wrong'); buttons[correctIdx].classList.add('correct'); }
+        const why = document.createElement('div');
+        why.className = 'why show';
+        why.innerHTML = (oi === correctIdx ? '<b>Correct.</b> ' : '<b>Not quite.</b> ') + Q.why;
+        box.appendChild(why);
+        scorebar.textContent = 'Score: ' + correct + ' / ' + total + ' (answered ' + answered + ')';
+        if (answered === total) {
+          scorebar.textContent += correct === total ? ' — perfect! 🎉' : (correct >= total*0.7 ? ' — solid, review the red ones.' : ' — worth re-reading the sections above.');
+        }
       });
-      const fb = document.createElement("div");
-      fb.className = "fb show " + (ok ? "ok" : "no");
-      fb.innerHTML = (ok ? "✔ Correct. " : "✘ Not quite. The correct answer is highlighted. ") +
-        '<span class="why"><b>Why:</b> ' + q.why + "</span>";
-      box.appendChild(fb);
-      scorebar.textContent = "Score: " + correct + " / " + answered + " answered" +
-        (answered === QUESTIONS.length
-          ? " — done! " + (correct === QUESTIONS.length ? "Perfect score, exam-ready." :
-            correct >= QUESTIONS.length * 0.7 ? "Solid — review the red explanations above." :
-            "Re-read the sections referenced in the explanations and try again.")
-          : " of " + QUESTIONS.length + " questions.");
+      box.appendChild(b);
     });
-    opts.appendChild(b);
+    quiz.appendChild(box);
   });
-  box.appendChild(opts);
-  quizEl.appendChild(box);
-});
+})();
 </script>
 </main>
 </body>

@@ -63,10 +63,26 @@
   .why.show { display:block; }
   .why b { color:var(--ink); }
   footer { margin-top:40px; color:var(--mut); font-size:.82rem; text-align:center; }
+  /* page navigation (standard across all block pages) */
+  .pagenav { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 18px; }
+  .pagenav .pn-spacer { flex:1; }
+  .pagenav .pn { font-size:.82rem; padding:5px 14px; border-radius:999px; border:1px solid var(--line);
+                  background:var(--card); color:var(--mut); text-decoration:none; white-space:nowrap; }
+  a.pn:hover { border-color:var(--acc); color:var(--ink); }
+  .pn.here { border-color:var(--acc); color:var(--acc); font-weight:600; }
+  .pn.disabled { opacity:.45; }
+  footer .pagenav { justify-content:center; margin:0 0 10px; }
 </style>
 </head>
 <body>
 <main>
+  <nav class="pagenav">
+    <a class="pn" href="../index.html">← Index</a>
+    <span class="pn-spacer"></span>
+    <a class="pn" href="block3.html">← Block 3</a>
+    <span class="pn here">Block 4</span>
+    <span class="pn disabled">Block 5 — not available yet</span>
+  </nav>
 
   <header class="hero">
     <h1>Block 4 — Elicitation Practices: Stakeholders, Sources of Requirements, Techniques, Quality Criteria &amp; EU&nbsp;AI&nbsp;Act Roles</h1>
@@ -252,7 +268,16 @@
   <div class="scorebar" id="scorebar">Score: 0 / 0</div>
   <div id="quiz"></div>
 
-  <footer>AIREQ WS2026 · Block 4 exam-prep page · knowledge first, quiz last</footer>
+  <footer>
+  <nav class="pagenav">
+    <a class="pn" href="../index.html">← Index</a>
+    <span class="pn-spacer"></span>
+    <a class="pn" href="block3.html">← Block 3</a>
+    <span class="pn here">Block 4</span>
+    <span class="pn disabled">Block 5 — not available yet</span>
+  </nav>
+    <p>AIREQ WS2026 · Block 4 study page · knowledge first, quiz last</p>
+  </footer>
 </main>
 
 <script>

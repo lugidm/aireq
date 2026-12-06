@@ -42,29 +42,48 @@
   figure { margin:18px 0; text-align:center; }
   figure img { max-width:100%; border:1px solid var(--line); border-radius:10px; background:#fff; }
   figcaption { color:var(--mut); font-size:.82rem; margin-top:6px; }
-  /* quiz */
-  #quizbox .q { background:var(--card); border:1px solid var(--line); border-radius:12px;
-                padding:16px 18px; margin:14px 0; }
-  #quizbox .q h4 { margin:0 0 10px; font-size:.98rem; }
-  #quizbox .opts { display:flex; flex-direction:column; gap:6px; }
-  #quizbox .opt { text-align:left; background:var(--card2); color:var(--ink); border:1px solid var(--line);
-                  border-radius:8px; padding:8px 12px; font-size:.9rem; cursor:pointer; }
-  #quizbox .opt:hover:not(:disabled) { border-color:var(--acc); }
-  #quizbox .opt:disabled { cursor:default; opacity:.85; }
-  #quizbox .opt.correct { border-color:var(--acc2); background:rgba(56,201,142,.12); }
-  #quizbox .opt.wrong { border-color:var(--bad); background:rgba(224,106,106,.12); }
-  .why { display:none; margin-top:10px; font-size:.87rem; color:var(--mut); background:#0b1120;
-         border-radius:8px; padding:10px 12px; }
+  /* quiz (standard across all block pages) */
+  #quiz { margin-top:10px; }
+  .scorebar { position:sticky; top:0; z-index:5; background:var(--card2); border:1px solid var(--line);
+              border-radius:10px; padding:8px 14px; margin:10px 0 18px; font-weight:700; }
+  .q { background:var(--card); border:1px solid var(--line); border-radius:12px;
+       padding:16px 18px; margin:0 0 16px; }
+  .q .qtext { font-weight:600; margin:0 0 10px; }
+  .q .qtext .qn { color:var(--acc); margin-right:8px; }
+  .opt { display:block; width:100%; text-align:left; margin:6px 0; padding:9px 12px; cursor:pointer;
+         background:var(--card2); color:var(--ink); border:1px solid var(--line); border-radius:8px;
+         font-size:.92rem; }
+  .opt:hover:not(:disabled) { border-color:var(--acc); }
+  .opt:disabled { cursor:default; opacity:.85; }
+  .opt.correct { border-color:var(--acc2); background:rgba(56,201,142,.15); color:var(--acc2); font-weight:600; }
+  .opt.wrong { border-color:var(--bad); background:rgba(224,95,106,.15); color:var(--bad); }
+  .why { display:none; margin-top:10px; padding:10px 12px; border-radius:8px; font-size:.88rem;
+         background:#0b1120; border:1px solid var(--line); color:var(--mut); }
   .why.show { display:block; }
   .why b { color:var(--ink); }
-  #scorebar { position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0; font-weight:700; }
-  #scorebar .pill { font-size:.85rem; }
   footer { margin-top:40px; color:var(--mut); font-size:.82rem; text-align:center; }
   a { color:var(--acc); }
+  /* page navigation (standard across all block pages) */
+  .pagenav { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 18px; }
+  .pagenav .pn-spacer { flex:1; }
+  .pagenav .pn { font-size:.82rem; padding:5px 14px; border-radius:999px; border:1px solid var(--line);
+                  background:var(--card); color:var(--mut); text-decoration:none; white-space:nowrap; }
+  a.pn:hover { border-color:var(--acc); color:var(--ink); }
+  .pn.here { border-color:var(--acc); color:var(--acc); font-weight:600; }
+  .pn.disabled { opacity:.45; }
+  footer .pagenav { justify-content:center; margin:0 0 10px; }
 </style>
 </head>
 <body>
 <main>
+
+  <nav class="pagenav">
+    <a class="pn" href="../index.html">← Index</a>
+    <span class="pn-spacer"></span>
+    <a class="pn" href="block1.html">← Block 1</a>
+    <span class="pn here">Block 2</span>
+    <a class="pn" href="block3.html">Block 3 →</a>
+  </nav>
 
   <header class="hero">
     <h1>Block 2 — Documenting Requirements: Work Products, Templates &amp; RE in Agile (with AI assistance)</h1>
@@ -304,117 +323,126 @@
   </figure>
   <p>For every requirement (or cluster) created with AI, log the whole creation and validation process: the <b>prompt used</b> (with Role, Context, Task, Constraints), the <b>raw AI output verbatim</b>, the <b>human-in-the-loop reflection</b> (weaknesses and errors identified), and the <b>corrections</b> (e.g. applied shall-template, replaced subjective metrics with verifiable thresholds). This makes the AI contribution transparent, reviewable, and traceable — which matters especially for regulated, high-risk AI systems like SkillMatch AI.</p>
 
-  <h2>8&nbsp;&nbsp;Quiz — check yourself</h2>
-  <div id="scorebar"><span class="pill hot" id="score">Score: 0 / 0</span> <span class="pill">answered: <span id="answered">0</span> / <span id="total">0</span></span> <span id="finalmsg" style="color:var(--acc2); font-weight:700;"></span></div>
-  <p style="color:var(--mut); font-size:.9rem;">Click an answer — you get instant feedback and an explanation for every option set. Exam-style: definitions, template application, agile concepts, and AI-assistance pitfalls.</p>
-  <div id="quizbox"></div>
+  <h2 id="quizhead">Quiz — check yourself</h2>
+  <p class="sub">Click an answer: you get instant feedback and an explanation. Score is shown above the questions.</p>
+  <div class="scorebar" id="scorebar">Score: 0 / 0</div>
+  <div id="quiz"></div>
 
-  <footer>AIREQ WS2026 · Block 2 study page · <a href="../index.html">← back to the hub</a></footer>
+  <footer>
+  <nav class="pagenav">
+    <a class="pn" href="../index.html">← Index</a>
+    <span class="pn-spacer"></span>
+    <a class="pn" href="block1.html">← Block 1</a>
+    <span class="pn here">Block 2</span>
+    <a class="pn" href="block3.html">Block 3 →</a>
+  </nav>
+    <p>AIREQ WS2026 · Block 2 study page · knowledge first, quiz last</p>
+  </footer>
 </main>
 
 <script>
 const QUESTIONS = [
-  { t:"mc", q:"Which statement is the (verbatim) definition of a work product in requirements engineering?",
-    o:["A recorded intermediate or final result generated in a work process.",
+  { type:'mc', q:"Which statement is the (verbatim) definition of a work product in requirements engineering?",
+    options:["A recorded intermediate or final result generated in a work process.",
        "A formal model of the system context drawn in UML.",
        "A stakeholder wish expressed in an interview.",
        "A test case executed against the finished system."],
     a:0,
     why:"A work product is any recorded result of an RE work process — from one requirement sentence to a full specification or a glossary; ‘artifact’ is a synonym. See §1." },
-  { t:"mc", q:"In the ISO/IEC/IEEE 29148 conventions, which auxiliary verb denotes a mandatory requirement?",
-    o:["May","Should","Shall","Will"],
+  { type:'mc', q:"In the ISO/IEC/IEEE 29148 conventions, which auxiliary verb denotes a mandatory requirement?",
+    options:["May","Should","Shall","Will"],
     a:2,
     why:"Shall = mandatory; should = strongly desired but not mandatory; may = a suggestion; will (or plain present tense) = a factual statement, not a requirement. See §4.1." },
-  { t:"tf", q:"“Will” (or a verb in the present tense without shall/should/may) denotes a mandatory requirement.",
-    o:["True","False"], a:1,
+  { type:'tf', q:"“Will” (or a verb in the present tense without shall/should/may) denotes a mandatory requirement.",
+    options:["True","False"], a:false,
     why:"False. ‘Will’ denotes a factual statement that is NOT considered a requirement — only shall/should/may express requirement force. See §4.1." },
-  { t:"mc", q:"What is the uniform ISO/IEC/IEEE 29148 phrase template for an individual requirement?",
-    o:["[<Condition>] <Subject> <Action> <Objects> [<Restriction>].",
+  { type:'mc', q:"What is the uniform ISO/IEC/IEEE 29148 phrase template for an individual requirement?",
+    options:["[<Condition>] <Subject> <Action> <Objects> [<Restriction>].",
        "As a <role> I want <goal> so that <benefit>.",
        "IF <trigger>, THEN <system> shall <response>.",
        "WHEN <state> WHILE <feature> the system shall respond."],
     a:0,
     why:"The 29148 template is [Condition] Subject Action Objects [Restriction] — e.g. ‘When a valid card is sensed, the system shall display … within 200 ms.’ The user-story template is the second option; the others are EARS patterns. See §4.1." },
-  { t:"mc", q:"A SkillMatch AI requirement reads: ‘IF the CV file is corrupted, THEN the system shall notify the recruiter and skip the file.’ Which EARS pattern is this?",
-    o:["Ubiquitous","Event-driven","Unwanted behavior","State-driven"],
+  { type:'mc', q:"A SkillMatch AI requirement reads: ‘IF the CV file is corrupted, THEN the system shall notify the recruiter and skip the file.’ Which EARS pattern is this?",
+    options:["Ubiquitous","Event-driven","Unwanted behavior","State-driven"],
     a:2,
     why:"IF … THEN … describes a situation to be avoided — the unwanted-behavior pattern (a major source of omissions in RE). WHEN = event-driven, WHILE = state-driven, WHERE = optional feature, plain ‘The system shall …’ = ubiquitous. See §4.1." },
-  { t:"mc", q:"What is the classic phrase template for a user story?",
-    o:["The <system> shall <response> in all cases.",
+  { type:'mc', q:"What is the classic phrase template for a user story?",
+    options:["The <system> shall <response> in all cases.",
        "As a <role>, I want <requirement> so that <benefit>.",
        "Given <precondition>, when <trigger>, then <outcome>.",
        "WHEN <event>, the <system> shall <response>."],
     a:1,
     why:"‘As a <role>, I want <requirement> so that <benefit>’ (Cohn). Today every story should also state the benefit and be accompanied by acceptance criteria. Gherkin-style ‘Given/When/Then’ is used for acceptance criteria, not the story itself. See §4.2." },
-  { t:"mc", q:"What makes a user story concrete and less ambiguous?",
-    o:["A set of acceptance criteria that the implementation must satisfy to be accepted.",
+  { type:'mc', q:"What makes a user story concrete and less ambiguous?",
+    options:["A set of acceptance criteria that the implementation must satisfy to be accepted.",
        "Writing it in passive voice.",
        "Using universal quantifiers like ‘always’.",
        "Keeping it at epic granularity."],
     a:0,
     why:"Acceptance criteria define how the story will be tested and accepted, avoiding implementation errors from misunderstandings. Passive voice and universal quantifiers are pitfalls, and stories must be small enough for one sprint (INVEST). See §4.2 and §6.2." },
-  { t:"mc", q:"An AI draft says: ‘SkillMatch AI must be fair.’ What is the correct refinement?",
-    o:["Keep it — fairness is a legal term and needs no definition.",
+  { type:'mc', q:"An AI draft says: ‘SkillMatch AI must be fair.’ What is the correct refinement?",
+    options:["Keep it — fairness is a legal term and needs no definition.",
        "Rewrite it as a measurable claim, e.g. ‘the demographic-parity difference between gender groups shall not exceed 0.05’.",
        "Delete it — quality requirements cannot be tested.",
        "Turn it into a user story for one sprint."],
     a:1,
     why:"‘Fair’ is ambiguous and untestable. A quality requirement becomes verifiable with a measurable threshold (statistical bias metric). Quality requirements are not ordinary one-sprint stories — they are emergent attributes tested continuously. See §2 and §7.4." },
-  { t:"mc", q:"‘The system shall provide meaningful human oversight of AI ranking decisions (EU AI Act Art. 14)’ — which kind of requirement is this?",
-    o:["Functional requirement","Quality requirement","Constraint (legal)","Acceptance criterion"],
+  { type:'mc', q:"‘The system shall provide meaningful human oversight of AI ranking decisions (EU AI Act Art. 14)’ — which kind of requirement is this?",
+    options:["Functional requirement","Quality requirement","Constraint (legal)","Acceptance criterion"],
     a:2,
     why:"Legal restrictions on the solution space are constraints — here a legal one (EU AI Act Art. 14 for high-risk AI; GDPR Art. 22 similarly constrains solely automated decisions). Constraints are often mistakenly written as functional requirements. See §2." },
-  { t:"tf", q:"In agile development, quality requirements can simply be written as user stories and implemented within one sprint.",
-    o:["True","False"], a:1,
+  { type:'tf', q:"In agile development, quality requirements can simply be written as user stories and implemented within one sprint.",
+    options:["True","False"], a:false,
     why:"False. Quality requirements are emergent attributes of the whole product, not one-iteration stories; in agile they are tested continuously for all stories and often anchored in the Definition of Done. See §6.3." },
-  { t:"mc", q:"Which representation of a quality requirement states it as functional requirements that achieve the quality (testable, but may imply premature design)?",
-    o:["Qualitative","Quantitative","Operationalized","Agile"],
+  { type:'mc', q:"Which representation of a quality requirement states it as functional requirements that achieve the quality (testable, but may imply premature design)?",
+    options:["Qualitative","Quantitative","Operationalized","Agile"],
     a:2,
     why:"Operationalized representations (e.g. ‘encrypt stored data’ for confidentiality) make quality testable but may freeze design decisions. Qualitative = vague, quantitative = measurable numbers (risk-based use). See §2." },
-  { t:"mc", q:"What is the key difference between a classic requirements specification document and an agile product backlog?",
-    o:["The backlog contains no requirements at all.",
+  { type:'mc', q:"What is the key difference between a classic requirements specification document and an agile product backlog?",
+    options:["The backlog contains no requirements at all.",
        "The specification is legally binding, the backlog is not.",
        "The backlog is an ordered, dynamic, emergent list of work items refined just-in-time; the specification is a fully formulated document.",
        "The backlog may only contain user stories, never constraints."],
     a:2,
     why:"The product backlog is the main requirements work product in agile: ordered and dynamic, starting as rough ideas and becoming more precise as items approach implementation (DEEP). Quality requirements and constraints also belong in the backlog/DoD. See §6.3." },
-  { t:"mc", q:"In Scrum, which are the three accountabilities (roles) and the three artifacts?",
-    o:["Roles: analyst, programmer, tester — Artifacts: vision, roadmap, glossary.",
+  { type:'mc', q:"In Scrum, which are the three accountabilities (roles) and the three artifacts?",
+    options:["Roles: analyst, programmer, tester — Artifacts: vision, roadmap, glossary.",
        "Roles: product owner, scrum master, developers — Artifacts: product backlog, sprint backlog, increment.",
        "Roles: customer, manager, developer — Artifacts: contract, specification, test plan.",
        "Roles: product owner, team, stakeholder — Artifacts: epic, feature, story."],
     a:1,
     why:"Scrum defines exactly three roles (product owner, scrum master, developers), five events (sprint, planning, daily scrum, review, retrospective) and three artifacts with commitments (product backlog, sprint backlog, increment). Epics/features/stories are backlog-item granularities, not artifacts. See §6.2." },
-  { t:"mc", q:"In the INVEST criteria for good user stories, what does ‘S’ stand for?",
-    o:["Secure","Small enough to fit into one sprint","Stable","Signed off"],
+  { type:'mc', q:"In the INVEST criteria for good user stories, what does ‘S’ stand for?",
+    options:["Secure","Small enough to fit into one sprint","Stable","Signed off"],
     a:1,
     why:"INVEST: Independent, Negotiable, Valuable, Estimable, Small enough to fit into one sprint, Testable. Related backlog quality acronym: DEEP (Detailed appropriately, Estimated, Emergent, Prioritized). See §6.2." },
-  { t:"mc", q:"According to the Agile Manifesto, which is valued MORE?",
-    o:["Processes and tools over individuals and interactions.",
+  { type:'mc', q:"According to the Agile Manifesto, which is valued MORE?",
+    options:["Processes and tools over individuals and interactions.",
        "Comprehensive documentation over working software.",
        "Individuals and interactions over processes and tools.",
        "Following a plan over responding to change."],
     a:2,
     why:"The manifesto values individuals & interactions, working software, customer collaboration, and responding to change MORE than the right-hand items — while still acknowledging their value. See §6.1." },
-  { t:"tf", q:"‘Agile means we do not need to document requirements at all — conversation replaces writing.’",
-    o:["True","False"], a:1,
+  { type:'tf', q:"‘Agile means we do not need to document requirements at all — conversation replaces writing.’",
+    options:["True","False"], a:false,
     why:"False — a classic misconception. Working software is valued over comprehensive documentation, but the results of conversations must still be captured in a known form (backlog items, story cards); written work products remain the basis for negotiation, acceptance testing, and legal purposes. See §6.3." },
-  { t:"mc", q:"In the Role–Context–Task–Constraint (RCTC) prompting pattern, ‘Act as a senior requirements engineer specializing in high-risk AI systems under the EU AI Act’ is which element?",
-    o:["Role","Context","Task","Constraint"],
+  { type:'mc', q:"In the Role–Context–Task–Constraint (RCTC) prompting pattern, ‘Act as a senior requirements engineer specializing in high-risk AI systems under the EU AI Act’ is which element?",
+    options:["Role","Context","Task","Constraint"],
     a:0,
     why:"That phrase assigns the AI its Role. Context = project/system background, Task = what to produce, Constraint = rules the output must obey (e.g. EU AI Act Art. 14, shall-template, measurable quality claims). See §7.3." },
-  { t:"tf", q:"Passive voice and universal quantifiers (‘all’, ‘always’, ‘never’) are recommended constructs in requirement sentences.",
-    o:["True","False"], a:1,
+  { type:'tf', q:"Passive voice and universal quantifiers (‘all’, ‘always’, ‘never’) are recommended constructs in requirement sentences.",
+    options:["True","False"], a:false,
     why:"False — both are well-known pitfalls: passive voice hides the responsible actor, and universal quantifiers are rarely truly universal in technical systems (specify exceptions). See §3." },
-  { t:"mc", q:"AI-generated requirements must never be accepted without verification. Which set of problems should a human-in-the-loop review specifically check?",
-    o:["Only the font and layout of the document.",
+  { type:'mc', q:"AI-generated requirements must never be accepted without verification. Which set of problems should a human-in-the-loop review specifically check?",
+    options:["Only the font and layout of the document.",
        "Hallucinations, omissions, ambiguities, and untestable quality claims.",
        "Whether the AI used British or American spelling.",
        "Whether the prompt was longer than 50 words."],
     a:1,
     why:"Hallucinations (invented facts/regulations), omissions (missing exceptions or requirement kinds), ambiguities (vague terms) and untestable claims (‘must be fair’) are the classic AI-output defects; refine with templates and measurable thresholds, then check the nine quality criteria. See §7.4 and §3." },
-  { t:"mc", q:"When documenting AI-assisted requirement creation in a traceability protocol, what should be recorded for each requirement?",
-    o:["Only the final requirement text.",
+  { type:'mc', q:"When documenting AI-assisted requirement creation in a traceability protocol, what should be recorded for each requirement?",
+    options:["Only the final requirement text.",
        "The prompt used (RCTC), the raw unedited AI output, the human critique of weaknesses/errors, and the corrections applied.",
        "The name of the AI vendor’s CEO.",
        "Nothing — AI output must not be documented for legal reasons."],
@@ -422,51 +450,51 @@ const QUESTIONS = [
     why:"Transparency and traceability: log the exact prompt (Role/Context/Task/Constraints), the verbatim raw output, the human-in-the-loop reflection (e.g. vague adjectives, missing EU AI Act details), and the IREB-rule corrections (shall-template, verifiable thresholds). Especially important for regulated high-risk AI like SkillMatch AI. See §7.5." }
 ];
 
-let answered = 0, correct = 0;
-const box = document.getElementById('quizbox');
-document.getElementById('total').textContent = QUESTIONS.length;
+(function(){
+  const quiz = document.getElementById('quiz');
+  const scorebar = document.getElementById('scorebar');
+  let answered = 0, correct = 0;
+  const total = QUESTIONS.length;
+  scorebar.textContent = 'Score: 0 / ' + total + ' (answered 0)';
 
-QUESTIONS.forEach((q, qi) => {
-  const div = document.createElement('div');
-  div.className = 'q';
-  const h = document.createElement('h4');
-  h.textContent = (qi+1) + '. ' + q.q + (q.t === 'tf' ? '  (True/False)' : '');
-  div.appendChild(h);
-  const opts = document.createElement('div');
-  opts.className = 'opts';
-  q.o.forEach((opt, oi) => {
-    const b = document.createElement('button');
-    b.className = 'opt';
-    b.textContent = String.fromCharCode(65+oi) + ') ' + opt;
-    b.addEventListener('click', () => {
-      if (div.dataset.done) return;
-      div.dataset.done = '1';
-      answered++;
-      const ok = (oi === q.a);
-      if (ok) correct++;
-      q.o.forEach((o2, o2i) => {
-        const btn = opts.children[o2i];
-        btn.disabled = true;
-        if (o2i === q.a) btn.classList.add('correct');
+  QUESTIONS.forEach(function(Q, qi){
+    const box = document.createElement('div');
+    box.className = 'q';
+    const t = document.createElement('p');
+    t.className = 'qtext';
+    t.innerHTML = '<span class="qn">Q' + (qi+1) + '</span>' + Q.q;
+    box.appendChild(t);
+
+    const opts = Q.type === 'tf' ? ['True','False'] : Q.options;
+    const correctIdx = Q.type === 'tf' ? (Q.a ? 0 : 1) : Q.a;
+
+    opts.forEach(function(label, oi){
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.type = 'button';
+      b.textContent = label;
+      b.addEventListener('click', function(){
+        if (box.dataset.done) return;
+        box.dataset.done = '1';
+        answered++;
+        const buttons = box.querySelectorAll('.opt');
+        buttons.forEach(function(x){ x.disabled = true; });
+        if (oi === correctIdx) { b.classList.add('correct'); correct++; }
+        else { b.classList.add('wrong'); buttons[correctIdx].classList.add('correct'); }
+        const why = document.createElement('div');
+        why.className = 'why show';
+        why.innerHTML = (oi === correctIdx ? '<b>Correct.</b> ' : '<b>Not quite.</b> ') + Q.why;
+        box.appendChild(why);
+        scorebar.textContent = 'Score: ' + correct + ' / ' + total + ' (answered ' + answered + ')';
+        if (answered === total) {
+          scorebar.textContent += correct === total ? ' — perfect! 🎉' : (correct >= total*0.7 ? ' — solid, review the red ones.' : ' — worth re-reading the sections above.');
+        }
       });
-      if (!ok) b.classList.add('wrong');
-      const why = document.createElement('div');
-      why.className = 'why show';
-      why.innerHTML = '<b>' + (ok ? 'Correct.' : 'Not quite — the correct answer is ' + String.fromCharCode(65+q.a) + '.') + '</b> ' + q.why;
-      div.appendChild(why);
-      document.getElementById('score').textContent = 'Score: ' + correct + ' / ' + QUESTIONS.length;
-      document.getElementById('answered').textContent = answered;
-      if (answered === QUESTIONS.length) {
-        const pct = Math.round(100*correct/QUESTIONS.length);
-        document.getElementById('finalmsg').textContent = 'Finished — ' + pct + '% correct. ' +
-          (pct >= 80 ? 'Exam-ready on block 2.' : 'Re-read the sections referenced in the explanations and retry.');
-      }
+      box.appendChild(b);
     });
-    opts.appendChild(b);
+    quiz.appendChild(box);
   });
-  div.appendChild(opts);
-  box.appendChild(div);
-});
+})();
 </script>
 </body>
 </html>

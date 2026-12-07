@@ -46,7 +46,7 @@
   @media (max-width:760px){ .trio { flex-direction:column; } }
   .trio figure img { cursor:zoom-in; }
   .mermaid { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px;
-             overflow-x:auto; }
+             overflow-x:auto; cursor:zoom-in; }
   .mermaid svg { max-width:100%; height:auto; }
   .duo { display:flex; gap:12px; align-items:flex-start; }
   .duo > div { flex:1 1 0; min-width:0; }
@@ -57,6 +57,9 @@
   #lightbox.show { display:flex; }
   #lightbox img { max-width:96vw; max-height:92vh; border:1px solid var(--line);
                   border-radius:10px; background:#fff; }
+  #lightbox svg { max-width:96vw; max-height:92vh; width:100%; height:auto; background:#fff;
+                  border:1px solid var(--line); border-radius:10px; }
+  #lightbox-zoom { width:min(96vw, 1500px); }
   .ex { background:var(--card2); border:1px dashed var(--line); border-radius:10px;
         padding:10px 14px; margin:12px 0; font-size:.92rem; }
   .ex b { color:var(--acc2); }
@@ -341,9 +344,54 @@ flowchart LR
       <figcaption>Decision and merge nodes (diamonds with guarded outgoing edges) and fork/join synchronization bars for parallel flows in an activity diagram.</figcaption>
     </figure>
 
-    <figure class="zoomable">
-      <img src="../assets/block3/activity-diagram-skillmatch.svg" alt="SkillMatch AI screening workflow as a UML activity diagram with swimlanes and all notation elements">
-      <figcaption>SkillMatch AI screening workflow with swimlanes (Candidate / SkillMatch AI) — contains every notation element: initial node ●, actions, control flows, decision nodes with guards <code>[…]</code>, fork/join bars for the parallel compliance/bias checks, a merge before the end, flow final ✕ (invalid CV → notify candidate) and activity final ◉. Click to enlarge.</figcaption>
+    <figure>
+      <div class="mermaid">
+%%{init: {'flowchart': {'curve': 'linear'}}}%%
+flowchart LR
+  START@{shape: sm-circ} --> SUBMIT
+  subgraph CAND["Candidate"]
+    direction TB
+    SUBMIT("Submit CV")
+  end
+  subgraph SYS["SkillMatch AI (system)"]
+    direction TB
+    PARSE("Parse CV")
+    D1{"CV valid?"}
+    NOTIFY("Notify Candidate")
+    FF@{shape: cross-circ}
+    VAL("Validate &amp; Store CV")
+    FORK@{shape: fork}
+    COMP("Check Compliance Rules")
+    BIAS("Check Bias Metrics")
+    JOIN@{shape: fork}
+    CALC("Calculate Match Score")
+    D2{"score ≥ thr?"}
+    REJ("Send Rejection Notification")
+    SHORT("Add to Shortlist")
+    REP("Generate Screening Report")
+    MERGE@{shape: diam}
+    FIN@{shape: fr-circ}
+  end
+  SUBMIT --> PARSE
+  PARSE --> D1
+  D1 -->|"[invalid CV]"| NOTIFY
+  NOTIFY --> FF
+  D1 -->|"[valid CV]"| VAL
+  VAL --> FORK
+  FORK --> COMP
+  FORK --> BIAS
+  COMP --> JOIN
+  BIAS --> JOIN
+  JOIN --> CALC
+  CALC --> D2
+  D2 -->|"[score &lt; thr]"| REJ
+  D2 -->|"[score ≥ thr]"| SHORT
+  SHORT --> REP
+  REP --> MERGE
+  REJ --> MERGE
+  MERGE --> FIN
+      </div>
+      <figcaption>SkillMatch AI screening workflow as an activity diagram with swimlanes (Candidate / SkillMatch AI system): initial node ●, rounded-rectangle actions, decision diamonds with guards <code>[invalid CV]</code> / <code>[valid CV]</code> / <code>[score &lt; thr]</code> / <code>[score ≥ thr]</code>, fork/join synchronization bars around the parallel compliance/bias checks, a merge diamond before the end, flow final ✕ (invalid CV → notify candidate) and activity final ◉.</figcaption>
     </figure>
 
     <div class="ex"><b>SkillMatch AI — screening workflow with swimlanes</b> (lanes: Candidate · SkillMatch AI · HR Specialist):<br>
@@ -488,7 +536,7 @@ flowchart TB
   </footer>
 </main>
 
-<div id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+<div id="lightbox"><img id="lightbox-img" src="" alt=""><div id="lightbox-zoom"></div></div>
 
 <script src="../assets/vendor/mermaid.min.js"></script>
 <script>
@@ -643,16 +691,35 @@ const QUESTIONS = [
 (function(){
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
+  var lbZoom = document.getElementById('lightbox-zoom');
+  function closeLb(){ lb.classList.remove('show'); lbImg.src = ''; lbImg.style.display = ''; lbZoom.innerHTML = ''; }
   document.querySelectorAll('.trio figure img, figure.zoomable img').forEach(function(img){
     img.addEventListener('click', function(){
+      lbZoom.innerHTML = '';
+      lbImg.style.display = '';
       lbImg.src = img.src;
       lbImg.alt = img.alt;
       lb.classList.add('show');
     });
   });
-  lb.addEventListener('click', function(){ lb.classList.remove('show'); lbImg.src = ''; });
+  // mermaid diagrams render async → use event delegation so every rendered .mermaid svg is clickable
+  document.addEventListener('click', function(e){
+    var mm = e.target && e.target.closest ? e.target.closest('.mermaid') : null;
+    if (mm && mm.querySelector('svg')) {
+      var svg = mm.querySelector('svg').cloneNode(true);
+      // keep the id: mermaid scopes its internal <style> to #<svg-id>, removing it would unstyle the clone
+      svg.style.maxWidth = '96vw';
+      svg.style.width = '100%';
+      svg.style.height = 'auto';
+      lbZoom.innerHTML = '';
+      lbZoom.appendChild(svg);
+      lbImg.style.display = 'none';
+      lb.classList.add('show');
+    }
+  });
+  lb.addEventListener('click', closeLb);
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') { lb.classList.remove('show'); lbImg.src = ''; }
+    if (e.key === 'Escape') { closeLb(); }
   });
 })();
 </script>
